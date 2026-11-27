@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة خاصة أ. محمد رائد حمد - بوابة الدرجات</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --navy-2: #193f6e;
+      --accent: #0d7377;
+      --accent-hover: #09575a;
+      --gold: #d49b1a;
+      --gold-hover: #b88412;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #1c2833;
+      --muted: #5d6d7e;
+      --border: #d5dde6;
+      --success-bg: #e8f8f5;
+      --success-text: #0e6251;
+      --danger-bg: #fdedec;
+      --danger-text: #922b21;
+      --info-bg: #ebf5fb;
+      --info-text: #1b4f72;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #0f294a 0%, #193f6e 230px, var(--bg) 230px);
+      min-height: 100vh;
+      color: var(--text);
+      padding: 20px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 26px rgba(15, 41, 74, 0.16);
+      border-right: 6px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .header-banner h1 {
+      font-size: 22px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .header-banner p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .role-badge {
+      background: #fff8e6;
+      color: #7d5a00;
+      border: 1px solid #f3d27a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .box-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #edf2f7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .header-banner h1 {
+        font-size: 19px;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c5d0dc;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.14);
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-2);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1c2833;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-danger {
+      background: #c0392b;
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger:hover {
+      background: #9e2d21;
+    }
+
+    .btn-print {
+      background: #eef3f8;
+      color: var(--navy);
+      border: 1px solid #c5d0dc;
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    .btn-print:hover {
+      background: #e1e9f2;
+    }
+
+    .role-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #f5b7b1;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a3e4d7;
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid #aed6f1;
+    }
+
+    .report-header {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .report-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 10px;
+      text-align: center;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e5ecf2;
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #eef4fa;
+      color: var(--navy);
+      border: 1px solid #cfe0f0;
+    }
+
+    .summary-bar {
+      margin-top: 14px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .summary-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-bar .gold-text {
+      color: #ffd166;
+    }
+
+    .cumulative-card {
+      margin-top: 12px;
+      background: #f4f9f8;
+      border: 1.5px solid #9fd6d2;
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cumulative-card .title {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .cumulative-card .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-hover);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: #edf2f7;
+      color: var(--navy);
+      font-size: 13px;
+      padding: 8px 14px;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .inline-input {
+      width: 82px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .box, .header-banner {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- الترويسة الرئيسية -->
+    <div class="header-banner">
+      <div>
+        <h1>صفحة خاصة أ. محمد رائد حمد</h1>
+        <p>البوابة الرسمية لرصد درجات الطلاب والاستعلام عن النتائج</p>
+      </div>
+      <div id="roleBadge" class="role-badge">وضع الطالب (استعلام فقط)</div>
+    </div>
+
+    <!-- خانة اختيار الفصل خارجياً لصفحة الطالب -->
+    <div id="studentSemesterBar" class="box no-print">
+      <div class="grid-2" style="align-items: end;">
+        <div>
+          <label for="publicSemesterSelect">الفصل الدراسي</label>
+          <select id="publicSemesterSelect" onchange="onPublicSemesterChange()">
+            <option value="الفصل الأول">الفصل الأول</option>
+            <option value="الفصل الثاني">الفصل الثاني</option>
+          </select>
+        </div>
+        <div id="semesterHint" class="alert alert-info" style="margin-top: 0;">
+          الفصل الأول — المعدل التراكمي من 100
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم الاستعلام عن نتيجة الطالب -->
+    <div id="studentSection" class="box no-print">
+      <div class="box-title">
+        <span>الاستعلام عن نتيجة الطالب</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="queryName">اسم الطالب</label>
+          <input type="text" id="queryName" autocomplete="off" />
+        </div>
+        <div>
+          <label for="queryNationalId">رقم الهوية</label>
+          <input type="text" id="queryNationalId" autocomplete="off" />
+        </div>
+      </div>
+      <button type="button" class="btn-primary" onclick="searchStudentResult()">عرض النتيجة</button>
+      <div id="studentSearchAlert"></div>
+    </div>
+
+    <!-- كشف الدرجات للعرض والطباعة (فارغ حتى البحث) -->
+    <div id="resultCard" class="box hidden">
+      <div class="box-title">
+        <span>كشف الدرجات — أ. محمد رائد حمد</span>
+        <button type="button" class="btn-print no-print" onclick="window.print()">🖨️ طباعة</button>
+      </div>
+
+      <div class="report-header">
+        <div id="reportStudentLine" style="font-weight: 800; color: var(--navy); font-size: 15px;"></div>
+        <div id="reportMetaLine" class="report-meta"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المادة</th>
+              <th>الدرجة العظمى</th>
+              <th>درجة الطالب</th>
+              <th>التقدير</th>
+            </tr>
+          </thead>
+          <tbody id="resultTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="summary-bar" id="semesterSummaryBar"></div>
+
+      <div class="cumulative-card" id="cumulativeBox">
+        <div class="title">📊 المعدل التراكمي (من 100)</div>
+        <div class="stats" id="cumulativeStats"></div>
+      </div>
+    </div>
+
+    <!-- أزرار الدخول السريع -->
+    <div class="role-actions no-print" id="quickAuthBar">
+      <button type="button" class="btn-navy" onclick="openLoginModal('teacher')">👩‍🏫 دخول مدرس</button>
+      <button type="button" class="btn-gold" onclick="openLoginModal('admin')">🔐 دخول مدير</button>
+      <button type="button" class="btn-print hidden" id="logoutBtn" onclick="logoutToStudent()">↩️ العودة لوضع الطالب</button>
+    </div>
+
+    <!-- نافذة تسجيل الدخول للمدرس أو المدير -->
+    <div id="loginBox" class="box hidden no-print" style="margin-top: 16px;">
+      <div class="box-title">
+        <span id="loginModalTitle">تسجيل الدخول</span>
+        <button type="button" class="btn-print" onclick="closeLoginModal()">إغلاق</button>
+      </div>
+      <div class="grid-2" id="teacherLoginFields">
+        <div>
+          <label for="teacherSelect">المدرس / المادة</label>
+          <select id="teacherSelect"></select>
+        </div>
+        <div>
+          <label for="teacherPasswordInput">كلمة المرور</label>
+          <input type="password" id="teacherPasswordInput" />
+        </div>
+      </div>
+      <div id="adminLoginFields" class="hidden">
+        <label for="adminPasswordInput">كلمة مرور المدير</label>
+        <input type="password" id="adminPasswordInput" />
+      </div>
+      <button type="button" class="btn-primary" onclick="submitLogin()">دخول</button>
+      <div id="loginAlert"></div>
+    </div>
+
+    <!-- لوحة المدرس -->
+    <div id="teacherPanel" class="box hidden no-print" style="margin-top: 16px;">
+      <div class="box-title">
+        <span id="teacherPanelTitle">لوحة رصد المدرس</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div>
+          <label for="teacherSemesterSelect">الفصل الدراسي</label>
+          <select id="teacherSemesterSelect" onchange="renderTeacherGradingTable()">
+            <option value="الفصل الأول">الفصل الأول</option>
+            <option value="الفصل الثاني">الفصل الثاني</option>
+          </select>
+        </div>
+        <div class="alert alert-info" style="margin-top: 0;">
+          رصد درجات المادة المسندة للفصل المختار
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>اسم الطالب</th>
+              <th>رقم الهوية</th>
+              <th>الصف</th>
+              <th>الدرجة (من 100)</th>
+              <th>التقدير</th>
+              <th>حفظ</th>
+            </tr>
+          </thead>
+          <tbody id="teacherStudentsBody"></tbody>
+        </table>
+      </div>
+      <div id="teacherSaveAlert"></div>
+    </div>
+
+    <!-- لوحة المدير -->
+    <div id="adminPanel" class="box hidden no-print" style="margin-top: 16px;">
+      <div class="box-title">
+        <span>لوحة إدارة النظام — المدير</span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabBtnStudents" onclick="switchAdminTab('students')">إدارة الطلاب والدرجات</button>
+        <button type="button" class="tab-btn" id="tabBtnTeachers" onclick="switchAdminTab('teachers')">إدارة المدرسين والمواد</button>
+        <button type="button" class="tab-btn" id="tabBtnSecurity" onclick="switchAdminTab('security')">تغيير كلمة مرور المدير</button>
+      </div>
+
+      <!-- تبويب الطلاب والدرجات -->
+      <div id="adminTabStudents">
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <div>
+            <label for="newStudentName">اسم الطالب</label>
+            <input type="text" id="newStudentName" />
+          </div>
+          <div>
+            <label for="newStudentId">رقم الهوية</label>
+            <input type="text" id="newStudentId" />
+          </div>
+          <div>
+            <label for="newStudentGradeLevel">الصف الدراسي</label>
+            <input type="text" id="newStudentGradeLevel" />
+          </div>
+        </div>
+        <button type="button" class="btn-navy" onclick="addStudent()">➕ إضافة طالب جديد</button>
+        <div id="adminStudentAlert"></div>
+
+        <div class="grid-2" style="margin-top: 18px; margin-bottom: 10px; align-items: end;">
+          <div>
+            <label for="adminSemesterSelect">الفصل الدراسي</label>
+            <select id="adminSemesterSelect" onchange="renderAdminStudentsTable()">
+              <option value="الفصل الأول">الفصل الأول</option>
+              <option value="الفصل الثاني">الفصل الثاني</option>
+            </select>
+          </div>
+          <div class="alert alert-info" style="margin-top: 0;">
+            تعديل الدرجات حسب الفصل المختار وحفظها
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 8px;">
+          <table>
+            <thead id="adminStudentsThead"></thead>
+            <tbody id="adminStudentsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- تبويب المدرسين والمواد -->
+      <div id="adminTabTeachers" class="hidden">
+        <div class="grid-4" style="margin-bottom: 12px;">
+          <div>
+            <label for="newTeacherName">اسم المدرس</label>
+            <input type="text" id="newTeacherName" />
+          </div>
+          <div>
+            <label for="newTeacherSubject">المادة المسندة</label>
+            <input type="text" id="newTeacherSubject" />
+          </div>
+          <div>
+            <label for="newTeacherPass">كلمة مرور المدرس</label>
+            <input type="text" id="newTeacherPass" />
+          </div>
+          <div style="display: flex; align-items: end;">
+            <button type="button" class="btn-navy" style="width: 100%;" onclick="addOrUpdateTeacher()">💾 حفظ مدرس / مادة</button>
+          </div>
+        </div>
+        <div id="adminTeacherAlert"></div>
+
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>المدرس</th>
+                <th>المادة</th>
+                <th>كلمة المرور</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="adminTeachersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- تبويب كلمة مرور المدير -->
+      <div id="adminTabSecurity" class="hidden">
+        <div class="grid-2">
+          <div>
+            <label for="currentAdminPassInput">كلمة المرور الحالية</label>
+            <input type="password" id="currentAdminPassInput" />
+          </div>
+          <div>
+            <label for="newAdminPassInput">كلمة المرور الجديدة</label>
+            <input type="password" id="newAdminPassInput" />
+          </div>
+        </div>
+        <button type="button" class="btn-gold" style="margin-top: 12px;" onclick="changeAdminPassword()">🔒 تحديث كلمة مرور المدير</button>
+        <div id="adminSecurityAlert"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      adminPass: "mwh_portal_admin_pass_v1",
+      teachers: "mwh_portal_teachers_v1",
+      students: "mwh_portal_students_v1"
+    };
+
+    const SEMESTERS = ["الفصل الأول", "الفصل الثاني"];
+
+    const DEFAULT_TEACHERS = [
+      { id: "t_ar", name: "أ. محمد رائد حمد", subject: "اللغة العربية", password: "111" },
+      { id: "t_ma", name: "أ. محمد رائد حمد", subject: "الرياضيات", password: "222" },
+      { id: "t_sc", name: "أ. محمد رائد حمد", subject: "العلوم الحياتية", password: "333" },
+      { id: "t_en", name: "أ. محمد رائد حمد", subject: "اللغة الإنجليزية", password: "444" }
+    ];
+
+    function createEmptySemesters(s1Map = {}, s2Map = {}) {
+      return {
+        "الفصل الأول": { ...s1Map },
+        "الفصل الثاني": { ...s2Map }
+      };
+    }
+
+    const DEFAULT_STUDENTS = [
+      {
+        id: "st_1",
+        name: "محمد حمد",
+        nationalId: "422",
+        gradeLevel: "الصف الثاني",
+        semesters: createEmptySemesters(
+          {
+            "اللغة العربية": 70,
+            "الرياضيات": 72,
+            "العلوم الحياتية": 70,
+            "اللغة الإنجليزية": 69
+          },
+          {}
+        )
+      }
+    ];
+
+    function normalizeStudentRecord(st) {
+      const baseSemesters = createEmptySemesters();
+      if (st.semesters && typeof st.semesters === "object") {
+        SEMESTERS.forEach((sem) => {
+          baseSemesters[sem] = { ...(st.semesters[sem] || {}) };
+        });
+      } else if (st.grades && typeof st.grades === "object") {
+        baseSemesters["الفصل الأول"] = { ...st.grades };
+      }
+      return {
+        id: st.id || ("st_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        name: (st.name || "").trim(),
+        nationalId: (st.nationalId || "").trim(),
+        gradeLevel: (st.gradeLevel || "الصف الثاني").trim(),
+        semesters: baseSemesters
+      };
+    }
+
+    function loadState() {
+      let adminPass = localStorage.getItem(STORAGE_KEYS.adminPass);
+      if (!adminPass) {
+        adminPass = "admin123";
+        localStorage.setItem(STORAGE_KEYS.adminPass, adminPass);
+      }
+
+      let teachers;
+      try {
+        teachers = JSON.parse(localStorage.getItem(STORAGE_KEYS.teachers));
+      } catch (e) {}
+      if (!Array.isArray(teachers) || teachers.length === 0) {
+        teachers = DEFAULT_TEACHERS.slice();
+        localStorage.setItem(STORAGE_KEYS.teachers, JSON.stringify(teachers));
+      }
+
+      let students;
+      try {
+        students = JSON.parse(localStorage.getItem(STORAGE_KEYS.students));
+      } catch (e) {}
+      if (!Array.isArray(students) || students.length === 0) {
+        students = DEFAULT_STUDENTS.map(normalizeStudentRecord);
+        localStorage.setItem(STORAGE_KEYS.students, JSON.stringify(students));
+      } else {
+        students = students.map(normalizeStudentRecord);
+      }
+
+      return { adminPass, teachers, students };
+    }
+
+    let state = loadState();
+    let currentRole = "student";
+    let activeTeacher = null;
+    let activeLoginMode = "teacher";
+    let lastSearchedStudentId = null;
+
+    function saveTeachers() {
+      localStorage.setItem(STORAGE_KEYS.teachers, JSON.stringify(state.teachers));
+    }
+
+    function saveStudents() {
+      localStorage.setItem(STORAGE_KEYS.students, JSON.stringify(state.students));
+    }
+
+    function saveAdminPass(newPass) {
+      state.adminPass = newPass;
+      localStorage.setItem(STORAGE_KEYS.adminPass, newPass);
+    }
+
+    function getSubjectsList() {
+      const set = new Set();
+      state.teachers.forEach((t) => {
+        if (t.subject && t.subject.trim()) set.add(t.subject.trim());
+      });
+      state.students.forEach((st) => {
+        SEMESTERS.forEach((sem) => {
+          Object.keys(st.semesters[sem] || {}).forEach((subj) => {
+            if (subj && subj.trim()) set.add(subj.trim());
+          });
+        });
+      });
+      return Array.from(set);
+    }
+
+    function getGradeLabel(percentage) {
+      if (percentage >= 90) return "ممتاز";
+      if (percentage >= 80) return "جيد جداً";
+      if (percentage >= 70) return "جيد";
+      if (percentage >= 60) return "مقبول";
+      return "ضعيف";
+    }
+
+    function getSelectedPublicSemester() {
+      const sel = document.getElementById("publicSemesterSelect");
+      return sel && sel.value ? sel.value : "الفصل الأول";
+    }
+
+    function onPublicSemesterChange() {
+      const sem = getSelectedPublicSemester();
+      const hint = document.getElementById("semesterHint");
+      if (hint) {
+        hint.textContent = `${sem} — المعدل التراكمي من 100`;
+      }
+      if (lastSearchedStudentId) {
+        const st = state.students.find((s) => s.id === lastSearchedStudentId);
+        if (st) renderStudentResultCard(st, sem);
+      }
+    }
+
+    function computeSemesterSummary(student, semester) {
+      const subjects = getSubjectsList();
+      const semGrades = student.semesters[semester] || {};
+      let totalScore = 0;
+      let maxTotal = 0;
+      const rows = [];
+
+      subjects.forEach((subj) => {
+        const raw = semGrades[subj];
+        const hasScore = raw !== undefined && raw !== null && raw !== "" && !Number.isNaN(Number(raw));
+        const score = hasScore ? Math.max(0, Math.min(100, Number(raw))) : 0;
+        totalScore += score;
+        maxTotal += 100;
+        rows.push({
+          subject: subj,
+          maxScore: 100,
+          score: hasScore ? score : "-",
+          numericScore: score,
+          hasScore,
+          gradeLabel: hasScore ? getGradeLabel(score) : "غير مرصود"
+        });
+      });
+
+      const percentage = maxTotal > 0 ? Number(((totalScore / maxTotal) * 100).toFixed(1)) : 0;
+      const overallGrade = maxTotal > 0 ? getGradeLabel(percentage) : "-";
+
+      return { rows, totalScore, maxTotal, percentage, overallGrade };
+    }
+
+    function computeCumulativeAverage(student) {
+      const semesterPercentages = [];
+      SEMESTERS.forEach((sem) => {
+        const semGrades = student.semesters[sem] || {};
+        const numericVals = Object.values(semGrades)
+          .filter((v) => v !== undefined && v !== null && v !== "" && !Number.isNaN(Number(v)))
+          .map((v) => Math.max(0, Math.min(100, Number(v))));
+        if (numericVals.length > 0) {
+          const sum = numericVals.reduce((acc, n) => acc + n, 0);
+          const avg = sum / numericVals.length;
+          semesterPercentages.push(avg);
+        }
+      });
+
+      if (semesterPercentages.length === 0) {
+        return { cumulativeAvg: 0, cumulativeGrade: "-", semestersCount: 0 };
+      }
+
+      const totalAvg = semesterPercentages.reduce((acc, n) => acc + n, 0) / semesterPercentages.length;
+      const rounded = Number(totalAvg.toFixed(1));
+      return {
+        cumulativeAvg: rounded,
+        cumulativeGrade: getGradeLabel(rounded),
+        semestersCount: semesterPercentages.length
+      };
+    }
+
+    function searchStudentResult() {
+      const nameInput = document.getElementById("queryName").value.trim();
+      const idInput = document.getElementById("queryNationalId").value.trim();
+      const alertBox = document.getElementById("studentSearchAlert");
+      alertBox.innerHTML = "";
+
+      if (!nameInput || !idInput) {
+        lastSearchedStudentId = null;
+        document.getElementById("resultCard").classList.add("hidden");
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال اسم الطالب ورقم الهوية.</div>`;
+        return;
+      }
+
+      const found = state.students.find(
+        (st) =>
+          st.name.trim().toLowerCase() === nameInput.toLowerCase() &&
+          st.nationalId.trim() === idInput
+      );
+
+      if (!found) {
+        lastSearchedStudentId = null;
+        document.getElementById("resultCard").classList.add("hidden");
+        alertBox.innerHTML = `<div class="alert alert-danger">لم يتم العثور على طالب مطابق.</div>`;
+        return;
+      }
+
+      lastSearchedStudentId = found.id;
+      renderStudentResultCard(found, getSelectedPublicSemester());
+    }
+
+    function renderStudentResultCard(student, semester) {
+      const card = document.getElementById("resultCard");
+      const summary = computeSemesterSummary(student, semester);
+      const cumulative = computeCumulativeAverage(student);
+
+      document.getElementById("reportStudentLine").textContent =
+        `الاسم: ${student.name} | الهوية: ${student.nationalId}`;
+      document.getElementById("reportMetaLine").innerHTML =
+        `<span>الصف: ${escapeHtml(student.gradeLevel)}</span>
+         <span>الفصل: <strong>${escapeHtml(semester)}</strong></span>`;
+
+      const tbody = document.getElementById("resultTableBody");
+      if (summary.rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">لا توجد مواد مسجلة.</td></tr>`;
+      } else {
+        tbody.innerHTML = summary.rows
+          .map(
+            (r) => `
+          <tr>
+            <td style="font-weight: 700;">${escapeHtml(r.subject)}</td>
+            <td>${r.maxScore}</td>
+            <td style="font-weight: 700;">${r.score}</td>
+            <td><span class="grade-badge">${escapeHtml(r.gradeLabel)}</span></td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+
+      document.getElementById("semesterSummaryBar").innerHTML = `
+        <div>المجموع: <span class="gold-text">${summary.totalScore} / ${summary.maxTotal}</span></div>
+        <div>النسبة: <span class="gold-text">${summary.percentage}%</span></div>
+        <div>التقدير: <span class="gold-text">${escapeHtml(summary.overallGrade)}</span></div>
+      `;
+
+      document.getElementById("cumulativeStats").innerHTML = `
+        <span>المعدل التراكمي: <strong>${cumulative.cumulativeAvg} / 100</strong></span>
+        <span>التقدير التراكمي: <strong>${escapeHtml(cumulative.cumulativeGrade)}</strong></span>
+        <span>الفصول المحتسبة: <strong>${cumulative.semestersCount}</strong></span>
+      `;
+
+      card.classList.remove("hidden");
+    }
+
+    function openLoginModal(mode) {
+      activeLoginMode = mode;
+      const loginBox = document.getElementById("loginBox");
+      const titleEl = document.getElementById("loginModalTitle");
+      const teacherFields = document.getElementById("teacherLoginFields");
+      const adminFields = document.getElementById("adminLoginFields");
+      document.getElementById("loginAlert").innerHTML = "";
+      document.getElementById("teacherPasswordInput").value = "";
+      document.getElementById("adminPasswordInput").value = "";
+
+      if (mode === "teacher") {
+        titleEl.textContent = "دخول مدرس";
+        teacherFields.classList.remove("hidden");
+        adminFields.classList.add("hidden");
+        populateTeacherSelect();
+      } else {
+        titleEl.textContent = "دخول مدير";
+        teacherFields.classList.add("hidden");
+        adminFields.classList.remove("hidden");
+      }
+
+      loginBox.classList.remove("hidden");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginBox").classList.add("hidden");
+    }
+
+    function populateTeacherSelect() {
+      const sel = document.getElementById("teacherSelect");
+      sel.innerHTML = state.teachers
+        .map(
+          (t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} — ${escapeHtml(t.subject)}</option>`
+        )
+        .join("");
+    }
+
+    function submitLogin() {
+      const alertEl = document.getElementById("loginAlert");
+      alertEl.innerHTML = "";
+
+      if (activeLoginMode === "teacher") {
+        const tid = document.getElementById("teacherSelect").value;
+        const pass = document.getElementById("teacherPasswordInput").value;
+        const teacher = state.teachers.find((t) => t.id === tid);
+        if (!teacher || teacher.password !== pass) {
+          alertEl.innerHTML = `<div class="alert alert-danger">كلمة المرور غير صحيحة.</div>`;
+          return;
+        }
+        currentRole = "teacher";
+        activeTeacher = teacher;
+        closeLoginModal();
+        updateRoleUI();
+        renderTeacherGradingTable();
+      } else {
+        const pass = document.getElementById("adminPasswordInput").value;
+        if (pass !== state.adminPass) {
+          alertEl.innerHTML = `<div class="alert alert-danger">كلمة المرور غير صحيحة.</div>`;
+          return;
+        }
+        currentRole = "admin";
+        activeTeacher = null;
+        closeLoginModal();
+        updateRoleUI();
+        renderAdminStudentsTable();
+        renderAdminTeachersTable();
+      }
+    }
+
+    function logoutToStudent() {
+      currentRole = "student";
+      activeTeacher = null;
+      updateRoleUI();
+    }
+
+    function updateRoleUI() {
+      const badge = document.getElementById("roleBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const teacherPanel = document.getElementById("teacherPanel");
+      const adminPanel = document.getElementById("adminPanel");
+
+      teacherPanel.classList.add("hidden");
+      adminPanel.classList.add("hidden");
+
+      if (currentRole === "student") {
+        badge.textContent = "وضع الطالب (استعلام فقط)";
+        logoutBtn.classList.add("hidden");
+      } else if (currentRole === "teacher" && activeTeacher) {
+        badge.textContent = `وضع المدرس: ${activeTeacher.subject}`;
+        logoutBtn.classList.remove("hidden");
+        teacherPanel.classList.remove("hidden");
+        document.getElementById("teacherPanelTitle").textContent =
+          `لوحة رصد المدرس (${activeTeacher.name}) — مادة: ${activeTeacher.subject}`;
+      } else if (currentRole === "admin") {
+        badge.textContent = "وضع المدير (تحكم كامل)";
+        logoutBtn.classList.remove("hidden");
+        adminPanel.classList.remove("hidden");
+      }
+    }
+
+    function renderTeacherGradingTable() {
+      if (!activeTeacher) return;
+      const sem = document.getElementById("teacherSemesterSelect").value || "الفصل الأول";
+      const tbody = document.getElementById("teacherStudentsBody");
+      const subj = activeTeacher.subject;
+
+      tbody.innerHTML = state.students
+        .map((st, idx) => {
+          const val = st.semesters[sem] && st.semesters[sem][subj] !== undefined ? st.semesters[sem][subj] : "";
+          const hasNum = val !== "" && !Number.isNaN(Number(val));
+          const gradeText = hasNum ? getGradeLabel(Number(val)) : "-";
+          return `
+            <tr>
+              <td style="font-weight: 700;">${escapeHtml(st.name)}</td>
+              <td>${escapeHtml(st.nationalId)}</td>
+              <td>${escapeHtml(st.gradeLevel)}</td>
+              <td>
+                <input type="number" min="0" max="100" class="inline-input"
+                  id="t_score_${idx}" value="${escapeHtml(String(val))}"
+                  oninput="updateTeacherRowGrade(${idx})" />
+              </td>
+              <td><span class="grade-badge" id="t_grade_${idx}">${escapeHtml(gradeText)}</span></td>
+              <td>
+                <button type="button" class="btn-navy" style="padding: 6px 12px; font-size: 12px;"
+                  onclick="saveSingleTeacherGrade(${idx})">حفظ</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function updateTeacherRowGrade(idx) {
+      const inp = document.getElementById(`t_score_${idx}`);
+      const badge = document.getElementById(`t_grade_${idx}`);
+      if (!inp || !badge) return;
+      const v = inp.value;
+      if (v === "" || Number.isNaN(Number(v))) {
+        badge.textContent = "-";
+      } else {
+        const clamped = Math.max(0, Math.min(100, Number(v)));
+        badge.textContent = getGradeLabel(clamped);
+      }
+    }
+
+    function saveSingleTeacherGrade(idx) {
+      if (!activeTeacher) return;
+      const sem = document.getElementById("teacherSemesterSelect").value || "الفصل الأول";
+      const inp = document.getElementById(`t_score_${idx}`);
+      const alertBox = document.getElementById("teacherSaveAlert");
+      const raw = inp.value.trim();
+
+      if (raw === "" || Number.isNaN(Number(raw))) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال درجة صحيحة بين 0 و 100.</div>`;
+        return;
+      }
+
+      const score = Math.max(0, Math.min(100, Number(raw)));
+      inp.value = score;
+      state.students[idx].semesters[sem][activeTeacher.subject] = score;
+      saveStudents();
+      updateTeacherRowGrade(idx);
+
+      alertBox.innerHTML = `<div class="alert alert-success">تم حفظ الدرجة.</div>`;
+
+      if (lastSearchedStudentId === state.students[idx].id) {
+        renderStudentResultCard(state.students[idx], getSelectedPublicSemester());
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ["students", "teachers", "security"].forEach((t) => {
+        document.getElementById(`adminTab${capitalize(t)}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tabBtn${capitalize(t)}`).classList.toggle("active", t === tab);
+      });
+      if (tab === "students") renderAdminStudentsTable();
+      if (tab === "teachers") renderAdminTeachersTable();
+    }
+
+    function addStudent() {
+      const name = document.getElementById("newStudentName").value.trim();
+      const nationalId = document.getElementById("newStudentId").value.trim();
+      const gradeLevel = document.getElementById("newStudentGradeLevel").value.trim() || "الصف الثاني";
+      const alertBox = document.getElementById("adminStudentAlert");
+
+      if (!name || !nationalId) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال اسم الطالب ورقم الهوية.</div>`;
+        return;
+      }
+
+      const duplicate = state.students.some((s) => s.nationalId === nationalId);
+      if (duplicate) {
+        alertBox.innerHTML = `<div class="alert alert-danger">رقم الهوية مسجل مسبقاً.</div>`;
+        return;
+      }
+
+      state.students.push(
+        normalizeStudentRecord({
+          id: "st_" + Date.now(),
+          name,
+          nationalId,
+          gradeLevel,
+          semesters: createEmptySemesters()
+        })
+      );
+      saveStudents();
+      document.getElementById("newStudentName").value = "";
+      document.getElementById("newStudentId").value = "";
+      alertBox.innerHTML = `<div class="alert alert-success">تمت إضافة الطالب.</div>`;
+      renderAdminStudentsTable();
+    }
+
+    function renderAdminStudentsTable() {
+      const sem = document.getElementById("adminSemesterSelect").value || "الفصل الأول";
+      const subjects = getSubjectsList();
+      const thead = document.getElementById("adminStudentsThead");
+      const tbody = document.getElementById("adminStudentsTbody");
+
+      thead.innerHTML = `
+        <tr>
+          <th>الطالب</th>
+          <th>الهوية</th>
+          <th>الصف</th>
+          ${subjects.map((sub) => `<th>${escapeHtml(sub)}</th>`).join("")}
+          <th>المعدل التراكمي</th>
+          <th>إجراءات</th>
+        </tr>
+      `;
+
+      tbody.innerHTML = state.students
+        .map((st, sIdx) => {
+          const cum = computeCumulativeAverage(st);
+          const subjCells = subjects
+            .map((sub, subIdx) => {
+              const val = st.semesters[sem] && st.semesters[sem][sub] !== undefined ? st.semesters[sem][sub] : "";
+              return `
+                <td>
+                  <input type="number" min="0" max="100" class="inline-input"
+                    id="adm_g_${sIdx}_${subIdx}" value="${escapeHtml(String(val))}" />
+                </td>
+              `;
+            })
+            .join("");
+
+          return `
+            <tr>
+              <td style="font-weight: 700;">${escapeHtml(st.name)}</td>
+              <td>${escapeHtml(st.nationalId)}</td>
+              <td>${escapeHtml(st.gradeLevel)}</td>
+              ${subjCells}
+              <td><span class="grade-badge">${cum.cumulativeAvg}/100</span></td>
+              <td style="white-space: nowrap;">
+                <button type="button" class="btn-navy" style="padding: 6px 10px; font-size: 12px;"
+                  onclick="saveAdminStudentGrades(${sIdx})">حفظ</button>
+                <button type="button" class="btn-danger" onclick="deleteStudent(${sIdx})">حذف</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function saveAdminStudentGrades(sIdx) {
+      const sem = document.getElementById("adminSemesterSelect").value || "الفصل الأول";
+      const subjects = getSubjectsList();
+      const st = state.students[sIdx];
+      if (!st) return;
+
+      subjects.forEach((sub, subIdx) => {
+        const inp = document.getElementById(`adm_g_${sIdx}_${subIdx}`);
+        if (!inp) return;
+        const raw = inp.value.trim();
+        if (raw === "") {
+          delete st.semesters[sem][sub];
+        } else {
+          const clamped = Math.max(0, Math.min(100, Number(raw)));
+          inp.value = clamped;
+          st.semesters[sem][sub] = clamped;
+        }
+      });
+
+      saveStudents();
+      renderAdminStudentsTable();
+      document.getElementById("adminStudentAlert").innerHTML =
+        `<div class="alert alert-success">تم حفظ الدرجات.</div>`;
+
+      if (lastSearchedStudentId === st.id) {
+        renderStudentResultCard(st, getSelectedPublicSemester());
+      }
+    }
+
+    function deleteStudent(sIdx) {
+      const st = state.students[sIdx];
+      if (!st) return;
+      if (!confirm(`هل أنت متأكد من حذف (${st.name})؟`)) return;
+      if (lastSearchedStudentId === st.id) {
+        lastSearchedStudentId = null;
+        document.getElementById("resultCard").classList.add("hidden");
+      }
+      state.students.splice(sIdx, 1);
+      saveStudents();
+      renderAdminStudentsTable();
+    }
+
+    function addOrUpdateTeacher() {
+      const name = document.getElementById("newTeacherName").value.trim();
+      const subject = document.getElementById("newTeacherSubject").value.trim();
+      const password = document.getElementById("newTeacherPass").value.trim();
+      const alertBox = document.getElementById("adminTeacherAlert");
+
+      if (!name || !subject || !password) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى تعبئة جميع الحقول.</div>`;
+        return;
+      }
+
+      const existingIdx = state.teachers.findIndex(
+        (t) => t.subject.trim().toLowerCase() === subject.toLowerCase()
+      );
+
+      if (existingIdx >= 0) {
+        state.teachers[existingIdx].name = name;
+        state.teachers[existingIdx].subject = subject;
+        state.teachers[existingIdx].password = password;
+        alertBox.innerHTML = `<div class="alert alert-success">تم تحديث المادة.</div>`;
+      } else {
+        state.teachers.push({
+          id: "t_" + Date.now(),
+          name,
+          subject,
+          password
+        });
+        alertBox.innerHTML = `<div class="alert alert-success">تمت إضافة المدرس.</div>`;
+      }
+
+      saveTeachers();
+      document.getElementById("newTeacherName").value = "";
+      document.getElementById("newTeacherSubject").value = "";
+      document.getElementById("newTeacherPass").value = "";
+      renderAdminTeachersTable();
+      renderAdminStudentsTable();
+    }
+
+    function renderAdminTeachersTable() {
+      const tbody = document.getElementById("adminTeachersTbody");
+      tbody.innerHTML = state.teachers
+        .map(
+          (t, idx) => `
+          <tr>
+            <td style="font-weight: 700;">${escapeHtml(t.name)}</td>
+            <td>${escapeHtml(t.subject)}</td>
+            <td><code>${escapeHtml(t.password)}</code></td>
+            <td>
+              <button type="button" class="btn-danger" onclick="deleteTeacher(${idx})">حذف</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function deleteTeacher(idx) {
+      if (state.teachers.length <= 1) {
+        document.getElementById("adminTeacherAlert").innerHTML =
+          `<div class="alert alert-danger">يجب بقاء مادة واحدة على الأقل.</div>`;
+        return;
+      }
+      state.teachers.splice(idx, 1);
+      saveTeachers();
+      renderAdminTeachersTable();
+      renderAdminStudentsTable();
+    }
+
+    function changeAdminPassword() {
+      const curr = document.getElementById("currentAdminPassInput").value;
+      const next = document.getElementById("newAdminPassInput").value.trim();
+      const alertBox = document.getElementById("adminSecurityAlert");
+
+      if (curr !== state.adminPass) {
+        alertBox.innerHTML = `<div class="alert alert-danger">كلمة المرور الحالية غير صحيحة.</div>`;
+        return;
+      }
+      if (!next || next.length < 4) {
+        alertBox.innerHTML = `<div class="alert alert-danger">كلمة المرور يجب أن تكون 4 أحرف على الأقل.</div>`;
+        return;
+      }
+
+      saveAdminPass(next);
+      document.getElementById("currentAdminPassInput").value = "";
+      document.getElementById("newAdminPassInput").value = "";
+      alertBox.innerHTML = `<div class="alert alert-success">تم تحديث كلمة المرور.</div>`;
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    (function initPortal() {
+      updateRoleUI();
+      lastSearchedStudentId = null;
+      document.getElementById("resultCard").classList.add("hidden");
+    })();
+  </script>
+</body>
+</html>
