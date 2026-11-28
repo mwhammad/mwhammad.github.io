@@ -1929,7 +1929,8 @@
         return;
       }
 
-      const lines = rawText.split(/?
+      const lines = rawText.split(/
+?
 /).map((l) => l.trim()).filter(Boolean);
       let addedCount = 0;
       let skippedCount = 0;
