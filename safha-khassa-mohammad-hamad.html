@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة خاصة أ. محمد رائد حمد - بوابة الدرجات والاختبارات</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --navy-2: #193f6e;
+      --accent: #0d7377;
+      --accent-hover: #09575a;
+      --gold: #d49b1a;
+      --gold-hover: #b88412;
+      --moodle: #f98012;
+      --moodle-hover: #df6c05;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #1c2833;
+      --muted: #5d6d7e;
+      --border: #d5dde6;
+      --success-bg: #e8f8f5;
+      --success-text: #0e6251;
+      --danger-bg: #fdedec;
+      --danger-text: #922b21;
+      --info-bg: #ebf5fb;
+      --info-text: #1b4f72;
+      --warn-bg: #fef9e7;
+      --warn-text: #7d6608;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #0f294a 0%, #193f6e 230px, var(--bg) 230px);
+      min-height: 100vh;
+      color: var(--text);
+      padding: 20px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 26px rgba(15, 41, 74, 0.16);
+      border-right: 6px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .header-banner h1 {
+      font-size: 22px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .header-banner p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-badge {
+      background: #fff8e6;
+      color: #7d5a00;
+      border: 1px solid #f3d27a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .box-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #edf2f7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .header-banner h1 {
+        font-size: 19px;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c5d0dc;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.14);
+    }
+
+    button, a.btn-link {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    button:active, a.btn-link:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-2);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1c2833;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-moodle {
+      background: var(--moodle);
+      color: #fff;
+    }
+
+    .btn-moodle:hover {
+      background: var(--moodle-hover);
+    }
+
+    .btn-danger {
+      background: #c0392b;
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger:hover {
+      background: #9e2d21;
+    }
+
+    .btn-print {
+      background: #eef3f8;
+      color: var(--navy);
+      border: 1px solid #c5d0dc;
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    .btn-print:hover {
+      background: #e1e9f2;
+    }
+
+    .role-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #f5b7b1;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a3e4d7;
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid #aed6f1;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #f9e79f;
+    }
+
+    .moodle-exam-card {
+      border: 2px solid #f9b06b;
+      background: linear-gradient(180deg, #fffcf8 0%, #fff5eb 100%);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .days-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .day-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid #c5d0dc;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .day-chip input {
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    .exam-list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .exam-list-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exam-item {
+      background: #ffffff;
+      border: 1px solid #e6cdb3;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .exam-item-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .exam-item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .status-open {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a3e4d7;
+    }
+
+    .status-closed {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #f5b7b1;
+    }
+
+    .moodle-embed-frame {
+      width: 100%;
+      height: 520px;
+      border: 1.5px solid #d5dde6;
+      border-radius: 10px;
+      background: #fff;
+      margin-top: 12px;
+    }
+
+    .official-certificate {
+      border: 3px double var(--navy);
+      border-radius: 14px;
+      padding: 22px 20px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .cert-top-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .cert-top-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .cert-school-box {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .cert-school-line {
+      display: inline-block;
+      min-width: 170px;
+      border-bottom: 1.5px dotted var(--navy);
+      padding: 0 6px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .cert-main-title {
+      text-align: center;
+    }
+
+    .cert-main-title h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .cert-main-title span {
+      display: inline-block;
+      background: #fff8e6;
+      color: #7d5a00;
+      border: 1px solid #f3d27a;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cert-date-box {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+      .cert-date-box {
+        text-align: center;
+      }
+    }
+
+    .report-header {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .student-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .student-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .student-info-grid span strong {
+      color: var(--navy);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 10px;
+      text-align: center;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e5ecf2;
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #eef4fa;
+      color: var(--navy);
+      border: 1px solid #cfe0f0;
+    }
+
+    .summary-bar {
+      margin-top: 14px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .summary-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-bar .gold-text {
+      color: #ffd166;
+    }
+
+    .cumulative-card {
+      margin-top: 12px;
+      background: #f4f9f8;
+      border: 1.5px solid #9fd6d2;
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cumulative-card .title {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .cumulative-card .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-hover);
+    }
+
+    .cert-signatures {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .cert-signatures {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .signature-card {
+      background: #f8fafc;
+      border: 1px solid #d5dde6;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .signature-role {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .signature-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .signature-line {
+      width: 150px;
+      margin: 0 auto;
+      border-bottom: 1.5px dashed #94a3b8;
+      font-size: 11px;
+      color: var(--muted);
+      padding-bottom: 2px;
+    }
+
+    .honor-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fffdf6 0%, #fff6db 100%);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(212, 155, 26, 0.16);
+    }
+
+    .honor-ribbon {
+      display: inline-block;
+      background: var(--navy);
+      color: #ffd166;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .honor-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .honor-body {
+      font-size: 15px;
+      color: var(--text);
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .honor-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .honor-pill {
+      background: #ffffff;
+      border: 1px solid #e6c46d;
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .honor-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #d8b456;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: #edf2f7;
+      color: var(--navy);
+      font-size: 13px;
+      padding: 8px 14px;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .sub-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .calc-result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .calc-result-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .calc-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .calc-stat .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .calc-stat .val {
+      font-size: 18px;
+      color: var(--navy);
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .inline-input {
+      width: 82px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .box, .header-banner, .honor-box {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+      .official-certificate {
+        border: 3px double #0f294a !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-banner no-print">
+      <div>
+        <h1>صفحة خاصة أ. محمد رائد حمد</h1>
+        <p>البوابة الرسمية لرصد درجات الطلاب، الاختبارات الإلكترونية عبر مودل، والشهادات المدرسية</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-moodle" onclick="toggleMoodlePortal()">📝 مودل (Moodle)</button>
+        <div id="roleBadge" class="role-badge">وضع الطالب (استعلام فقط)</div>
+      </div>
+    </div>
+
+    <div id="moodleExamSection" class="box hidden no-print">
+      <div class="box-title">
+        <span>📝 بوابة اختبارات مودل (Moodle)</span>
+        <button type="button" class="btn-print" onclick="toggleMoodlePortal()">إغلاق</button>
+      </div>
+
+      <div id="moodleStudentLoginStep" class="moodle-exam-card">
+        <div style="font-weight: 800; color: var(--navy); margin-bottom: 10px;">
+          الدخول إلى اختبارات مودل — أدخل اسم الطالب ورقم الهوية لعرض الامتحانات المتاحة لك
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="moodleStudentNameInput">اسم الطالب</label>
+            <input type="text" id="moodleStudentNameInput" placeholder="مثال: محمد حمد" autocomplete="off" />
+          </div>
+          <div>
+            <label for="moodleStudentIdInput">رقم الهوية</label>
+            <input type="text" id="moodleStudentIdInput" placeholder="مثال: 422" autocomplete="off" />
+          </div>
+        </div>
+        <button type="button" class="btn-moodle" style="width: 100%; margin-top: 12px;" onclick="loginStudentToMoodle()">
+          دخول لعرض الامتحانات المتاحة
+        </button>
+        <div id="moodleLoginAlert"></div>
+      </div>
+
+      <div id="moodleStudentExamsStep" class="moodle-exam-card hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #ebd2b7;">
+          <div>
+            <strong style="color: var(--navy); font-size: 15px;">الطالب: <span id="moodleActiveStudentName"></span></strong>
+            <span style="color: var(--muted); font-size: 13px; margin-right: 8px;">(هوية: <span id="moodleActiveStudentId"></span>)</span>
+          </div>
+          <div style="display: flex; flex-wrap: gap: 8px; align-items: center;">
+            <span id="moodleCurrentClockBadge" class="role-badge"></span>
+            <button type="button" class="btn-print" onclick="logoutStudentFromMoodle()">تغيير الطالب</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="align-items: end;">
+          <div>
+            <label for="examFilterSubject">تصفية حسب المادة</label>
+            <select id="examFilterSubject" onchange="renderStudentExamsList()"></select>
+          </div>
+          <div>
+            <label for="examFilterSemester">الفصل الدراسي</label>
+            <select id="examFilterSemester" onchange="renderStudentExamsList()">
+              <option value="الكل">كل الفصول</option>
+              <option value="الفصل الأول">الفصل الأول</option>
+              <option value="الفصل الثاني">الفصل الثاني</option>
+            </select>
+          </div>
+          <div>
+            <label for="examAvailabilityFilter">حالة التوفر الآن</label>
+            <select id="examAvailabilityFilter" onchange="renderStudentExamsList()">
+              <option value="الكل">كل الامتحانات المجدولة</option>
+              <option value="متاح الآن">المتاح الآن فقط</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="studentExamsList" class="exam-list-grid"></div>
+
+        <div id="moodleEmbedWrapper" class="hidden">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px;">
+            <strong id="moodleEmbedTitle" style="color: var(--navy); font-size: 14px;"></strong>
+            <button type="button" class="btn-print" onclick="closeMoodleEmbed()">إخفاء الإطار المدمج</button>
+          </div>
+          <iframe id="moodleIframe" class="moodle-embed-frame" src="" title="اختبار مودل"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div id="gradeCalculatorBox" class="box no-print">
+      <div class="box-title">
+        <span>🧮 حاسبة وجمع الدرجات على الموقع</span>
+        <button type="button" class="btn-print" onclick="toggleGradeCalculator()">إخفاء / إظهار</button>
+      </div>
+
+      <div id="gradeCalculatorBody">
+        <div class="sub-box" style="margin-bottom: 12px;">
+          <div class="grid-3" style="align-items: end;">
+            <div>
+              <label for="calcPresetStudent">استيراد درجات طالب مسجل (اختياري)</label>
+              <select id="calcPresetStudent" onchange="loadStudentIntoCalculator()">
+                <option value="">-- إدخال يدوي حر --</option>
+              </select>
+            </div>
+            <div>
+              <label for="calcPresetSemester">الفصل الدراسي للاستيراد</label>
+              <select id="calcPresetSemester" onchange="loadStudentIntoCalculator()">
+                <option value="الفصل الأول">الفصل الأول</option>
+                <option value="الفصل الثاني">الفصل الثاني</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" class="btn-navy" style="width: 100%;" onclick="addCalculatorRow()">➕ إضافة مادة / خانة درجة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المادة / البند</th>
+                <th>الدرجة المحصلة</th>
+                <th>النهاية العظمى</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="calcRowsTbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+          <button type="button" class="btn-navy" onclick="recalculateGrades()">🔢 احسب المجموع والمعدل</button>
+          <button type="button" class="btn-print" onclick="clearCalculatorRows()">تفريغ الخانات</button>
+        </div>
+
+        <div class="calc-result-grid">
+          <div class="calc-stat">
+            <div class="lbl">مجموع الدرجات</div>
+            <div class="val" id="calcTotalScore">0</div>
+          </div>
+          <div class="calc-stat">
+            <div class="lbl">مجموع النهايات العظمى</div>
+            <div class="val" id="calcTotalMax">0</div>
+          </div>
+          <div class="calc-stat">
+            <div class="lbl">المعدل / النسبة المئوية</div>
+            <div class="val" id="calcPercentage">0%</div>
+          </div>
+          <div class="calc-stat">
+            <div class="lbl">التقدير العام</div>
+            <div class="val" id="calcGradeLabel">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="studentSemesterBar" class="box no-print">
+      <div class="grid-2" style="align-items: end;">
+        <div>
+          <label for="publicSemesterSelect">الفصل الدراسي</label>
+          <select id="publicSemesterSelect" onchange="onPublicSemesterChange()">
+            <option value="الفصل الأول">الفصل الأول</option>
+            <option value="الفصل الثاني">الفصل الثاني</option>
+          </select>
+        </div>
+        <div id="semesterHint" class="alert alert-info" style="margin-top: 0;">
+          الفصل الأول — المعدل التراكمي من 100
+        </div>
+      </div>
+    </div>
+
+    <div id="studentSection" class="box no-print">
+      <div class="box-title">
+        <span>الاستعلام عن الشهادة المدرسية للطالب</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="queryName">اسم الطالب</label>
+          <input type="text" id="queryName" autocomplete="off" />
+        </div>
+        <div>
+          <label for="queryNationalId">رقم الهوية</label>
+          <input type="text" id="queryNationalId" autocomplete="off" />
+        </div>
+      </div>
+      <button type="button" class="btn-primary" onclick="searchStudentResult()">عرض الشهادة والنتيجة</button>
+      <div id="studentSearchAlert"></div>
+    </div>
+
+    <div id="resultCard" class="box hidden">
+      <div class="box-title no-print">
+        <span>الشهادة المدرسية الرسمية</span>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ طباعة الشهادة</button>
+      </div>
+
+      <div class="official-certificate">
+        <div class="cert-top-header">
+          <div class="cert-school-box">
+            <div>المدرسة: <span class="cert-school-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+            <div style="margin-top: 6px; font-size: 13px; color: var(--muted);">مديرية التربية والتعليم</div>
+          </div>
+
+          <div class="cert-main-title">
+            <h2>شهادة مدرسية رسمية</h2>
+            <span id="certSemesterBadge">الفصل الأول</span>
+          </div>
+
+          <div class="cert-date-box">
+            <div>تاريخ الإصدار: <span id="certIssueDate"></span></div>
+            <div style="margin-top: 4px;">الدرجة العظمى: 100</div>
+          </div>
+        </div>
+
+        <div class="report-header">
+          <div class="student-info-grid" id="certStudentDetails"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المادة الدراسية</th>
+                <th>الدرجة العظمى</th>
+                <th>درجة الطالب</th>
+                <th>التقدير</th>
+              </tr>
+            </thead>
+            <tbody id="resultTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="summary-bar" id="semesterSummaryBar"></div>
+
+        <div class="cumulative-card" id="cumulativeBox">
+          <div class="title">📊 المعدل التراكمي (من 100)</div>
+          <div class="stats" id="cumulativeStats"></div>
+        </div>
+
+        <div class="cert-signatures">
+          <div class="signature-card">
+            <div class="signature-role">مربي الصف</div>
+            <div class="signature-name" id="certHomeroomTeacherName">—</div>
+            <div class="signature-line">التوقيع</div>
+          </div>
+          <div class="signature-card">
+            <div class="signature-role">مدير المدرسة</div>
+            <div class="signature-name">أ. محمد حمد</div>
+            <div class="signature-line">التوقيع والختم</div>
+          </div>
+        </div>
+
+        <div id="honorCertificateBox" class="honor-box hidden">
+          <div class="honor-ribbon">🏅 شهادة تقدير وتفوق</div>
+          <div class="honor-title">شهادة تقدير للتميز الدراسي</div>
+          <p class="honor-body" id="honorCertificateText"></p>
+          <div class="honor-metrics" id="honorCertificateMetrics"></div>
+          <div class="honor-footer">
+            <span>مربي الصف: <strong id="honorHomeroomName">—</strong></span>
+            <span>مدير المدرسة: <strong>أ. محمد حمد</strong></span>
+            <button type="button" class="btn-gold no-print" onclick="window.print()">🖨️ طباعة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-actions no-print" id="quickAuthBar">
+      <button type="button" class="btn-navy" onclick="openLoginModal('teacher')">👩‍🏫 دخول مدرس</button>
+      <button type="button" class="btn-gold" onclick="openLoginModal('admin')">🔐 دخول مدير</button>
+      <button type="button" class="btn-print hidden" id="logoutBtn" onclick="logoutToStudent()">↩️ العودة لوضع الطالب</button>
+    </div>
+
+    <div id="loginBox" class="box hidden no-print" style="margin-top: 16px;">
+      <div class="box-title">
+        <span id="loginModalTitle">تسجيل الدخول</span>
+        <button type="button" class="btn-print" onclick="closeLoginModal()">إغلاق</button>
+      </div>
+      <div class="grid-2" id="teacherLoginFields">
+        <div>
+          <label for="teacherSelect">المدرس / المادة</label>
+          <select id="teacherSelect"></select>
+        </div>
+        <div>
+          <label for="teacherPasswordInput">كلمة المرور</label>
+          <input type="password" id="teacherPasswordInput" />
+        </div>
+      </div>
+      <div id="adminLoginFields" class="hidden">
+        <label for="adminPasswordInput">كلمة مرور المدير</label>
+        <input type="password" id="adminPasswordInput" />
+      </div>
+      <button type="button" class="btn-primary" onclick="submitLogin()">دخول</button>
+      <div id="loginAlert"></div>
+    </div>
+
+    <div id="teacherPanel" class="box hidden no-print" style="margin-top: 16px;">
+      <div class="box-title">
+        <span id="teacherPanelTitle">لوحة رصد المدرس</span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabTeacherGrades" onclick="switchTeacherTab('grades')">رصد درجات المادة</button>
+        <button type="button" class="tab-btn" id="tabTeacherExams" onclick="switchTeacherTab('exams')">اختبارات مودل لمادتي</button>
+      </div>
+
+      <div id="teacherSectionGrades">
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div>
+            <label for="teacherSemesterSelect">الفصل الدراسي</label>
+            <select id="teacherSemesterSelect" onchange="renderTeacherGradingTable()">
+              <option value="الفصل الأول">الفصل الأول</option>
+              <option value="الفصل الثاني">الفصل الثاني</option>
+            </select>
+          </div>
+          <div class="alert alert-info" style="margin-top: 0;">
+            رصد درجات المادة المسندة للفصل المختار
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الطالب</th>
+                <th>رقم الهوية</th>
+                <th>الصف</th>
+                <th>الدرجة (من 100)</th>
+                <th>التقدير</th>
+                <th>حفظ</th>
+              </tr>
+            </thead>
+            <tbody id="teacherStudentsBody"></tbody>
+          </table>
+        </div>
+        <div id="teacherSaveAlert"></div>
+      </div>
+
+      <div id="teacherSectionExams" class="hidden">
+        <div class="sub-box">
+          <div style="font-weight: 800; color: var(--navy); margin-bottom: 10px;">
+            إضافة اختبار مودل وجدولة موعد فتحه وإغلاقه لمادة: <span id="teacherExamSubjectLabel"></span>
+          </div>
+          <div class="grid-3" style="margin-bottom: 10px;">
+            <div>
+              <label for="tExamTitleInput">عنوان الاختبار</label>
+              <input type="text" id="tExamTitleInput" placeholder="مثال: اختبار الوحدة الأولى" />
+            </div>
+            <div>
+              <label for="tExamSemesterSelect">الفصل الدراسي</label>
+              <select id="tExamSemesterSelect">
+                <option value="الفصل الأول">الفصل الأول</option>
+                <option value="الفصل الثاني">الفصل الثاني</option>
+              </select>
+            </div>
+            <div>
+              <label for="tExamUrlInput">رابط الاختبار على مودل (URL)</label>
+              <input type="url" id="tExamUrlInput" placeholder="https://moodle.example.com/mod/quiz/..." />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 10px;">
+            <div>
+              <label for="tExamOpenTimeInput">وقت الفتح (من الساعة)</label>
+              <input type="time" id="tExamOpenTimeInput" value="08:00" />
+            </div>
+            <div>
+              <label for="tExamCloseTimeInput">وقت الإغلاق (إلى الساعة)</label>
+              <input type="time" id="tExamCloseTimeInput" value="22:00" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label>الأيام المتاح فيها الاختبار</label>
+            <div class="days-picker" id="tExamDaysPicker"></div>
+          </div>
+
+          <button type="button" class="btn-moodle" onclick="addTeacherExam()">➕ إضافة وجدولة اختبار مادتي</button>
+          <div id="teacherExamAlert"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>عنوان الاختبار</th>
+                <th>الفصل</th>
+                <th>الأيام المتاحة</th>
+                <th>الوقت (فتح - إغلاق)</th>
+                <th>الحالة الآن</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="teacherExamsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="box hidden no-print" style="margin-top: 16px;">
+      <div class="box-title">
+        <span>لوحة إدارة النظام (كافة الصلاحيات) — مدير المدرسة: أ. محمد حمد</span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabBtnStudents" onclick="switchAdminTab('students')">الطلاب والدرجات</button>
+        <button type="button" class="tab-btn" id="tabBtnTeachers" onclick="switchAdminTab('teachers')">المدرسون والمواد</button>
+        <button type="button" class="tab-btn" id="tabBtnExams" onclick="switchAdminTab('exams')">اختبارات مودل والوقت</button>
+        <button type="button" class="tab-btn" id="tabBtnHomeroom" onclick="switchAdminTab('homeroom')">تحديد مربي الصف</button>
+        <button type="button" class="tab-btn" id="tabBtnSecurity" onclick="switchAdminTab('security')">كلمة مرور المدير</button>
+      </div>
+
+      <div id="adminTabStudents">
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <div>
+            <label for="newStudentName">اسم الطالب</label>
+            <input type="text" id="newStudentName" />
+          </div>
+          <div>
+            <label for="newStudentId">رقم الهوية</label>
+            <input type="text" id="newStudentId" />
+          </div>
+          <div>
+            <label for="newStudentGradeLevel">الصف الدراسي</label>
+            <input type="text" id="newStudentGradeLevel" />
+          </div>
+        </div>
+        <button type="button" class="btn-navy" onclick="addStudent()">➕ إضافة طالب جديد</button>
+        <div id="adminStudentAlert"></div>
+
+        <div class="grid-2" style="margin-top: 18px; margin-bottom: 10px; align-items: end;">
+          <div>
+            <label for="adminSemesterSelect">الفصل الدراسي</label>
+            <select id="adminSemesterSelect" onchange="renderAdminStudentsTable()">
+              <option value="الفصل الأول">الفصل الأول</option>
+              <option value="الفصل الثاني">الفصل الثاني</option>
+            </select>
+          </div>
+          <div class="alert alert-info" style="margin-top: 0;">
+            تعديل الدرجات حسب الفصل المختار وحفظها
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 8px;">
+          <table>
+            <thead id="adminStudentsThead"></thead>
+            <tbody id="adminStudentsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminTabTeachers" class="hidden">
+        <div class="grid-4" style="margin-bottom: 12px;">
+          <div>
+            <label for="newTeacherName">اسم المدرس</label>
+            <input type="text" id="newTeacherName" />
+          </div>
+          <div>
+            <label for="newTeacherSubject">المادة المسندة</label>
+            <input type="text" id="newTeacherSubject" />
+          </div>
+          <div>
+            <label for="newTeacherPass">كلمة مرور المدرس</label>
+            <input type="text" id="newTeacherPass" />
+          </div>
+          <div style="display: flex; align-items: end;">
+            <button type="button" class="btn-navy" style="width: 100%;" onclick="addOrUpdateTeacher()">💾 حفظ مدرس / مادة</button>
+          </div>
+        </div>
+        <div id="adminTeacherAlert"></div>
+
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>المدرس</th>
+                <th>المادة</th>
+                <th>كلمة المرور</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="adminTeachersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminTabExams" class="hidden">
+        <div class="sub-box">
+          <div style="font-weight: 800; color: var(--navy); margin-bottom: 10px;">
+            إضافة وجدولة اختبار مودل لأي مادة
+          </div>
+          <div class="grid-4" style="margin-bottom: 10px;">
+            <div>
+              <label for="admExamSubjectSelect">المادة</label>
+              <select id="admExamSubjectSelect"></select>
+            </div>
+            <div>
+              <label for="admExamTitleInput">عنوان الاختبار</label>
+              <input type="text" id="admExamTitleInput" placeholder="مثال: اختبار نصفي" />
+            </div>
+            <div>
+              <label for="admExamSemesterSelect">الفصل الدراسي</label>
+              <select id="admExamSemesterSelect">
+                <option value="الفصل الأول">الفصل الأول</option>
+                <option value="الفصل الثاني">الفصل الثاني</option>
+              </select>
+            </div>
+            <div>
+              <label for="admExamUrlInput">رابط مودل (URL)</label>
+              <input type="url" id="admExamUrlInput" placeholder="https://moodle.example.com/..." />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 10px;">
+            <div>
+              <label for="admExamOpenTimeInput">وقت الفتح (من الساعة)</label>
+              <input type="time" id="admExamOpenTimeInput" value="08:00" />
+            </div>
+            <div>
+              <label for="admExamCloseTimeInput">وقت الإغلاق (إلى الساعة)</label>
+              <input type="time" id="admExamCloseTimeInput" value="22:00" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label>الأيام المتاح فيها الاختبار</label>
+            <div class="days-picker" id="admExamDaysPicker"></div>
+          </div>
+
+          <button type="button" class="btn-moodle" onclick="addAdminExam()">➕ إضافة وجدولة اختبار مودل</button>
+          <div id="adminExamAlert"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المادة</th>
+                <th>عنوان الاختبار</th>
+                <th>الفصل</th>
+                <th>الأيام</th>
+                <th>الوقت</th>
+                <th>الحالة الآن</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="adminExamsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminTabHomeroom" class="hidden">
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div>
+            <label for="homeroomGradeInput">الصف الدراسي</label>
+            <input type="text" id="homeroomGradeInput" />
+          </div>
+          <div>
+            <label for="homeroomTeacherSelect">اختر المربي من المدرسين</label>
+            <select id="homeroomTeacherSelect" onchange="syncHomeroomNameFromSelect()"></select>
+          </div>
+          <div>
+            <label for="homeroomTeacherCustomName">أو اكتب اسم مربي الصف</label>
+            <input type="text" id="homeroomTeacherCustomName" />
+          </div>
+        </div>
+        <button type="button" class="btn-navy" onclick="saveHomeroomAssignment()">💾 حفظ مربي الصف</button>
+        <div id="adminHomeroomAlert"></div>
+
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>الصف الدراسي</th>
+                <th>مربي الصف المعتمد</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="adminHomeroomTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminTabSecurity" class="hidden">
+        <div class="grid-2">
+          <div>
+            <label for="currentAdminPassInput">كلمة المرور الحالية</label>
+            <input type="password" id="currentAdminPassInput" />
+          </div>
+          <div>
+            <label for="newAdminPassInput">كلمة المرور الجديدة</label>
+            <input type="password" id="newAdminPassInput" />
+          </div>
+        </div>
+        <button type="button" class="btn-gold" style="margin-top: 12px;" onclick="changeAdminPassword()">🔒 تحديث كلمة مرور المدير</button>
+        <div id="adminSecurityAlert"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      adminPass: "mwh_portal_admin_pass_v1",
+      teachers: "mwh_portal_teachers_v1",
+      students: "mwh_portal_students_v1",
+      homeroomMap: "mwh_portal_homeroom_v1",
+      exams: "mwh_portal_moodle_exams_v2"
+    };
+
+    const SEMESTERS = ["الفصل الأول", "الفصل الثاني"];
+
+    const WEEK_DAYS = [
+      { code: 0, label: "الأحد" },
+      { code: 1, label: "الإثنين" },
+      { code: 2, label: "الثلاثاء" },
+      { code: 3, label: "الأربعاء" },
+      { code: 4, label: "الخميس" },
+      { code: 5, label: "الجمعة" },
+      { code: 6, label: "السبت" }
+    ];
+
+    const DEFAULT_TEACHERS = [
+      { id: "t_ar", name: "أ. محمد رائد حمد", subject: "اللغة العربية", password: "111" },
+      { id: "t_ma", name: "أ. محمد رائد حمد", subject: "الرياضيات", password: "222" },
+      { id: "t_sc", name: "أ. محمد رائد حمد", subject: "العلوم الحياتية", password: "333" },
+      { id: "t_en", name: "أ. محمد رائد حمد", subject: "اللغة الإنجليزية", password: "444" }
+    ];
+
+    const DEFAULT_HOMEROOM_MAP = {
+      "الصف الثاني": "أ. محمد رائد حمد"
+    };
+
+    const DEFAULT_EXAMS = [
+      {
+        id: "ex_default_1",
+        subject: "الرياضيات",
+        semester: "الفصل الأول",
+        title: "اختبار قصير — أساسيات الأعداد",
+        url: "https://moodle.org/demo/",
+        days: [0, 1, 2, 3, 4, 5, 6],
+        openTime: "00:00",
+        closeTime: "23:59"
+      }
+    ];
+
+    function createEmptySemesters(s1Map = {}, s2Map = {}) {
+      return {
+        "الفصل الأول": { ...s1Map },
+        "الفصل الثاني": { ...s2Map }
+      };
+    }
+
+    const DEFAULT_STUDENTS = [
+      {
+        id: "st_1",
+        name: "محمد حمد",
+        nationalId: "422",
+        gradeLevel: "الصف الثاني",
+        semesters: createEmptySemesters(
+          {
+            "اللغة العربية": 70,
+            "الرياضيات": 72,
+            "العلوم الحياتية": 70,
+            "اللغة الإنجليزية": 69
+          },
+          {}
+        )
+      }
+    ];
+
+    function normalizeStudentRecord(st) {
+      const baseSemesters = createEmptySemesters();
+      if (st.semesters && typeof st.semesters === "object") {
+        SEMESTERS.forEach((sem) => {
+          baseSemesters[sem] = { ...(st.semesters[sem] || {}) };
+        });
+      } else if (st.grades && typeof st.grades === "object") {
+        baseSemesters["الفصل الأول"] = { ...st.grades };
+      }
+      return {
+        id: st.id || ("st_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        name: (st.name || "").trim(),
+        nationalId: (st.nationalId || "").trim(),
+        gradeLevel: (st.gradeLevel || "الصف الثاني").trim(),
+        semesters: baseSemesters
+      };
+    }
+
+    function normalizeExamRecord(ex) {
+      const daysArr = Array.isArray(ex.days)
+        ? ex.days.map((d) => Number(d)).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6)
+        : [0, 1, 2, 3, 4, 5, 6];
+      return {
+        id: ex.id || ("ex_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        subject: (ex.subject || "").trim(),
+        semester: SEMESTERS.includes(ex.semester) ? ex.semester : "الفصل الأول",
+        title: (ex.title || "اختبار مودل").trim(),
+        url: (ex.url || "").trim(),
+        days: daysArr.length > 0 ? Array.from(new Set(daysArr)) : [0, 1, 2, 3, 4, 5, 6],
+        openTime: /^\d{2}:\d{2}$/.test(ex.openTime || "") ? ex.openTime : "08:00",
+        closeTime: /^\d{2}:\d{2}$/.test(ex.closeTime || "") ? ex.closeTime : "22:00"
+      };
+    }
+
+    function loadState() {
+      let adminPass = localStorage.getItem(STORAGE_KEYS.adminPass);
+      if (!adminPass) {
+        adminPass = "admin123";
+        localStorage.setItem(STORAGE_KEYS.adminPass, adminPass);
+      }
+
+      let teachers;
+      try {
+        teachers = JSON.parse(localStorage.getItem(STORAGE_KEYS.teachers));
+      } catch (e) {}
+      if (!Array.isArray(teachers) || teachers.length === 0) {
+        teachers = DEFAULT_TEACHERS.slice();
+        localStorage.setItem(STORAGE_KEYS.teachers, JSON.stringify(teachers));
+      }
+
+      let students;
+      try {
+        students = JSON.parse(localStorage.getItem(STORAGE_KEYS.students));
+      } catch (e) {}
+      if (!Array.isArray(students) || students.length === 0) {
+        students = DEFAULT_STUDENTS.map(normalizeStudentRecord);
+        localStorage.setItem(STORAGE_KEYS.students, JSON.stringify(students));
+      } else {
+        students = students.map(normalizeStudentRecord);
+      }
+
+      let homeroomMap;
+      try {
+        homeroomMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.homeroomMap));
+      } catch (e) {}
+      if (!homeroomMap || typeof homeroomMap !== "object") {
+        homeroomMap = { ...DEFAULT_HOMEROOM_MAP };
+        localStorage.setItem(STORAGE_KEYS.homeroomMap, JSON.stringify(homeroomMap));
+      }
+
+      let exams;
+      try {
+        exams = JSON.parse(localStorage.getItem(STORAGE_KEYS.exams));
+      } catch (e) {}
+      if (!Array.isArray(exams)) {
+        exams = DEFAULT_EXAMS.map(normalizeExamRecord);
+        localStorage.setItem(STORAGE_KEYS.exams, JSON.stringify(exams));
+      } else {
+        exams = exams.map(normalizeExamRecord);
+      }
+
+      return { adminPass, teachers, students, homeroomMap, exams };
+    }
+
+    let state = loadState();
+    let currentRole = "student";
+    let activeTeacher = null;
+    let activeLoginMode = "teacher";
+    let lastSearchedStudentId = null;
+    let moodleAuthenticatedStudent = null;
+
+    let calcItems = [
+      { id: 1, name: "اللغة العربية", score: 0, max: 100 },
+      { id: 2, name: "الرياضيات", score: 0, max: 100 },
+      { id: 3, name: "العلوم الحياتية", score: 0, max: 100 },
+      { id: 4, name: "اللغة الإنجليزية", score: 0, max: 100 }
+    ];
+
+    function saveTeachers() {
+      localStorage.setItem(STORAGE_KEYS.teachers, JSON.stringify(state.teachers));
+    }
+
+    function saveStudents() {
+      localStorage.setItem(STORAGE_KEYS.students, JSON.stringify(state.students));
+    }
+
+    function saveHomeroomMap() {
+      localStorage.setItem(STORAGE_KEYS.homeroomMap, JSON.stringify(state.homeroomMap));
+    }
+
+    function saveExams() {
+      localStorage.setItem(STORAGE_KEYS.exams, JSON.stringify(state.exams));
+    }
+
+    function saveAdminPass(newPass) {
+      state.adminPass = newPass;
+      localStorage.setItem(STORAGE_KEYS.adminPass, newPass);
+    }
+
+    function isValidHttpUrl(str) {
+      try {
+        const u = new URL(str);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function timeToMinutes(hhmm) {
+      if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return 0;
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function formatDaysLabels(daysArr) {
+      if (!Array.isArray(daysArr) || daysArr.length === 0) return "غير محدد";
+      if (daysArr.length === 7) return "كل أيام الأسبوع";
+      return daysArr
+        .map((d) => {
+          const found = WEEK_DAYS.find((wd) => wd.code === Number(d));
+          return found ? found.label : "";
+        })
+        .filter(Boolean)
+        .join("، ");
+    }
+
+    function getExamAvailability(exam, nowDate = new Date()) {
+      const currentDay = nowDate.getDay();
+      const currentMinutes = nowDate.getHours() * 60 + nowDate.getMinutes();
+      const openMin = timeToMinutes(exam.openTime);
+      const closeMin = timeToMinutes(exam.closeTime);
+      const dayAllowed = Array.isArray(exam.days) && exam.days.includes(currentDay);
+      const timeAllowed = currentMinutes >= openMin && currentMinutes <= closeMin;
+
+      if (dayAllowed && timeAllowed) {
+        return { open: true, reason: "متاح الآن" };
+      }
+      if (!dayAllowed) {
+        return {
+          open: false,
+          reason: `غير متاح اليوم (الأيام المتاحة: ${formatDaysLabels(exam.days)})`
+        };
+      }
+      return {
+        open: false,
+        reason: `خارج وقت الاختبار (يفتح ${exam.openTime} - يغلق ${exam.closeTime})`
+      };
+    }
+
+    function renderDayPickers() {
+      const containers = ["tExamDaysPicker", "admExamDaysPicker"];
+      containers.forEach((cid) => {
+        const el = document.getElementById(cid);
+        if (!el) return;
+        el.innerHTML = WEEK_DAYS.map(
+          (wd) => `
+          <label class="day-chip">
+            <input type="checkbox" value="${wd.code}" checked />
+            <span>${wd.label}</span>
+          </label>
+        `
+        ).join("");
+      });
+    }
+
+    function getSelectedDaysFromPicker(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return [0, 1, 2, 3, 4, 5, 6];
+      const checked = Array.from(el.querySelectorAll("input[type='checkbox']:checked")).map((cb) =>
+        Number(cb.value)
+      );
+      return checked;
+    }
+
+    function getHomeroomTeacherForGrade(gradeLevel) {
+      const key = (gradeLevel || "").trim();
+      if (key && state.homeroomMap[key]) {
+        return state.homeroomMap[key];
+      }
+      return "لم يُحدد بعد";
+    }
+
+    function getSubjectsList() {
+      const set = new Set();
+      state.teachers.forEach((t) => {
+        if (t.subject && t.subject.trim()) set.add(t.subject.trim());
+      });
+      state.exams.forEach((ex) => {
+        if (ex.subject && ex.subject.trim()) set.add(ex.subject.trim());
+      });
+      state.students.forEach((st) => {
+        SEMESTERS.forEach((sem) => {
+          Object.keys(st.semesters[sem] || {}).forEach((subj) => {
+            if (subj && subj.trim()) set.add(subj.trim());
+          });
+        });
+      });
+      return Array.from(set);
+    }
+
+    function getGradeLabel(percentage) {
+      if (percentage >= 90) return "ممتاز";
+      if (percentage >= 80) return "جيد جداً";
+      if (percentage >= 70) return "جيد";
+      if (percentage >= 60) return "مقبول";
+      return "ضعيف";
+    }
+
+    function toggleMoodlePortal() {
+      const sec = document.getElementById("moodleExamSection");
+      const willOpen = sec.classList.contains("hidden");
+      sec.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        updateMoodleClockBadge();
+        if (moodleAuthenticatedStudent) {
+          showMoodleExamsForStudent();
+        } else {
+          document.getElementById("moodleStudentLoginStep").classList.remove("hidden");
+          document.getElementById("moodleStudentExamsStep").classList.add("hidden");
+          document.getElementById("moodleLoginAlert").innerHTML = "";
+        }
+      }
+    }
+
+    function loginStudentToMoodle() {
+      const nameVal = document.getElementById("moodleStudentNameInput").value.trim();
+      const idVal = document.getElementById("moodleStudentIdInput").value.trim();
+      const alertBox = document.getElementById("moodleLoginAlert");
+      alertBox.innerHTML = "";
+
+      if (!nameVal || !idVal) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال اسم الطالب ورقم الهوية أولاً.</div>`;
+        return;
+      }
+
+      const matched = state.students.find(
+        (st) =>
+          st.name.trim().toLowerCase() === nameVal.toLowerCase() &&
+          st.nationalId.trim() === idVal
+      );
+
+      if (!matched) {
+        alertBox.innerHTML = `<div class="alert alert-danger">لم يتم العثور على طالب بهذه البيانات. تأكد من الاسم ورقم الهوية.</div>`;
+        return;
+      }
+
+      moodleAuthenticatedStudent = matched;
+      showMoodleExamsForStudent();
+    }
+
+    function showMoodleExamsForStudent() {
+      if (!moodleAuthenticatedStudent) return;
+      document.getElementById("moodleStudentLoginStep").classList.add("hidden");
+      document.getElementById("moodleStudentExamsStep").classList.remove("hidden");
+      document.getElementById("moodleActiveStudentName").textContent = moodleAuthenticatedStudent.name;
+      document.getElementById("moodleActiveStudentId").textContent = moodleAuthenticatedStudent.nationalId;
+      updateMoodleClockBadge();
+      populateExamSubjectFilter();
+      renderStudentExamsList();
+    }
+
+    function logoutStudentFromMoodle() {
+      moodleAuthenticatedStudent = null;
+      closeMoodleEmbed();
+      document.getElementById("moodleStudentExamsStep").classList.add("hidden");
+      document.getElementById("moodleStudentLoginStep").classList.remove("hidden");
+      document.getElementById("moodleLoginAlert").innerHTML = "";
+    }
+
+    function updateMoodleClockBadge() {
+      const badge = document.getElementById("moodleCurrentClockBadge");
+      if (!badge) return;
+      const now = new Date();
+      const dayLabel = WEEK_DAYS.find((d) => d.code === now.getDay())?.label || "";
+      const timeLabel = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      badge.textContent = `اليوم: ${dayLabel} | الوقت: ${timeLabel}`;
+    }
+
+    function populateExamSubjectFilter() {
+      const sel = document.getElementById("examFilterSubject");
+      if (!sel) return;
+      const prev = sel.value;
+      const subjects = getSubjectsList();
+      sel.innerHTML =
+        `<option value="الكل">كل المواد</option>` +
+        subjects.map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`).join("");
+      if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function renderStudentExamsList() {
+      if (!moodleAuthenticatedStudent) return;
+      updateMoodleClockBadge();
+      const listEl = document.getElementById("studentExamsList");
+      const subjFilter = document.getElementById("examFilterSubject").value || "الكل";
+      const semFilter = document.getElementById("examFilterSemester").value || "الكل";
+      const availFilter = document.getElementById("examAvailabilityFilter").value || "الكل";
+      const now = new Date();
+
+      const filtered = state.exams.filter((ex) => {
+        const matchSubj = subjFilter === "الكل" || ex.subject === subjFilter;
+        const matchSem = semFilter === "الكل" || ex.semester === semFilter;
+        const status = getExamAvailability(ex, now);
+        const matchAvail = availFilter === "الكل" || (availFilter === "متاح الآن" && status.open);
+        return matchSubj && matchSem && matchAvail;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="alert alert-info" style="grid-column: 1 / -1;">لا توجد امتحانات مطابقة للفلتر الحالي.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((ex) => {
+          const status = getExamAvailability(ex, now);
+          const safeUrl = isValidHttpUrl(ex.url) ? ex.url : "#";
+          const pillClass = status.open ? "status-open" : "status-closed";
+          const actionButtons = status.open
+            ? `
+              <a class="btn-link btn-moodle" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">
+                دخول الاختبار ↗
+              </a>
+              <button type="button" class="btn-print" onclick="embedMoodleExam('${escapeHtml(ex.id)}')">
+                فتح داخل الصفحة
+              </button>
+            `
+            : `
+              <button type="button" class="btn-print" disabled style="opacity: 0.65; cursor: not-allowed;">
+                مغلق حالياً
+              </button>
+            `;
+
+          return `
+            <div class="exam-item">
+              <div>
+                <div class="exam-item-title">${escapeHtml(ex.title)}</div>
+                <div class="exam-item-meta">المادة: ${escapeHtml(ex.subject)} | ${escapeHtml(ex.semester)}</div>
+                <div class="exam-item-meta">الأيام: ${escapeHtml(formatDaysLabels(ex.days))} | الوقت: ${escapeHtml(ex.openTime)} - ${escapeHtml(ex.closeTime)}</div>
+                <span class="status-pill ${pillClass}">${escapeHtml(status.reason)}</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                ${actionButtons}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function embedMoodleExam(examId) {
+      const ex = state.exams.find((e) => e.id === examId);
+      if (!ex || !isValidHttpUrl(ex.url)) return;
+      const status = getExamAvailability(ex, new Date());
+      if (!status.open) {
+        alert("هذا الاختبار غير متاح في الوقت أو اليوم الحالي.");
+        return;
+      }
+      document.getElementById("moodleEmbedTitle").textContent = `${ex.title} (${ex.subject} — ${ex.semester})`;
+      document.getElementById("moodleIframe").src = ex.url;
+      document.getElementById("moodleEmbedWrapper").classList.remove("hidden");
+    }
+
+    function closeMoodleEmbed() {
+      document.getElementById("moodleIframe").src = "";
+      document.getElementById("moodleEmbedWrapper").classList.add("hidden");
+    }
+
+    function toggleGradeCalculator() {
+      const bodyEl = document.getElementById("gradeCalculatorBody");
+      bodyEl.classList.toggle("hidden");
+    }
+
+    function populateCalculatorStudentDropdown() {
+      const sel = document.getElementById("calcPresetStudent");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML =
+        `<option value="">-- إدخال يدوي حر --</option>` +
+        state.students
+          .map(
+            (st) => `<option value="${escapeHtml(st.id)}">${escapeHtml(st.name)} (${escapeHtml(st.gradeLevel)})</option>`
+          )
+          .join("");
+      if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function loadStudentIntoCalculator() {
+      const stId = document.getElementById("calcPresetStudent").value;
+      const sem = document.getElementById("calcPresetSemester").value || "الفصل الأول";
+      if (!stId) return;
+      const st = state.students.find((s) => s.id === stId);
+      if (!st) return;
+
+      const subjects = getSubjectsList();
+      const semGrades = st.semesters[sem] || {};
+      calcItems = subjects.map((subj, idx) => {
+        const raw = semGrades[subj];
+        const num = raw !== undefined && raw !== null && raw !== "" && !Number.isNaN(Number(raw)) ? Number(raw) : 0;
+        return {
+          id: Date.now() + idx,
+          name: subj,
+          score: num,
+          max: 100
+        };
+      });
+      renderCalculatorRows();
+      recalculateGrades();
+    }
+
+    function addCalculatorRow() {
+      calcItems.push({
+        id: Date.now() + Math.random(),
+        name: `مادة ${calcItems.length + 1}`,
+        score: 0,
+        max: 100
+      });
+      renderCalculatorRows();
+      recalculateGrades();
+    }
+
+    function removeCalculatorRow(idx) {
+      calcItems.splice(idx, 1);
+      renderCalculatorRows();
+      recalculateGrades();
+    }
+
+    function clearCalculatorRows() {
+      calcItems = [];
+      renderCalculatorRows();
+      recalculateGrades();
+    }
+
+    function renderCalculatorRows() {
+      const tbody = document.getElementById("calcRowsTbody");
+      if (!tbody) return;
+
+      if (calcItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">لا توجد خانات درجات. اضغط «إضافة مادة / خانة درجة».</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = calcItems
+        .map(
+          (item, idx) => `
+        <tr>
+          <td>
+            <input type="text" value="${escapeHtml(item.name)}"
+              oninput="calcItems[${idx}].name = this.value" />
+          </td>
+          <td>
+            <input type="number" step="any" class="inline-input" value="${escapeHtml(String(item.score))}"
+              oninput="calcItems[${idx}].score = Number(this.value) || 0; recalculateGrades();" />
+          </td>
+          <td>
+            <input type="number" step="any" min="1" class="inline-input" value="${escapeHtml(String(item.max))}"
+              oninput="calcItems[${idx}].max = Math.max(1, Number(this.value) || 100); recalculateGrades();" />
+          </td>
+          <td>
+            <button type="button" class="btn-danger" onclick="removeCalculatorRow(${idx})">حذف</button>
+          </td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    function recalculateGrades() {
+      let totalScore = 0;
+      let totalMax = 0;
+
+      calcItems.forEach((item) => {
+        const s = Number(item.score) || 0;
+        const m = Number(item.max) || 0;
+        totalScore += s;
+        totalMax += m;
+      });
+
+      const pct = totalMax > 0 ? Number(((totalScore / totalMax) * 100).toFixed(1)) : 0;
+      const label = totalMax > 0 ? getGradeLabel(pct) : "-";
+
+      document.getElementById("calcTotalScore").textContent = String(Number(totalScore.toFixed(1)));
+      document.getElementById("calcTotalMax").textContent = String(Number(totalMax.toFixed(1)));
+      document.getElementById("calcPercentage").textContent = `${pct}%`;
+      document.getElementById("calcGradeLabel").textContent = label;
+    }
+
+    function getSelectedPublicSemester() {
+      const sel = document.getElementById("publicSemesterSelect");
+      return sel && sel.value ? sel.value : "الفصل الأول";
+    }
+
+    function onPublicSemesterChange() {
+      const sem = getSelectedPublicSemester();
+      const hint = document.getElementById("semesterHint");
+      if (hint) {
+        hint.textContent = `${sem} — المعدل التراكمي من 100`;
+      }
+      if (lastSearchedStudentId) {
+        const st = state.students.find((s) => s.id === lastSearchedStudentId);
+        if (st) renderStudentResultCard(st, sem);
+      }
+    }
+
+    function computeSemesterSummary(student, semester) {
+      const subjects = getSubjectsList();
+      const semGrades = student.semesters[semester] || {};
+      let totalScore = 0;
+      let maxTotal = 0;
+      const rows = [];
+
+      subjects.forEach((subj) => {
+        const raw = semGrades[subj];
+        const hasScore = raw !== undefined && raw !== null && raw !== "" && !Number.isNaN(Number(raw));
+        const score = hasScore ? Math.max(0, Math.min(100, Number(raw))) : 0;
+        totalScore += score;
+        maxTotal += 100;
+        rows.push({
+          subject: subj,
+          maxScore: 100,
+          score: hasScore ? score : "-",
+          numericScore: score,
+          hasScore,
+          gradeLabel: hasScore ? getGradeLabel(score) : "غير مرصود"
+        });
+      });
+
+      const percentage = maxTotal > 0 ? Number(((totalScore / maxTotal) * 100).toFixed(1)) : 0;
+      const overallGrade = maxTotal > 0 ? getGradeLabel(percentage) : "-";
+
+      return { rows, totalScore, maxTotal, percentage, overallGrade };
+    }
+
+    function computeCumulativeAverage(student) {
+      const semesterPercentages = [];
+      SEMESTERS.forEach((sem) => {
+        const semGrades = student.semesters[sem] || {};
+        const numericVals = Object.values(semGrades)
+          .filter((v) => v !== undefined && v !== null && v !== "" && !Number.isNaN(Number(v)))
+          .map((v) => Math.max(0, Math.min(100, Number(v))));
+        if (numericVals.length > 0) {
+          const sum = numericVals.reduce((acc, n) => acc + n, 0);
+          const avg = sum / numericVals.length;
+          semesterPercentages.push(avg);
+        }
+      });
+
+      if (semesterPercentages.length === 0) {
+        return { cumulativeAvg: 0, cumulativeGrade: "-", semestersCount: 0 };
+      }
+
+      const totalAvg = semesterPercentages.reduce((acc, n) => acc + n, 0) / semesterPercentages.length;
+      const rounded = Number(totalAvg.toFixed(1));
+      return {
+        cumulativeAvg: rounded,
+        cumulativeGrade: getGradeLabel(rounded),
+        semestersCount: semesterPercentages.length
+      };
+    }
+
+    function searchStudentResult() {
+      const nameInput = document.getElementById("queryName").value.trim();
+      const idInput = document.getElementById("queryNationalId").value.trim();
+      const alertBox = document.getElementById("studentSearchAlert");
+      alertBox.innerHTML = "";
+
+      if (!nameInput || !idInput) {
+        lastSearchedStudentId = null;
+        document.getElementById("resultCard").classList.add("hidden");
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال اسم الطالب ورقم الهوية.</div>`;
+        return;
+      }
+
+      const found = state.students.find(
+        (st) =>
+          st.name.trim().toLowerCase() === nameInput.toLowerCase() &&
+          st.nationalId.trim() === idInput
+      );
+
+      if (!found) {
+        lastSearchedStudentId = null;
+        document.getElementById("resultCard").classList.add("hidden");
+        alertBox.innerHTML = `<div class="alert alert-danger">لم يتم العثور على طالب مطابق.</div>`;
+        return;
+      }
+
+      lastSearchedStudentId = found.id;
+      renderStudentResultCard(found, getSelectedPublicSemester());
+    }
+
+    function renderHonorCertificate(student, semester, summary, cumulative, homeroomTeacher) {
+      const honorBox = document.getElementById("honorCertificateBox");
+      const textEl = document.getElementById("honorCertificateText");
+      const metricsEl = document.getElementById("honorCertificateMetrics");
+
+      const qualifies = summary.percentage >= 90 || cumulative.cumulativeAvg >= 90;
+      if (!qualifies) {
+        honorBox.classList.add("hidden");
+        return;
+      }
+
+      textEl.textContent =
+        `تمنح هذه الشهادة للطالب المتفوق ${student.name} (رقم الهوية: ${student.nationalId}) في ${student.gradeLevel} نظير تفوقه وتميزه الدراسي في ${semester} ومعدله التراكمي المشرف.`;
+
+      metricsEl.innerHTML = `
+        <span class="honor-pill">نسبة الفصل: ${summary.percentage}%</span>
+        <span class="honor-pill">المعدل التراكمي: ${cumulative.cumulativeAvg} / 100</span>
+        <span class="honor-pill">التقدير: ممتاز</span>
+      `;
+
+      document.getElementById("honorHomeroomName").textContent = homeroomTeacher;
+      honorBox.classList.remove("hidden");
+    }
+
+    function renderStudentResultCard(student, semester) {
+      const card = document.getElementById("resultCard");
+      const summary = computeSemesterSummary(student, semester);
+      const cumulative = computeCumulativeAverage(student);
+      const homeroomTeacher = getHomeroomTeacherForGrade(student.gradeLevel);
+
+      const todayStr = new Date().toLocaleDateString("ar-EG");
+      document.getElementById("certIssueDate").textContent = todayStr;
+      document.getElementById("certSemesterBadge").textContent = semester;
+
+      document.getElementById("certStudentDetails").innerHTML = `
+        <span><strong>اسم الطالب:</strong> ${escapeHtml(student.name)}</span>
+        <span><strong>رقم الهوية:</strong> ${escapeHtml(student.nationalId)}</span>
+        <span><strong>الصف الدراسي:</strong> ${escapeHtml(student.gradeLevel)}</span>
+        <span><strong>مربي الصف:</strong> ${escapeHtml(homeroomTeacher)}</span>
+      `;
+
+      document.getElementById("certHomeroomTeacherName").textContent = homeroomTeacher;
+
+      const tbody = document.getElementById("resultTableBody");
+      if (summary.rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">لا توجد مواد مسجلة.</td></tr>`;
+      } else {
+        tbody.innerHTML = summary.rows
+          .map(
+            (r) => `
+          <tr>
+            <td style="font-weight: 700;">${escapeHtml(r.subject)}</td>
+            <td>${r.maxScore}</td>
+            <td style="font-weight: 700;">${r.score}</td>
+            <td><span class="grade-badge">${escapeHtml(r.gradeLabel)}</span></td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+
+      document.getElementById("semesterSummaryBar").innerHTML = `
+        <div>المجموع: <span class="gold-text">${summary.totalScore} / ${summary.maxTotal}</span></div>
+        <div>النسبة: <span class="gold-text">${summary.percentage}%</span></div>
+        <div>التقدير: <span class="gold-text">${escapeHtml(summary.overallGrade)}</span></div>
+      `;
+
+      document.getElementById("cumulativeStats").innerHTML = `
+        <span>المعدل التراكمي: <strong>${cumulative.cumulativeAvg} / 100</strong></span>
+        <span>التقدير التراكمي: <strong>${escapeHtml(cumulative.cumulativeGrade)}</strong></span>
+        <span>الفصول المحتسبة: <strong>${cumulative.semestersCount}</strong></span>
+      `;
+
+      renderHonorCertificate(student, semester, summary, cumulative, homeroomTeacher);
+      card.classList.remove("hidden");
+    }
+
+    function openLoginModal(mode) {
+      activeLoginMode = mode;
+      const loginBox = document.getElementById("loginBox");
+      const titleEl = document.getElementById("loginModalTitle");
+      const teacherFields = document.getElementById("teacherLoginFields");
+      const adminFields = document.getElementById("adminLoginFields");
+      document.getElementById("loginAlert").innerHTML = "";
+      document.getElementById("teacherPasswordInput").value = "";
+      document.getElementById("adminPasswordInput").value = "";
+
+      if (mode === "teacher") {
+        titleEl.textContent = "دخول مدرس";
+        teacherFields.classList.remove("hidden");
+        adminFields.classList.add("hidden");
+        populateTeacherSelect();
+      } else {
+        titleEl.textContent = "دخول مدير";
+        teacherFields.classList.add("hidden");
+        adminFields.classList.remove("hidden");
+      }
+
+      loginBox.classList.remove("hidden");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginBox").classList.add("hidden");
+    }
+
+    function populateTeacherSelect() {
+      const sel = document.getElementById("teacherSelect");
+      sel.innerHTML = state.teachers
+        .map(
+          (t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} — ${escapeHtml(t.subject)}</option>`
+        )
+        .join("");
+    }
+
+    function submitLogin() {
+      const alertEl = document.getElementById("loginAlert");
+      alertEl.innerHTML = "";
+
+      if (activeLoginMode === "teacher") {
+        const tid = document.getElementById("teacherSelect").value;
+        const pass = document.getElementById("teacherPasswordInput").value;
+        const teacher = state.teachers.find((t) => t.id === tid);
+        if (!teacher || teacher.password !== pass) {
+          alertEl.innerHTML = `<div class="alert alert-danger">كلمة المرور غير صحيحة.</div>`;
+          return;
+        }
+        currentRole = "teacher";
+        activeTeacher = teacher;
+        closeLoginModal();
+        updateRoleUI();
+        switchTeacherTab("grades");
+        renderTeacherGradingTable();
+        renderTeacherExamsTable();
+      } else {
+        const pass = document.getElementById("adminPasswordInput").value;
+        if (pass !== state.adminPass) {
+          alertEl.innerHTML = `<div class="alert alert-danger">كلمة المرور غير صحيحة.</div>`;
+          return;
+        }
+        currentRole = "admin";
+        activeTeacher = null;
+        closeLoginModal();
+        updateRoleUI();
+        switchAdminTab("students");
+        renderAdminStudentsTable();
+        renderAdminTeachersTable();
+        renderAdminExamsTab();
+        renderAdminHomeroomTab();
+      }
+    }
+
+    function logoutToStudent() {
+      currentRole = "student";
+      activeTeacher = null;
+      updateRoleUI();
+    }
+
+    function updateRoleUI() {
+      const badge = document.getElementById("roleBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const teacherPanel = document.getElementById("teacherPanel");
+      const adminPanel = document.getElementById("adminPanel");
+
+      teacherPanel.classList.add("hidden");
+      adminPanel.classList.add("hidden");
+
+      if (currentRole === "student") {
+        badge.textContent = "وضع الطالب (استعلام فقط)";
+        logoutBtn.classList.add("hidden");
+      } else if (currentRole === "teacher" && activeTeacher) {
+        badge.textContent = `وضع المدرس: ${activeTeacher.subject}`;
+        logoutBtn.classList.remove("hidden");
+        teacherPanel.classList.remove("hidden");
+        document.getElementById("teacherPanelTitle").textContent =
+          `لوحة المدرس (${activeTeacher.name}) — مادة: ${activeTeacher.subject}`;
+        document.getElementById("teacherExamSubjectLabel").textContent = activeTeacher.subject;
+      } else if (currentRole === "admin") {
+        badge.textContent = "وضع المدير (أ. محمد حمد)";
+        logoutBtn.classList.remove("hidden");
+        adminPanel.classList.remove("hidden");
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      document.getElementById("teacherSectionGrades").classList.toggle("hidden", tab !== "grades");
+      document.getElementById("teacherSectionExams").classList.toggle("hidden", tab !== "exams");
+      document.getElementById("tabTeacherGrades").classList.toggle("active", tab === "grades");
+      document.getElementById("tabTeacherExams").classList.toggle("active", tab === "exams");
+      if (tab === "grades") renderTeacherGradingTable();
+      if (tab === "exams") renderTeacherExamsTable();
+    }
+
+    function renderTeacherGradingTable() {
+      if (!activeTeacher) return;
+      const sem = document.getElementById("teacherSemesterSelect").value || "الفصل الأول";
+      const tbody = document.getElementById("teacherStudentsBody");
+      const subj = activeTeacher.subject;
+
+      tbody.innerHTML = state.students
+        .map((st, idx) => {
+          const val = st.semesters[sem] && st.semesters[sem][subj] !== undefined ? st.semesters[sem][subj] : "";
+          const hasNum = val !== "" && !Number.isNaN(Number(val));
+          const gradeText = hasNum ? getGradeLabel(Number(val)) : "-";
+          return `
+            <tr>
+              <td style="font-weight: 700;">${escapeHtml(st.name)}</td>
+              <td>${escapeHtml(st.nationalId)}</td>
+              <td>${escapeHtml(st.gradeLevel)}</td>
+              <td>
+                <input type="number" min="0" max="100" class="inline-input"
+                  id="t_score_${idx}" value="${escapeHtml(String(val))}"
+                  oninput="updateTeacherRowGrade(${idx})" />
+              </td>
+              <td><span class="grade-badge" id="t_grade_${idx}">${escapeHtml(gradeText)}</span></td>
+              <td>
+                <button type="button" class="btn-navy" style="padding: 6px 12px; font-size: 12px;"
+                  onclick="saveSingleTeacherGrade(${idx})">حفظ</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function updateTeacherRowGrade(idx) {
+      const inp = document.getElementById(`t_score_${idx}`);
+      const badge = document.getElementById(`t_grade_${idx}`);
+      if (!inp || !badge) return;
+      const v = inp.value;
+      if (v === "" || Number.isNaN(Number(v))) {
+        badge.textContent = "-";
+      } else {
+        const clamped = Math.max(0, Math.min(100, Number(v)));
+        badge.textContent = getGradeLabel(clamped);
+      }
+    }
+
+    function saveSingleTeacherGrade(idx) {
+      if (!activeTeacher) return;
+      const sem = document.getElementById("teacherSemesterSelect").value || "الفصل الأول";
+      const inp = document.getElementById(`t_score_${idx}`);
+      const alertBox = document.getElementById("teacherSaveAlert");
+      const raw = inp.value.trim();
+
+      if (raw === "" || Number.isNaN(Number(raw))) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال درجة صحيحة بين 0 و 100.</div>`;
+        return;
+      }
+
+      const score = Math.max(0, Math.min(100, Number(raw)));
+      inp.value = score;
+      state.students[idx].semesters[sem][activeTeacher.subject] = score;
+      saveStudents();
+      updateTeacherRowGrade(idx);
+
+      alertBox.innerHTML = `<div class="alert alert-success">تم حفظ الدرجة.</div>`;
+
+      if (lastSearchedStudentId === state.students[idx].id) {
+        renderStudentResultCard(state.students[idx], getSelectedPublicSemester());
+      }
+    }
+
+    function addTeacherExam() {
+      if (!activeTeacher) return;
+      const title = document.getElementById("tExamTitleInput").value.trim();
+      const semester = document.getElementById("tExamSemesterSelect").value || "الفصل الأول";
+      const url = document.getElementById("tExamUrlInput").value.trim();
+      const openTime = document.getElementById("tExamOpenTimeInput").value || "08:00";
+      const closeTime = document.getElementById("tExamCloseTimeInput").value || "22:00";
+      const days = getSelectedDaysFromPicker("tExamDaysPicker");
+      const alertBox = document.getElementById("teacherExamAlert");
+
+      if (!title || !isValidHttpUrl(url)) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال عنوان الاختبار ورابط صحيح يبدأ بـ http:// أو https://.</div>`;
+        return;
+      }
+      if (days.length === 0) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى اختيار يوم واحد على الأقل يكون فيه الاختبار متاحاً.</div>`;
+        return;
+      }
+      if (timeToMinutes(closeTime) < timeToMinutes(openTime)) {
+        alertBox.innerHTML = `<div class="alert alert-danger">وقت الإغلاق يجب أن يكون بعد وقت الفتح أو مساوياً له.</div>`;
+        return;
+      }
+
+      state.exams.push(
+        normalizeExamRecord({
+          id: "ex_" + Date.now(),
+          subject: activeTeacher.subject,
+          semester,
+          title,
+          url,
+          days,
+          openTime,
+          closeTime
+        })
+      );
+      saveExams();
+      document.getElementById("tExamTitleInput").value = "";
+      document.getElementById("tExamUrlInput").value = "";
+      alertBox.innerHTML = `<div class="alert alert-success">تمت إضافة وجدولة اختبار مودل لمادتك بنجاح.</div>`;
+      renderTeacherExamsTable();
+      populateExamSubjectFilter();
+      renderStudentExamsList();
+    }
+
+    function renderTeacherExamsTable() {
+      if (!activeTeacher) return;
+      const tbody = document.getElementById("teacherExamsTbody");
+      const myExams = state.exams.filter((e) => e.subject === activeTeacher.subject);
+      const now = new Date();
+
+      if (myExams.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6">لا توجد اختبارات مضافة لمادتك بعد.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = myExams
+        .map((ex) => {
+          const st = getExamAvailability(ex, now);
+          return `
+            <tr>
+              <td style="font-weight: 700;">${escapeHtml(ex.title)}</td>
+              <td>${escapeHtml(ex.semester)}</td>
+              <td>${escapeHtml(formatDaysLabels(ex.days))}</td>
+              <td>${escapeHtml(ex.openTime)} - ${escapeHtml(ex.closeTime)}</td>
+              <td><span class="status-pill ${st.open ? "status-open" : "status-closed"}">${escapeHtml(st.reason)}</span></td>
+              <td>
+                <button type="button" class="btn-danger" onclick="deleteExamById('${escapeHtml(ex.id)}', 'teacher')">حذف</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function switchAdminTab(tab) {
+      ["students", "teachers", "exams", "homeroom", "security"].forEach((t) => {
+        document.getElementById(`adminTab${capitalize(t)}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tabBtn${capitalize(t)}`).classList.toggle("active", t === tab);
+      });
+      if (tab === "students") renderAdminStudentsTable();
+      if (tab === "teachers") renderAdminTeachersTable();
+      if (tab === "exams") renderAdminExamsTab();
+      if (tab === "homeroom") renderAdminHomeroomTab();
+    }
+
+    function addStudent() {
+      const name = document.getElementById("newStudentName").value.trim();
+      const nationalId = document.getElementById("newStudentId").value.trim();
+      const gradeLevel = document.getElementById("newStudentGradeLevel").value.trim() || "الصف الثاني";
+      const alertBox = document.getElementById("adminStudentAlert");
+
+      if (!name || !nationalId) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال اسم الطالب ورقم الهوية.</div>`;
+        return;
+      }
+
+      const duplicate = state.students.some((s) => s.nationalId === nationalId);
+      if (duplicate) {
+        alertBox.innerHTML = `<div class="alert alert-danger">رقم الهوية مسجل مسبقاً.</div>`;
+        return;
+      }
+
+      state.students.push(
+        normalizeStudentRecord({
+          id: "st_" + Date.now(),
+          name,
+          nationalId,
+          gradeLevel,
+          semesters: createEmptySemesters()
+        })
+      );
+      saveStudents();
+      document.getElementById("newStudentName").value = "";
+      document.getElementById("newStudentId").value = "";
+      alertBox.innerHTML = `<div class="alert alert-success">تمت إضافة الطالب.</div>`;
+      renderAdminStudentsTable();
+      populateCalculatorStudentDropdown();
+    }
+
+    function renderAdminStudentsTable() {
+      const sem = document.getElementById("adminSemesterSelect").value || "الفصل الأول";
+      const subjects = getSubjectsList();
+      const thead = document.getElementById("adminStudentsThead");
+      const tbody = document.getElementById("adminStudentsTbody");
+
+      thead.innerHTML = `
+        <tr>
+          <th>الطالب</th>
+          <th>الهوية</th>
+          <th>الصف</th>
+          ${subjects.map((sub) => `<th>${escapeHtml(sub)}</th>`).join("")}
+          <th>المعدل التراكمي</th>
+          <th>إجراءات</th>
+        </tr>
+      `;
+
+      tbody.innerHTML = state.students
+        .map((st, sIdx) => {
+          const cum = computeCumulativeAverage(st);
+          const subjCells = subjects
+            .map((sub, subIdx) => {
+              const val = st.semesters[sem] && st.semesters[sem][sub] !== undefined ? st.semesters[sem][sub] : "";
+              return `
+                <td>
+                  <input type="number" min="0" max="100" class="inline-input"
+                    id="adm_g_${sIdx}_${subIdx}" value="${escapeHtml(String(val))}" />
+                </td>
+              `;
+            })
+            .join("");
+
+          return `
+            <tr>
+              <td style="font-weight: 700;">${escapeHtml(st.name)}</td>
+              <td>${escapeHtml(st.nationalId)}</td>
+              <td>${escapeHtml(st.gradeLevel)}</td>
+              ${subjCells}
+              <td><span class="grade-badge">${cum.cumulativeAvg}/100</span></td>
+              <td style="white-space: nowrap;">
+                <button type="button" class="btn-navy" style="padding: 6px 10px; font-size: 12px;"
+                  onclick="saveAdminStudentGrades(${sIdx})">حفظ</button>
+                <button type="button" class="btn-danger" onclick="deleteStudent(${sIdx})">حذف</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function saveAdminStudentGrades(sIdx) {
+      const sem = document.getElementById("adminSemesterSelect").value || "الفصل الأول";
+      const subjects = getSubjectsList();
+      const st = state.students[sIdx];
+      if (!st) return;
+
+      subjects.forEach((sub, subIdx) => {
+        const inp = document.getElementById(`adm_g_${sIdx}_${subIdx}`);
+        if (!inp) return;
+        const raw = inp.value.trim();
+        if (raw === "") {
+          delete st.semesters[sem][sub];
+        } else {
+          const clamped = Math.max(0, Math.min(100, Number(raw)));
+          inp.value = clamped;
+          st.semesters[sem][sub] = clamped;
+        }
+      });
+
+      saveStudents();
+      renderAdminStudentsTable();
+      document.getElementById("adminStudentAlert").innerHTML =
+        `<div class="alert alert-success">تم حفظ الدرجات.</div>`;
+
+      if (lastSearchedStudentId === st.id) {
+        renderStudentResultCard(st, getSelectedPublicSemester());
+      }
+    }
+
+    function deleteStudent(sIdx) {
+      const st = state.students[sIdx];
+      if (!st) return;
+      if (!confirm(`هل أنت متأكد من حذف (${st.name})؟`)) return;
+      if (lastSearchedStudentId === st.id) {
+        lastSearchedStudentId = null;
+        document.getElementById("resultCard").classList.add("hidden");
+      }
+      state.students.splice(sIdx, 1);
+      saveStudents();
+      renderAdminStudentsTable();
+      populateCalculatorStudentDropdown();
+    }
+
+    function addOrUpdateTeacher() {
+      const name = document.getElementById("newTeacherName").value.trim();
+      const subject = document.getElementById("newTeacherSubject").value.trim();
+      const password = document.getElementById("newTeacherPass").value.trim();
+      const alertBox = document.getElementById("adminTeacherAlert");
+
+      if (!name || !subject || !password) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى تعبئة جميع الحقول.</div>`;
+        return;
+      }
+
+      const existingIdx = state.teachers.findIndex(
+        (t) => t.subject.trim().toLowerCase() === subject.toLowerCase()
+      );
+
+      if (existingIdx >= 0) {
+        state.teachers[existingIdx].name = name;
+        state.teachers[existingIdx].subject = subject;
+        state.teachers[existingIdx].password = password;
+        alertBox.innerHTML = `<div class="alert alert-success">تم تحديث المادة.</div>`;
+      } else {
+        state.teachers.push({
+          id: "t_" + Date.now(),
+          name,
+          subject,
+          password
+        });
+        alertBox.innerHTML = `<div class="alert alert-success">تمت إضافة المدرس.</div>`;
+      }
+
+      saveTeachers();
+      document.getElementById("newTeacherName").value = "";
+      document.getElementById("newTeacherSubject").value = "";
+      document.getElementById("newTeacherPass").value = "";
+      renderAdminTeachersTable();
+      renderAdminStudentsTable();
+      renderAdminExamsTab();
+      renderAdminHomeroomTab();
+      populateExamSubjectFilter();
+    }
+
+    function renderAdminTeachersTable() {
+      const tbody = document.getElementById("adminTeachersTbody");
+      tbody.innerHTML = state.teachers
+        .map(
+          (t, idx) => `
+          <tr>
+            <td style="font-weight: 700;">${escapeHtml(t.name)}</td>
+            <td>${escapeHtml(t.subject)}</td>
+            <td><code>${escapeHtml(t.password)}</code></td>
+            <td>
+              <button type="button" class="btn-danger" onclick="deleteTeacher(${idx})">حذف</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function deleteTeacher(idx) {
+      if (state.teachers.length <= 1) {
+        document.getElementById("adminTeacherAlert").innerHTML =
+          `<div class="alert alert-danger">يجب بقاء مادة واحدة على الأقل.</div>`;
+        return;
+      }
+      state.teachers.splice(idx, 1);
+      saveTeachers();
+      renderAdminTeachersTable();
+      renderAdminStudentsTable();
+      renderAdminExamsTab();
+      renderAdminHomeroomTab();
+      populateExamSubjectFilter();
+    }
+
+    function renderAdminExamsTab() {
+      const sel = document.getElementById("admExamSubjectSelect");
+      const subjects = getSubjectsList();
+      sel.innerHTML = subjects.map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`).join("");
+
+      const tbody = document.getElementById("adminExamsTbody");
+      const now = new Date();
+      if (state.exams.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7">لا توجد اختبارات مسجلة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.exams
+        .map((ex) => {
+          const st = getExamAvailability(ex, now);
+          return `
+            <tr>
+              <td style="font-weight: 700;">${escapeHtml(ex.subject)}</td>
+              <td>${escapeHtml(ex.title)}</td>
+              <td>${escapeHtml(ex.semester)}</td>
+              <td>${escapeHtml(formatDaysLabels(ex.days))}</td>
+              <td>${escapeHtml(ex.openTime)} - ${escapeHtml(ex.closeTime)}</td>
+              <td><span class="status-pill ${st.open ? "status-open" : "status-closed"}">${escapeHtml(st.reason)}</span></td>
+              <td>
+                <button type="button" class="btn-danger" onclick="deleteExamById('${escapeHtml(ex.id)}', 'admin')">حذف</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function addAdminExam() {
+      const subject = document.getElementById("admExamSubjectSelect").value;
+      const title = document.getElementById("admExamTitleInput").value.trim();
+      const semester = document.getElementById("admExamSemesterSelect").value || "الفصل الأول";
+      const url = document.getElementById("admExamUrlInput").value.trim();
+      const openTime = document.getElementById("admExamOpenTimeInput").value || "08:00";
+      const closeTime = document.getElementById("admExamCloseTimeInput").value || "22:00";
+      const days = getSelectedDaysFromPicker("admExamDaysPicker");
+      const alertBox = document.getElementById("adminExamAlert");
+
+      if (!subject || !title || !isValidHttpUrl(url)) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى اختيار المادة، كتابة العنوان، وإدخال رابط صحيح.</div>`;
+        return;
+      }
+      if (days.length === 0) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى اختيار يوم واحد على الأقل يكون فيه الاختبار متاحاً.</div>`;
+        return;
+      }
+      if (timeToMinutes(closeTime) < timeToMinutes(openTime)) {
+        alertBox.innerHTML = `<div class="alert alert-danger">وقت الإغلاق يجب أن يكون بعد وقت الفتح أو مساوياً له.</div>`;
+        return;
+      }
+
+      state.exams.push(
+        normalizeExamRecord({
+          id: "ex_" + Date.now(),
+          subject,
+          semester,
+          title,
+          url,
+          days,
+          openTime,
+          closeTime
+        })
+      );
+      saveExams();
+      document.getElementById("admExamTitleInput").value = "";
+      document.getElementById("admExamUrlInput").value = "";
+      alertBox.innerHTML = `<div class="alert alert-success">تمت إضافة وجدولة اختبار مودل بنجاح.</div>`;
+      renderAdminExamsTab();
+      populateExamSubjectFilter();
+      renderStudentExamsList();
+    }
+
+    function deleteExamById(examId, sourceRole) {
+      state.exams = state.exams.filter((e) => e.id !== examId);
+      saveExams();
+      if (sourceRole === "teacher") renderTeacherExamsTable();
+      renderAdminExamsTab();
+      populateExamSubjectFilter();
+      renderStudentExamsList();
+    }
+
+    function renderAdminHomeroomTab() {
+      const sel = document.getElementById("homeroomTeacherSelect");
+      const uniqueNames = Array.from(new Set(state.teachers.map((t) => t.name.trim()).filter(Boolean)));
+      sel.innerHTML =
+        `<option value="">-- اختر مدرساً --</option>` +
+        uniqueNames.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+
+      const tbody = document.getElementById("adminHomeroomTbody");
+      const entries = Object.entries(state.homeroomMap);
+      if (entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3">لا يوجد مربي صف محدد حالياً.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = entries
+        .map(
+          ([grade, teacherName]) => `
+          <tr>
+            <td style="font-weight: 700;">${escapeHtml(grade)}</td>
+            <td>${escapeHtml(teacherName)}</td>
+            <td>
+              <button type="button" class="btn-danger" onclick="deleteHomeroomAssignment('${escapeHtml(grade)}')">حذف</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function syncHomeroomNameFromSelect() {
+      const val = document.getElementById("homeroomTeacherSelect").value;
+      if (val) {
+        document.getElementById("homeroomTeacherCustomName").value = val;
+      }
+    }
+
+    function saveHomeroomAssignment() {
+      const grade = document.getElementById("homeroomGradeInput").value.trim();
+      const teacherName = document.getElementById("homeroomTeacherCustomName").value.trim();
+      const alertBox = document.getElementById("adminHomeroomAlert");
+
+      if (!grade || !teacherName) {
+        alertBox.innerHTML = `<div class="alert alert-danger">يرجى إدخال الصف الدراسي واسم مربي الصف.</div>`;
+        return;
+      }
+
+      state.homeroomMap[grade] = teacherName;
+      saveHomeroomMap();
+      document.getElementById("homeroomGradeInput").value = "";
+      document.getElementById("homeroomTeacherCustomName").value = "";
+      document.getElementById("homeroomTeacherSelect").value = "";
+      alertBox.innerHTML = `<div class="alert alert-success">تم اعتماد مربي الصف بنجاح.</div>`;
+      renderAdminHomeroomTab();
+
+      if (lastSearchedStudentId) {
+        const st = state.students.find((s) => s.id === lastSearchedStudentId);
+        if (st) renderStudentResultCard(st, getSelectedPublicSemester());
+      }
+    }
+
+    function deleteHomeroomAssignment(grade) {
+      delete state.homeroomMap[grade];
+      saveHomeroomMap();
+      renderAdminHomeroomTab();
+
+      if (lastSearchedStudentId) {
+        const st = state.students.find((s) => s.id === lastSearchedStudentId);
+        if (st) renderStudentResultCard(st, getSelectedPublicSemester());
+      }
+    }
+
+    function changeAdminPassword() {
+      const curr = document.getElementById("currentAdminPassInput").value;
+      const next = document.getElementById("newAdminPassInput").value.trim();
+      const alertBox = document.getElementById("adminSecurityAlert");
+
+      if (curr !== state.adminPass) {
+        alertBox.innerHTML = `<div class="alert alert-danger">كلمة المرور الحالية غير صحيحة.</div>`;
+        return;
+      }
+      if (!next || next.length < 4) {
+        alertBox.innerHTML = `<div class="alert alert-danger">كلمة المرور يجب أن تكون 4 أحرف على الأقل.</div>`;
+        return;
+      }
+
+      saveAdminPass(next);
+      document.getElementById("currentAdminPassInput").value = "";
+      document.getElementById("newAdminPassInput").value = "";
+      alertBox.innerHTML = `<div class="alert alert-success">تم تحديث كلمة المرور.</div>`;
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    (function initPortal() {
+      updateRoleUI();
+      renderDayPickers();
+      populateExamSubjectFilter();
+      populateCalculatorStudentDropdown();
+      renderCalculatorRows();
+      recalculateGrades();
+      lastSearchedStudentId = null;
+      document.getElementById("resultCard").classList.add("hidden");
+    })();
+  </script>
+</body>
+</html>
