@@ -1,7 +1,7 @@
 const DB_KEY = "official_school_platform_v1";
 const SESSION_KEY = "official_school_session_v1";
-// ضع هنا رابط Firebase Realtime Database الخاص بمشروعك بدون شرطة مائلة في النهاية
-const DEFAULT_FIREBASE_URL = "https://YOUR-PROJECT-ID-default-rtdb.firebaseio.com";
+// تم تثبيت رابط Firebase Realtime Database الخاص بمشروعك مباشرة بدون شرطة مائلة في النهاية
+const DEFAULT_FIREBASE_URL = "https://school-platform-69408-default-rtdb.firebaseio.com";
 
 const defaultData = {
   config: {
@@ -104,16 +104,23 @@ function loadDB() {
     return initial;
   }
   const parsed = JSON.parse(raw);
+  const mergedConfig = { ...structuredClone(defaultData.config), ...(parsed.config || {}) };
+  if (!mergedConfig.cloudEndpoint || mergedConfig.cloudEndpoint.includes("YOUR-PROJECT-ID")) {
+    mergedConfig.cloudEndpoint = DEFAULT_FIREBASE_URL;
+  }
   return {
     ...structuredClone(defaultData),
     ...parsed,
-    config: { ...structuredClone(defaultData.config), ...(parsed.config || {}) },
+    config: mergedConfig,
     credentials: { ...structuredClone(defaultData.credentials), ...(parsed.credentials || {}) },
     settings: { ...structuredClone(defaultData.settings), ...(parsed.settings || {}) }
   };
 }
 
 function saveDB(db, syncCloud = true) {
+  if (!db.config.cloudEndpoint || db.config.cloudEndpoint.includes("YOUR-PROJECT-ID")) {
+    db.config.cloudEndpoint = DEFAULT_FIREBASE_URL;
+  }
   localStorage.setItem(DB_KEY, JSON.stringify(db));
   window.dispatchEvent(new StorageEvent("storage", { key: DB_KEY }));
   updateSyncBadge("تم الحفظ محلياً");
@@ -170,7 +177,7 @@ async function pullFromFirebase() {
         config: {
           ...structuredClone(defaultData.config),
           ...(remote.data.config || {}),
-          cloudEndpoint: localDb.config.cloudEndpoint || remote.data.config?.cloudEndpoint || ""
+          cloudEndpoint: DEFAULT_FIREBASE_URL
         },
         credentials: {
           ...structuredClone(defaultData.credentials),
@@ -551,7 +558,7 @@ function saveStudentPermissions() {
 
 function saveCloudEndpoint() {
   const db = loadDB();
-  db.config.cloudEndpoint = document.getElementById("cloudEndpointInput").value.trim();
+  db.config.cloudEndpoint = document.getElementById("cloudEndpointInput").value.trim() || DEFAULT_FIREBASE_URL;
   saveDB(db, false);
   pushToFirebase(db);
   alert("تم حفظ رابط Firebase وبدء المزامنة.");
@@ -722,7 +729,7 @@ function applyAllUI() {
     document.getElementById("cfgPrimaryColor").value = db.config.primaryColor;
     document.getElementById("cfgAccentColor").value = db.config.accentColor;
     document.getElementById("cfgLogoUrl").value = db.config.logo.startsWith("data:") ? "" : db.config.logo;
-    document.getElementById("cloudEndpointInput").value = db.config.cloudEndpoint || "";
+    document.getElementById("cloudEndpointInput").value = db.config.cloudEndpoint || DEFAULT_FIREBASE_URL;
 
     document.getElementById("setBasicSync").checked = db.settings.basicSync;
     document.getElementById("setBasicCerts").checked = db.settings.basicCerts;
