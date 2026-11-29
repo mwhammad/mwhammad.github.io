@@ -1,5 +1,7 @@
 const DB_KEY = "official_school_platform_v1";
 const SESSION_KEY = "official_school_session_v1";
+// ضع هنا رابط Firebase Realtime Database الخاص بمشروعك بدون شرطة مائلة في النهاية
+const DEFAULT_FIREBASE_URL = "https://YOUR-PROJECT-ID-default-rtdb.firebaseio.com";
 
 const defaultData = {
   config: {
@@ -8,7 +10,7 @@ const defaultData = {
     primaryColor: "#1e3a8a",
     accentColor: "#0284c7",
     logo: "",
-    cloudEndpoint: ""
+    cloudEndpoint: DEFAULT_FIREBASE_URL
   },
   credentials: {
     adminPass: "admin123",
@@ -76,23 +78,50 @@ const defaultData = {
   notes: ["مرحباً بالطلبة الأعزاء، يرجى متابعة الجداول والمحاضرات باستمرار."]
 };
 
+function normalizeFirebaseUrl(rawUrl) {
+  const clean = (rawUrl || "").trim().replace(/\/+$/, "");
+  if (!clean) return "";
+  if (clean.endsWith(".json")) return clean;
+  return `${clean}/platformData.json`;
+}
+
+function getActiveCloudUrl(db) {
+  const candidate = (db?.config?.cloudEndpoint || "").trim();
+  if (candidate && !candidate.includes("YOUR-PROJECT-ID")) {
+    return normalizeFirebaseUrl(candidate);
+  }
+  if (DEFAULT_FIREBASE_URL && !DEFAULT_FIREBASE_URL.includes("YOUR-PROJECT-ID")) {
+    return normalizeFirebaseUrl(DEFAULT_FIREBASE_URL);
+  }
+  return "";
+}
+
 function loadDB() {
   const raw = localStorage.getItem(DB_KEY);
   if (!raw) {
-    localStorage.setItem(DB_KEY, JSON.stringify(defaultData));
-    return structuredClone(defaultData);
+    const initial = structuredClone(defaultData);
+    localStorage.setItem(DB_KEY, JSON.stringify(initial));
+    return initial;
   }
-  return JSON.parse(raw);
+  const parsed = JSON.parse(raw);
+  return {
+    ...structuredClone(defaultData),
+    ...parsed,
+    config: { ...structuredClone(defaultData.config), ...(parsed.config || {}) },
+    credentials: { ...structuredClone(defaultData.credentials), ...(parsed.credentials || {}) },
+    settings: { ...structuredClone(defaultData.settings), ...(parsed.settings || {}) }
+  };
 }
 
 function saveDB(db, syncCloud = true) {
   localStorage.setItem(DB_KEY, JSON.stringify(db));
   window.dispatchEvent(new StorageEvent("storage", { key: DB_KEY }));
-  updateSyncBadge("تم الحفظ والمزامنة");
-  if (syncCloud && db.config.cloudEndpoint && db.settings.basicSync) {
-    pushToCloudEndpoint(db);
-  }
+  updateSyncBadge("تم الحفظ محلياً");
   applyAllUI();
+
+  if (syncCloud && db.settings?.basicSync) {
+    pushToFirebase(db);
+  }
 }
 
 function updateSyncBadge(text) {
@@ -100,16 +129,64 @@ function updateSyncBadge(text) {
   if (badge) badge.textContent = text;
 }
 
-async function pushToCloudEndpoint(db) {
+async function pushToFirebase(db) {
+  const endpoint = getActiveCloudUrl(db);
+  if (!endpoint) {
+    updateSyncBadge("محلي (أدخل رابط Firebase)");
+    return;
+  }
+
   try {
-    await fetch(db.config.cloudEndpoint, {
-      method: "POST",
+    updateSyncBadge("جاري المزامنة مع Firebase...");
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      data: db
+    };
+    const res = await fetch(endpoint, {
+      method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ updatedAt: new Date().toISOString(), data: db })
+      body: JSON.stringify(payload)
     });
-    updateSyncBadge("متزامن سحابياً");
+    if (!res.ok) throw new Error("Firebase write failed");
+    updateSyncBadge("متزامن مع Firebase");
   } catch {
-    updateSyncBadge("محلي (تعذر الوصول للسحابة)");
+    updateSyncBadge("محلي (تعذر الاتصال بـ Firebase)");
+  }
+}
+
+async function pullFromFirebase() {
+  const localDb = loadDB();
+  const endpoint = getActiveCloudUrl(localDb);
+  if (!endpoint) return;
+
+  try {
+    const res = await fetch(endpoint);
+    if (!res.ok) return;
+    const remote = await res.json();
+    if (remote && remote.data) {
+      const merged = {
+        ...structuredClone(defaultData),
+        ...remote.data,
+        config: {
+          ...structuredClone(defaultData.config),
+          ...(remote.data.config || {}),
+          cloudEndpoint: localDb.config.cloudEndpoint || remote.data.config?.cloudEndpoint || ""
+        },
+        credentials: {
+          ...structuredClone(defaultData.credentials),
+          ...(remote.data.credentials || {})
+        },
+        settings: {
+          ...structuredClone(defaultData.settings),
+          ...(remote.data.settings || {})
+        }
+      };
+      localStorage.setItem(DB_KEY, JSON.stringify(merged));
+      updateSyncBadge("مزامنة تلقائية من Firebase");
+      applyAllUI();
+    }
+  } catch {
+    // الإبقاء على النسخة المحلية عند انقطاع الشبكة
   }
 }
 
@@ -476,16 +553,17 @@ function saveCloudEndpoint() {
   const db = loadDB();
   db.config.cloudEndpoint = document.getElementById("cloudEndpointInput").value.trim();
   saveDB(db, false);
-  alert("تم حفظ رابط التخزين السحابي.");
+  pushToFirebase(db);
+  alert("تم حفظ رابط Firebase وبدء المزامنة.");
 }
 
 function syncToCloudNow() {
   const db = loadDB();
-  if (!db.config.cloudEndpoint) {
-    alert("أدخل رابط التخزين السحابي أولاً أو صدّر ملف JSON.");
+  if (!getActiveCloudUrl(db)) {
+    alert("أدخل رابط Firebase Realtime Database أولاً أو صدّر ملف JSON.");
     return;
   }
-  pushToCloudEndpoint(db);
+  pushToFirebase(db);
 }
 
 function exportBackupJson() {
@@ -672,3 +750,5 @@ function applyAllUI() {
 }
 
 applyAllUI();
+pullFromFirebase();
+setInterval(pullFromFirebase, 15000);
