@@ -1,6 +1,6 @@
 const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
 const ADMIN_PASSCODE = "admin2026";
-const STORAGE_KEY = "special_ed_modular_v2";
+const STORAGE_KEY = "special_ed_modular_v3";
 
 function defaultChaptersCfg() {
   const obj = {};
@@ -77,6 +77,7 @@ function loadLocal() {
         settings: {
           ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
           ...(raw.settings || {}),
+          maintenanceMode: false,
           studentPerms: {
             ...DEFAULT_DB.settings.studentPerms,
             ...((raw.settings && raw.settings.studentPerms) || {})
@@ -122,6 +123,7 @@ async function pullCloud() {
       db.settings = {
         ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
         ...cS,
+        maintenanceMode: false,
         studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...(cS.studentPerms || {}) },
         teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...(cS.teacherPerms || {}) },
         chapters: { ...defaultChaptersCfg(), ...(cS.chapters || {}) },
@@ -142,7 +144,7 @@ async function pullCloud() {
       liveBanner.textContent = `آخر دخول طالب: ${db.settings.lastStudentEntry.name}`;
     }
 
-    const quizStarted = window.QuizEngine && window.QuizEngine.isStarted();
+    const quizStarted = window.QuizEngine && typeof window.QuizEngine.isStarted === "function" && window.QuizEngine.isStarted();
     const studentOnQuiz =
       db.session && db.session.role === "student" && activeStudentTab === "sQuizzes";
     const adminActive = db.session && db.session.role === "admin";
@@ -179,7 +181,7 @@ function checkAlert() {
   const entry = db.settings.lastStudentEntry;
   if (!entry || !entry.stamp || entry.stamp === seenStamp) return;
   seenStamp = entry.stamp;
-  if (db.session && db.session.role === "admin") {
+  if (db.session && db.session.role === "admin" && dom.inAppAlert) {
     dom.inAppAlert.textContent = `دخول طالب: ${entry.name}`;
     dom.inAppAlert.classList.remove("hidden");
   }
@@ -222,40 +224,48 @@ function applyTheme() {
   const s = db.settings;
   document.documentElement.style.setProperty("--primary", s.primaryColor || "#0f4c81");
   document.documentElement.style.setProperty("--secondary", s.secondaryColor || "#0f766e");
-  dom.siteTitle.textContent = s.siteTitle || DEFAULT_DB.settings.siteTitle;
-  dom.announcementText.textContent = s.announcement || DEFAULT_DB.settings.announcement;
+  if (dom.siteTitle) dom.siteTitle.textContent = s.siteTitle || DEFAULT_DB.settings.siteTitle;
+  if (dom.announcementText) dom.announcementText.textContent = s.announcement || DEFAULT_DB.settings.announcement;
 
-  dom.bgLayer.style.backgroundImage = s.bgUrl && s.bgUrl.trim() ? `url("${s.bgUrl.trim()}")` : "none";
-
-  if (s.logoRightUrl && s.logoRightUrl.trim()) {
-    dom.logoRight.src = s.logoRightUrl.trim();
-    dom.logoRight.classList.remove("hidden");
-  } else {
-    dom.logoRight.classList.add("hidden");
+  if (dom.bgLayer) {
+    dom.bgLayer.style.backgroundImage = s.bgUrl && s.bgUrl.trim() ? `url("${s.bgUrl.trim()}")` : "none";
   }
 
-  if (s.logoLeftUrl && s.logoLeftUrl.trim()) {
-    dom.logoLeft.src = s.logoLeftUrl.trim();
-    dom.logoLeft.classList.remove("hidden");
-  } else {
-    dom.logoLeft.classList.add("hidden");
+  if (dom.logoRight) {
+    if (s.logoRightUrl && s.logoRightUrl.trim()) {
+      dom.logoRight.src = s.logoRightUrl.trim();
+      dom.logoRight.classList.remove("hidden");
+    } else {
+      dom.logoRight.classList.add("hidden");
+    }
+  }
+
+  if (dom.logoLeft) {
+    if (s.logoLeftUrl && s.logoLeftUrl.trim()) {
+      dom.logoLeft.src = s.logoLeftUrl.trim();
+      dom.logoLeft.classList.remove("hidden");
+    } else {
+      dom.logoLeft.classList.add("hidden");
+    }
   }
 }
 
 function switchGateRole(mode) {
-  dom.studentLoginBox.classList.toggle("hidden", mode !== "student");
-  dom.teacherLoginBox.classList.toggle("hidden", mode !== "teacher");
-  dom.adminLoginBox.classList.toggle("hidden", mode !== "admin");
-  dom.chooseStudentBtn.classList.toggle("hidden", mode === "student");
-  dom.chooseTeacherBtn.classList.toggle("hidden", mode === "teacher");
-  dom.chooseAdminBtn.classList.toggle("hidden", mode === "admin");
-  dom.activeRoleChip.textContent =
-    mode === "admin" ? "بوابة دخول المدير" : mode === "teacher" ? "بوابة دخول المدرس" : "بوابة دخول الطالب";
-  dom.gateError.classList.add("hidden");
+  if (dom.studentLoginBox) dom.studentLoginBox.classList.toggle("hidden", mode !== "student");
+  if (dom.teacherLoginBox) dom.teacherLoginBox.classList.toggle("hidden", mode !== "teacher");
+  if (dom.adminLoginBox) dom.adminLoginBox.classList.toggle("hidden", mode !== "admin");
+  if (dom.chooseStudentBtn) dom.chooseStudentBtn.classList.toggle("hidden", mode === "student");
+  if (dom.chooseTeacherBtn) dom.chooseTeacherBtn.classList.toggle("hidden", mode === "teacher");
+  if (dom.chooseAdminBtn) dom.chooseAdminBtn.classList.toggle("hidden", mode === "admin");
+  if (dom.activeRoleChip) {
+    dom.activeRoleChip.textContent =
+      mode === "admin" ? "بوابة دخول المدير" : mode === "teacher" ? "بوابة دخول المدرس" : "بوابة دخول الطالب";
+  }
+  if (dom.gateError) dom.gateError.classList.add("hidden");
 }
 
 function renderAdminConsole() {
-  if (adminBuiltOnce || isAdminBusy) return;
+  if (adminBuiltOnce || isAdminBusy || !dom.adminWorkspace) return;
   adminBuiltOnce = true;
 
   const s = db.settings;
@@ -428,12 +438,13 @@ function renderAdminConsole() {
 
   const notify = (txt) => {
     const msgEl = document.getElementById("admMsg");
+    if (!msgEl) return;
     msgEl.textContent = txt;
     msgEl.classList.remove("hidden");
   };
 
   document.getElementById("admSaveMainBtn").onclick = async () => {
-    db.settings.maintenanceMode = document.getElementById("admMaint").checked;
+    db.settings.maintenanceMode = false;
     db.settings.maintenanceText = document.getElementById("admMaintText").value.trim();
     db.settings.sequentialLock = document.getElementById("admSeq").checked;
     db.settings.studentPerms = {
@@ -561,41 +572,32 @@ function renderAdminConsole() {
 }
 
 function renderAll() {
+  db.settings.maintenanceMode = false;
   applyTheme();
 
   if (db.session && db.session.role === "student" && db.settings.kickedStudents.includes(db.session.name)) {
     db.session = null;
     saveLocal();
-    dom.gateError.textContent = "تم استبعاد الحساب.";
-    dom.gateError.classList.remove("hidden");
+    if (dom.gateError) {
+      dom.gateError.textContent = "تم استبعاد الحساب.";
+      dom.gateError.classList.remove("hidden");
+    }
   }
 
-  const isAdmin = db.session && db.session.role === "admin";
-  if (db.settings.maintenanceMode && !isAdmin) {
-    dom.maintenanceBox.classList.remove("hidden");
-    dom.maintenanceDesc.textContent = db.settings.maintenanceText || DEFAULT_DB.settings.maintenanceText;
-    dom.portalGateSection.classList.add("hidden");
-    dom.studentWorkspace.classList.add("hidden");
-    dom.teacherWorkspace.classList.add("hidden");
-    dom.adminWorkspace.classList.add("hidden");
-    dom.logoutBtn.classList.add("hidden");
-    return;
-  }
-
-  dom.maintenanceBox.classList.add("hidden");
-  dom.portalGateSection.classList.add("hidden");
-  dom.studentWorkspace.classList.add("hidden");
-  dom.teacherWorkspace.classList.add("hidden");
-  dom.adminWorkspace.classList.add("hidden");
-  dom.logoutBtn.classList.add("hidden");
+  if (dom.maintenanceBox) dom.maintenanceBox.classList.add("hidden");
+  if (dom.portalGateSection) dom.portalGateSection.classList.add("hidden");
+  if (dom.studentWorkspace) dom.studentWorkspace.classList.add("hidden");
+  if (dom.teacherWorkspace) dom.teacherWorkspace.classList.add("hidden");
+  if (dom.adminWorkspace) dom.adminWorkspace.classList.add("hidden");
+  if (dom.logoutBtn) dom.logoutBtn.classList.add("hidden");
 
   if (!db.session) {
     adminBuiltOnce = false;
-    dom.portalGateSection.classList.remove("hidden");
+    if (dom.portalGateSection) dom.portalGateSection.classList.remove("hidden");
     return;
   }
 
-  dom.logoutBtn.classList.remove("hidden");
+  if (dom.logoutBtn) dom.logoutBtn.classList.remove("hidden");
 
   const api = {
     settings: db.settings,
@@ -612,16 +614,24 @@ function renderAll() {
   };
 
   if (db.session.role === "admin") {
-    dom.adminWorkspace.classList.remove("hidden");
+    if (dom.adminWorkspace) dom.adminWorkspace.classList.remove("hidden");
     renderAdminConsole();
   } else if (db.session.role === "teacher") {
     adminBuiltOnce = false;
-    dom.teacherWorkspace.classList.remove("hidden");
-    window.TeacherModule.render(dom.teacherWorkspace, api);
+    if (dom.teacherWorkspace) {
+      dom.teacherWorkspace.classList.remove("hidden");
+      if (window.TeacherModule && typeof window.TeacherModule.render === "function") {
+        window.TeacherModule.render(dom.teacherWorkspace, api);
+      }
+    }
   } else {
     adminBuiltOnce = false;
-    dom.studentWorkspace.classList.remove("hidden");
-    window.StudentModule.render(dom.studentWorkspace, api);
+    if (dom.studentWorkspace) {
+      dom.studentWorkspace.classList.remove("hidden");
+      if (window.StudentModule && typeof window.StudentModule.render === "function") {
+        window.StudentModule.render(dom.studentWorkspace, api);
+      }
+    }
   }
 }
 
@@ -632,76 +642,107 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadLocal();
 
-  dom.chooseAdminBtn.onclick = () => switchGateRole("admin");
-  dom.chooseTeacherBtn.onclick = () => switchGateRole("teacher");
-  dom.chooseStudentBtn.onclick = () => switchGateRole("student");
+  if (dom.chooseAdminBtn) dom.chooseAdminBtn.onclick = () => switchGateRole("admin");
+  if (dom.chooseTeacherBtn) dom.chooseTeacherBtn.onclick = () => switchGateRole("teacher");
+  if (dom.chooseStudentBtn) dom.chooseStudentBtn.onclick = () => switchGateRole("student");
 
-  dom.studentLoginForm.onsubmit = async (e) => {
-    e.preventDefault();
-    if (db.settings.studentPerms && db.settings.studentPerms.canLogin === false) {
-      dom.gateError.textContent = "دخول الطلاب متوقف حالياً.";
-      dom.gateError.classList.remove("hidden");
-      return;
-    }
-    const name = dom.studentQuadName.value.trim();
-    if (db.settings.kickedStudents.includes(name)) {
-      dom.gateError.textContent = "تم استبعاد الحساب.";
-      dom.gateError.classList.remove("hidden");
-      return;
-    }
-    if (dom.studentPassword.value !== String(db.settings.studentPass)) {
-      dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
-      dom.gateError.classList.remove("hidden");
-      return;
-    }
-    activeStudentTab = "sSummaries";
-    const stamp = `${Date.now()}_${Math.random()}`;
-    db.session = { role: "student", name, uniId: dom.studentUniId.value.trim() };
-    db.settings.lastStudentEntry = { name, stamp };
-    seenStamp = stamp;
-    await pushSettings();
-    renderAll();
-  };
+  if (dom.studentLoginForm) {
+    dom.studentLoginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (db.settings.studentPerms && db.settings.studentPerms.canLogin === false) {
+        if (dom.gateError) {
+          dom.gateError.textContent = "دخول الطلاب متوقف حالياً.";
+          dom.gateError.classList.remove("hidden");
+        }
+        return;
+      }
+      const name = dom.studentQuadName ? dom.studentQuadName.value.trim() : "";
+      if (db.settings.kickedStudents.includes(name)) {
+        if (dom.gateError) {
+          dom.gateError.textContent = "تم استبعاد الحساب.";
+          dom.gateError.classList.remove("hidden");
+        }
+        return;
+      }
+      if (dom.studentPassword && dom.studentPassword.value !== String(db.settings.studentPass)) {
+        if (dom.gateError) {
+          dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
+          dom.gateError.classList.remove("hidden");
+        }
+        return;
+      }
+      activeStudentTab = "sSummaries";
+      const stamp = `${Date.now()}_${Math.random()}`;
+      db.session = {
+        role: "student",
+        name,
+        uniId: dom.studentUniId ? dom.studentUniId.value.trim() : ""
+      };
+      db.settings.lastStudentEntry = { name, stamp };
+      seenStamp = stamp;
+      await pushSettings();
+      renderAll();
+    };
+  }
 
-  dom.teacherLoginForm.onsubmit = (e) => {
-    e.preventDefault();
-    if (db.settings.teacherPerms && db.settings.teacherPerms.canAccessTeacherPortal === false) {
-      dom.gateError.textContent = "دخول المدرس متوقف حالياً.";
-      dom.gateError.classList.remove("hidden");
-      return;
-    }
-    if (dom.teacherPassword.value !== String(db.settings.teacherPass)) {
-      dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
-      dom.gateError.classList.remove("hidden");
-      return;
-    }
-    db.session = { role: "teacher", name: dom.teacherNameInput.value.trim() || "المدرس" };
-    saveLocal();
-    renderAll();
-  };
+  if (dom.teacherLoginForm) {
+    dom.teacherLoginForm.onsubmit = (e) => {
+      e.preventDefault();
+      if (db.settings.teacherPerms && db.settings.teacherPerms.canAccessTeacherPortal === false) {
+        if (dom.gateError) {
+          dom.gateError.textContent = "دخول المدرس متوقف حالياً.";
+          dom.gateError.classList.remove("hidden");
+        }
+        return;
+      }
+      if (dom.teacherPassword && dom.teacherPassword.value !== String(db.settings.teacherPass)) {
+        if (dom.gateError) {
+          dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
+          dom.gateError.classList.remove("hidden");
+        }
+        return;
+      }
+      db.session = {
+        role: "teacher",
+        name: (dom.teacherNameInput && dom.teacherNameInput.value.trim()) || "المدرس"
+      };
+      saveLocal();
+      renderAll();
+    };
+  }
 
-  dom.adminLoginForm.onsubmit = (e) => {
-    e.preventDefault();
-    if (dom.adminPassword.value !== ADMIN_PASSCODE) {
-      dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
-      dom.gateError.classList.remove("hidden");
-      return;
-    }
-    adminBuiltOnce = false;
-    db.session = { role: "admin", name: "المدير" };
-    saveLocal();
-    renderAll();
-  };
+  if (dom.adminLoginForm) {
+    dom.adminLoginForm.onsubmit = (e) => {
+      e.preventDefault();
+      if (dom.adminPassword && dom.adminPassword.value !== ADMIN_PASSCODE) {
+        if (dom.gateError) {
+          dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
+          dom.gateError.classList.remove("hidden");
+        }
+        return;
+      }
+      adminBuiltOnce = false;
+      db.session = { role: "admin", name: "المدير" };
+      saveLocal();
+      renderAll();
+    };
+  }
 
-  dom.logoutBtn.onclick = () => {
-    window.QuizEngine.stopTimer(document.getElementById("stTimer"));
-    window.QuizEngine.setStarted(false);
-    adminBuiltOnce = false;
-    activeStudentTab = "sSummaries";
-    db.session = null;
-    saveLocal();
-    renderAll();
-  };
+  if (dom.logoutBtn) {
+    dom.logoutBtn.onclick = () => {
+      if (window.QuizEngine && typeof window.QuizEngine.stopTimer === "function") {
+        window.QuizEngine.stopTimer(document.getElementById("stTimer"));
+      }
+      if (window.QuizEngine && typeof window.QuizEngine.setStarted === "function") {
+        window.QuizEngine.setStarted(false);
+      }
+      adminBuiltOnce = false;
+      activeStudentTab = "sSummaries";
+      db.session = null;
+      saveLocal();
+      renderAll();
+    };
+  }
 
   renderAll();
   pullCloud();
