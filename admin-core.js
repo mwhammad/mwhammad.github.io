@@ -1,6 +1,6 @@
 const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
 const ADMIN_PASSCODE = "admin2026";
-const STORAGE_KEY = "special_ed_modular_v3";
+const STORAGE_KEY = "special_ed_modular_v4";
 
 function defaultChaptersCfg() {
   const obj = {};
@@ -27,8 +27,8 @@ const DEFAULT_DB = {
     announcement: "البوابة التعليمية الإلكترونية — إعداد أ. محمد حمد",
     studentPass: "2026",
     teacherPass: "teacher2026",
-    maintenanceMode: false,
-    maintenanceText: "يرجى المحاولة لاحقاً، المنصة قيد الصيانة حالياً.",
+    studentMoodleClosed: false,
+    studentMoodleText: "المودل متوقف مؤقتاً للطلاب حالياً، يرجى المحاولة لاحقاً.",
     sequentialLock: true,
     primaryColor: "#0f4c81",
     secondaryColor: "#0f766e",
@@ -77,7 +77,6 @@ function loadLocal() {
         settings: {
           ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
           ...(raw.settings || {}),
-          maintenanceMode: false,
           studentPerms: {
             ...DEFAULT_DB.settings.studentPerms,
             ...((raw.settings && raw.settings.studentPerms) || {})
@@ -123,7 +122,6 @@ async function pullCloud() {
       db.settings = {
         ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
         ...cS,
-        maintenanceMode: false,
         studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...(cS.studentPerms || {}) },
         teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...(cS.teacherPerms || {}) },
         chapters: { ...defaultChaptersCfg(), ...(cS.chapters || {}) },
@@ -264,6 +262,44 @@ function switchGateRole(mode) {
   if (dom.gateError) dom.gateError.classList.add("hidden");
 }
 
+function syncAdminFormFields() {
+  const s = db.settings;
+  const sp = s.studentPerms || {};
+  const tp = s.teacherPerms || {};
+
+  if (document.getElementById("admStudentMoodleClosed")) {
+    document.getElementById("admStudentMoodleClosed").checked = Boolean(s.studentMoodleClosed);
+  }
+  if (document.getElementById("admStudentMoodleText")) {
+    document.getElementById("admStudentMoodleText").value = s.studentMoodleText || "";
+  }
+  if (document.getElementById("admSeq")) {
+    document.getElementById("admSeq").checked = Boolean(s.sequentialLock);
+  }
+  if (document.getElementById("spLogin")) document.getElementById("spLogin").checked = sp.canLogin !== false;
+  if (document.getElementById("spSum")) document.getElementById("spSum").checked = sp.canViewSummaries !== false;
+  if (document.getElementById("spLec")) document.getElementById("spLec").checked = sp.canViewLectures !== false;
+  if (document.getElementById("spQuiz")) document.getElementById("spQuiz").checked = sp.canTakeQuizzes !== false;
+  if (document.getElementById("spCert")) document.getElementById("spCert").checked = sp.canViewCertificates !== false;
+
+  if (document.getElementById("tpPortal")) document.getElementById("tpPortal").checked = tp.canAccessTeacherPortal !== false;
+  if (document.getElementById("tpRecord")) document.getElementById("tpRecord").checked = tp.canRecordGrades !== false;
+  if (document.getElementById("tpView")) document.getElementById("tpView").checked = tp.canViewGrades !== false;
+
+  if (document.getElementById("admStudentPass")) document.getElementById("admStudentPass").value = s.studentPass || "";
+  if (document.getElementById("admTeacherPass")) document.getElementById("admTeacherPass").value = s.teacherPass || "";
+  if (document.getElementById("admFail")) document.getElementById("admFail").value = s.failPct ?? 60;
+  if (document.getElementById("admPass")) document.getElementById("admPass").value = s.passPct ?? 60;
+  if (document.getElementById("admCert")) document.getElementById("admCert").value = s.certPct ?? 90;
+  if (document.getElementById("admTitle")) document.getElementById("admTitle").value = s.siteTitle || "";
+  if (document.getElementById("admAnn")) document.getElementById("admAnn").value = s.announcement || "";
+  if (document.getElementById("admPCol")) document.getElementById("admPCol").value = s.primaryColor || "#0f4c81";
+  if (document.getElementById("admSCol")) document.getElementById("admSCol").value = s.secondaryColor || "#0f766e";
+  if (document.getElementById("admBg")) document.getElementById("admBg").value = s.bgUrl || "";
+  if (document.getElementById("admLogoR")) document.getElementById("admLogoR").value = s.logoRightUrl || "";
+  if (document.getElementById("admLogoL")) document.getElementById("admLogoL").value = s.logoLeftUrl || "";
+}
+
 function renderAdminConsole() {
   if (adminBuiltOnce || isAdminBusy || !dom.adminWorkspace) return;
   adminBuiltOnce = true;
@@ -279,9 +315,9 @@ function renderAdminConsole() {
         s.lastStudentEntry ? `آخر دخول طالب: ${s.lastStudentEntry.name}` : "لا يوجد دخول مسجل"
       }</div>
 
-      <label class="check-row"><input id="admMaint" type="checkbox" ${s.maintenanceMode ? "checked" : ""} /><span>إيقاف المودل والبوابة للصيانة</span></label>
-      <label for="admMaintText">رسالة الصيانة</label>
-      <input id="admMaintText" type="text" value="${s.maintenanceText || ""}" />
+      <label class="check-row"><input id="admStudentMoodleClosed" type="checkbox" ${s.studentMoodleClosed ? "checked" : ""} /><span>إغلاق / فتح المودل على الطالب فقط (دون إغلاق المنصة أو المدرس أو المدير)</span></label>
+      <label for="admStudentMoodleText">رسالة إغلاق المودل للطالب</label>
+      <input id="admStudentMoodleText" type="text" value="${s.studentMoodleText || ""}" />
 
       <label class="check-row"><input id="admSeq" type="checkbox" ${s.sequentialLock ? "checked" : ""} /><span>قفل الانتقال للفصل التالي إلا بعد إنجاز الفصل السابق</span></label>
 
@@ -332,7 +368,10 @@ function renderAdminConsole() {
       <label for="admLogoL">رابط الشعار الأيسر</label>
       <input id="admLogoL" type="text" value="${s.logoLeftUrl || ""}" />
 
-      <button id="admSaveMainBtn" class="btn btn-primary full" type="button">حفظ إعدادات وصلاحيات المدير</button>
+      <div class="row-head" style="margin-top: 14px;">
+        <button id="admSaveMainBtn" class="btn btn-primary" type="button">حفظ إعدادات وصلاحيات المدير</button>
+        <button id="admResetDefaultsBtn" class="btn btn-dark" type="button">إعادة ضبط الإعدادات والألوان الرئيسية</button>
+      </div>
       <div id="admMsg" class="msg-ok hidden"></div>
     </div>
 
@@ -444,8 +483,9 @@ function renderAdminConsole() {
   };
 
   document.getElementById("admSaveMainBtn").onclick = async () => {
-    db.settings.maintenanceMode = false;
-    db.settings.maintenanceText = document.getElementById("admMaintText").value.trim();
+    db.settings.studentMoodleClosed = document.getElementById("admStudentMoodleClosed").checked;
+    db.settings.studentMoodleText =
+      document.getElementById("admStudentMoodleText").value.trim() || DEFAULT_DB.settings.studentMoodleText;
     db.settings.sequentialLock = document.getElementById("admSeq").checked;
     db.settings.studentPerms = {
       canLogin: document.getElementById("spLogin").checked,
@@ -475,6 +515,27 @@ function renderAdminConsole() {
     await pushSettings();
     applyTheme();
     notify("تم الحفظ");
+  };
+
+  document.getElementById("admResetDefaultsBtn").onclick = async () => {
+    const keepChapters = db.settings.chapters || defaultChaptersCfg();
+    const keepManual = db.settings.manualQuizzes || [];
+    const keepKicked = db.settings.kickedStudents || [];
+    const keepEntry = db.settings.lastStudentEntry || null;
+
+    db.settings = {
+      ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
+      chapters: keepChapters,
+      manualQuizzes: keepManual,
+      kickedStudents: keepKicked,
+      lastStudentEntry: keepEntry
+    };
+
+    syncAdminFormFields();
+    loadCh();
+    await pushSettings();
+    applyTheme();
+    notify("تمت إعادة ضبط الإعدادات والألوان الرئيسية بنجاح");
   };
 
   document.getElementById("admToggleLecBtn").onclick = async () => {
@@ -572,7 +633,6 @@ function renderAdminConsole() {
 }
 
 function renderAll() {
-  db.settings.maintenanceMode = false;
   applyTheme();
 
   if (db.session && db.session.role === "student" && db.settings.kickedStudents.includes(db.session.name)) {
