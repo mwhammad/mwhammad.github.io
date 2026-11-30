@@ -3,368 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المنصة الدراسية الرسمية</title>
+  <title>منصة رعاية ذوي الاحتياجات الخاصة — إعداد أ. محمد حمد</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- شريط علوي رسمي -->
-  <header class="official-header" id="mainHeader">
-    <div class="brand-box">
-      <img id="schoolLogoImg" src="" alt="شعار المنصة" class="school-logo hidden" />
-      <div>
-        <h1 id="platformTitle">المنصة الدراسية الإلكترونية الرسمية</h1>
-        <p id="platformSubtitle">بوابة الخدمات الأكاديمية، المحاضرات، المودل، والشهادات</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-badge">إعداد أ. محمد حمد • طالب بالكلية الجامعية للعلوم التطبيقية</div>
+      <h1 id="siteTitle">منصة رعاية ذوي الاحتياجات الخاصة</h1>
+      <p id="siteSubtitle" class="subtitle">
+        المرجع العلمي: كتاب «رعاية ذوي الاحتياجات الخاصة» — تأليف: أ. عائشة يوسف السيد (الطبعة الثالثة، 1438هـ/2017م)
+      </p>
+      <div class="header-meta">
+        <span id="syncStatus" class="sync-badge sync-local">● مزامنة محلية (تحقق من صلاحيات قاعدة البيانات)</span>
+        <button id="logoutBtn" class="btn btn-light hidden" type="button">تسجيل الخروج</button>
       </div>
-    </div>
-    <div class="header-actions">
-      <span id="syncStatus" class="sync-badge">مزامنة نشطة</span>
-      <button id="logoutBtn" class="btn btn-light hidden" onclick="logoutUser()">تسجيل الخروج</button>
+      <div id="announcementBar" class="announcement-bar">
+        أهلاً بكم في منصة مساق «رعاية ذوي الاحتياجات الخاصة» — إعداد أ. محمد حمد (طالب بالكلية الجامعية للعلوم التطبيقية).
+      </div>
     </div>
   </header>
 
-  <!-- بوابة الدخول وتسجيل طالب جديد -->
-  <main id="authView" class="container">
-    <div class="auth-card">
-      <div class="auth-banner">
-        <h2>بوابة الدخول الموحّدة</h2>
-        <p>أدخل اسمك الرباعي ورقم الهوية للدخول إلى حسابك الدراسي</p>
+  <main class="container main-content">
+    <!-- بوابة الدخول -->
+    <section id="loginView" class="card welcome-card">
+      <div class="portal-tag">بوابة المساق الأكاديمي التفاعلي • إعداد أ. محمد حمد — طالب بالكلية الجامعية للعلوم التطبيقية</div>
+      <h2>مرحباً بك في منصة «رعاية ذوي الاحتياجات الخاصة»</h2>
+      <p class="lead">
+        منصة تعليمية متكاملة مبنية على فصول كتاب أ. عائشة يوسف السيد؛ تضم ملخصات شاملة لجميع الفصول الثمانية، واختبارات تفاعلية (صح وخطأ + اختيار من متعدد)، والاختبار النهائي الشامل للمساق، وشهادات التفوق والاجتياز النهائي، مع مزامنة فورية للنتائج والإعدادات عبر قاعدة البيانات السحابية.
+      </p>
+
+      <div class="login-grid">
+        <!-- دخول الطلاب -->
+        <form id="studentLoginForm" class="login-box">
+          <div class="login-head">
+            <div>
+              <h3>دخول الطلاب</h3>
+              <p>المذاكرة، حل اختبارات الفصول والاختبار النهائي، وإصدار الشهادات</p>
+            </div>
+            <span id="studentAccessBadge" class="status-pill pill-open">متاح</span>
+          </div>
+
+          <label for="studentNameInput">الاسم الكامل للطالب / الطالبة *</label>
+          <input id="studentNameInput" type="text" placeholder="اكتب اسمك الكامل" required />
+
+          <label for="studentIdInput">الرقم الجامعي (اختياري)</label>
+          <input id="studentIdInput" type="text" placeholder="مثال: 20241001" />
+
+          <label for="studentPassInput">كلمة سر الطلاب *</label>
+          <input id="studentPassInput" type="password" placeholder="أدخل كلمة سر الطلاب" required />
+
+          <button id="studentLoginBtn" class="btn btn-primary full-width" type="submit">دخول كطالب</button>
+        </form>
+
+        <!-- دخول المدير -->
+        <form id="adminLoginForm" class="login-box admin-box">
+          <div class="login-head">
+            <div>
+              <h3>دخول المدير</h3>
+              <p>التحكم الكامل بإعدادات الصفحة، مزايا الطلاب، النتائج، والشهادات</p>
+            </div>
+            <span class="status-pill pill-admin">إدارة</span>
+          </div>
+
+          <label for="adminPassInput">كلمة سر المدير *</label>
+          <input id="adminPassInput" type="password" placeholder="أدخل كلمة سر المدير" required />
+
+          <button class="btn btn-dark full-width" type="submit">دخول لوحة المدير</button>
+        </form>
+      </div>
+      <div id="loginMessage" class="feedback-msg hidden"></div>
+    </section>
+
+    <!-- واجهة الطالب -->
+    <section id="studentView" class="hidden">
+      <div class="card student-bar">
+        <div>
+          <h2 id="studentWelcomeTitle">مرحباً</h2>
+          <p id="studentInfoSub" class="muted"></p>
+        </div>
+        <div id="studentFeaturesSummary" class="chips-row"></div>
       </div>
 
-      <form id="studentLoginForm" class="stack-form">
-        <div class="field">
-          <label>الاسم الرباعي للطالب</label>
-          <input type="text" id="loginStudentName" required placeholder="مثال / محمد * * حمد" />
-        </div>
-        <div class="field">
-          <label>رقم الهوية</label>
-          <input type="text" id="loginStudentId" required placeholder="أدخل رقم الهوية" />
-        </div>
-        <button type="submit" class="btn btn-primary full-width">دخول الطالب</button>
-      </form>
+      <nav class="tabs-bar" aria-label="أقسام منصة الطالب">
+        <button class="tab-btn active" data-tab="summariesTab" type="button">ملخصات الفصول (1–8)</button>
+        <button class="tab-btn" data-tab="chapterQuizTab" type="button">اختبارات الفصول</button>
+        <button class="tab-btn" data-tab="finalExamTab" type="button">الاختبار النهائي للمساق</button>
+        <button class="tab-btn" data-tab="certificatesTab" type="button">الشهادات والنتائج</button>
+      </nav>
 
-      <div class="role-switch-row">
-        <button type="button" class="btn btn-outline" onclick="openStaffModal('teacher')">دخول المدرس</button>
-        <button type="button" class="btn btn-dark" onclick="openStaffModal('admin')">دخول المدير</button>
+      <!-- تبويب الملخصات -->
+      <div id="summariesTab" class="tab-panel active">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3>ملخصات فصول الكتاب الثمانية</h3>
+              <p class="muted">ملخصات مركزة مستخلصة مباشرة من فصول كتاب أ. عائشة يوسف السيد</p>
+            </div>
+            <select id="chapterSummarySelect" class="select-control" aria-label="اختر الفصل"></select>
+          </div>
+          <div id="chapterSummaryContent" class="summary-box"></div>
+        </div>
       </div>
 
-      <hr class="divider" />
+      <!-- تبويب اختبارات الفصول -->
+      <div id="chapterQuizTab" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3>اختبار الفصل التفاعلي (صح وخطأ + اختيار من متعدد)</h3>
+              <p class="muted">يتم تصحيح الإجابات فوراً ومزامنة النتيجة مع قاعدة البيانات</p>
+            </div>
+            <select id="chapterQuizSelect" class="select-control" aria-label="اختر فصل الاختبار"></select>
+          </div>
+          <form id="chapterQuizForm"></form>
+          <div id="chapterQuizResult" class="result-box hidden"></div>
+        </div>
+      </div>
 
-      <button type="button" class="btn btn-accent full-width" onclick="toggleNewStudentBox()">
-        تسجيل طالب جديد
-      </button>
+      <!-- تبويب الاختبار النهائي -->
+      <div id="finalExamTab" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3>الاختبار النهائي الشامل لكافة فصول المساق</h3>
+              <p class="muted">يشمل أسئلة صح وخطأ واختيار من متعدد من الفصول الثمانية للكتاب</p>
+            </div>
+            <span id="finalExamStatusBadge" class="status-pill pill-open">متاح</span>
+          </div>
+          <div id="finalExamLockNotice" class="notice-box hidden"></div>
+          <form id="finalExamForm"></form>
+          <div id="finalExamResult" class="result-box hidden"></div>
+        </div>
+      </div>
 
-      <form id="newStudentForm" class="stack-form hidden boxed-subform">
-        <h3>نموذج تسجيل طالب جديد</h3>
-        <div class="field">
-          <label>الاسم الرباعي</label>
-          <input type="text" id="regFullName" required placeholder="الاسم الأول + الأب + الجد + العائلة" />
+      <!-- تبويب الشهادات والنتائج -->
+      <div id="certificatesTab" class="tab-panel">
+        <div class="card">
+          <h3>سجل نتائجي والشهادات المستحقة</h3>
+          <p class="muted">تُمنح شهادة التفوق عند الحصول على 90% فأعلى، وشهادة الاختبار النهائي عند اجتياز الاختبار النهائي للمساق.</p>
+          <div id="studentResultsList" class="results-grid"></div>
+          <div id="certificatePreviewArea" class="certificate-area hidden"></div>
         </div>
-        <div class="field">
-          <label>رقم الهوية</label>
-          <input type="text" id="regNationalId" required placeholder="رقم الهوية" />
+      </div>
+    </section>
+
+    <!-- واجهة المدير -->
+    <section id="adminView" class="hidden">
+      <div class="card admin-header-card">
+        <div>
+          <h2>لوحة تحكم المدير — الصلاحيات الكاملة</h2>
+          <p class="muted">إدارة إعدادات الصفحة، مزايا دخول الطلاب، درجات النجاح والتفوق، ومزامنة نتائج الطلاب</p>
         </div>
-        <div class="field">
-          <label>الصف الدراسي</label>
-          <select id="regGrade">
-            <option>الصف الأول الأساسي</option>
-            <option>الصف الثاني الأساسي</option>
-            <option>الصف الثالث الأساسي</option>
-            <option>الصف الرابع الأساسي</option>
-            <option>الصف الخامس الأساسي</option>
-            <option>الصف السادس الأساسي</option>
-          </select>
+        <button id="resetDemoDataBtn" class="btn btn-danger" type="button">إعادة ضبط الإعدادات الافتراضية</button>
+      </div>
+
+      <div class="admin-grid">
+        <!-- إعدادات الصفحة والطلاب -->
+        <form id="adminSettingsForm" class="card">
+          <h3>إعدادات الصفحة ومزايا الطلاب</h3>
+
+          <label for="cfgSiteTitle">عنوان المنصة</label>
+          <input id="cfgSiteTitle" type="text" required />
+
+          <label for="cfgAnnouncement">شريط الإعلان العلوي</label>
+          <input id="cfgAnnouncement" type="text" required />
+
+          <label for="cfgStudentPass">كلمة سر دخول الطلاب</label>
+          <input id="cfgStudentPass" type="text" required />
+
+          <label for="cfgPassScore">حد النجاح / الاجتياز (%)</label>
+          <input id="cfgPassScore" type="number" min="50" max="100" required />
+
+          <label for="cfgExcellenceScore">حد شهادة التفوق (%)</label>
+          <input id="cfgExcellenceScore" type="number" min="75" max="100" required />
+
+          <div class="toggles-group">
+            <label class="toggle-item">
+              <input id="cfgAllowLogin" type="checkbox" />
+              <span>السماح بدخول الطلاب</span>
+            </label>
+            <label class="toggle-item">
+              <input id="cfgAllowSummaries" type="checkbox" />
+              <span>إتاحة خانة ملخصات الفصول للطلاب</span>
+            </label>
+            <label class="toggle-item">
+              <input id="cfgAllowChapterQuizzes" type="checkbox" />
+              <span>إتاحة اختبارات الفصول للطلاب</span>
+            </label>
+            <label class="toggle-item">
+              <input id="cfgAllowFinalExam" type="checkbox" />
+              <span>إتاحة الاختبار النهائي للمساق</span>
+            </label>
+            <label class="toggle-item">
+              <input id="cfgAllowCertificates" type="checkbox" />
+              <span>إتاحة إصدار شهادات التفوق والاختبار النهائي</span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary full-width" type="submit">حفظ ومزامنة الإعدادات</button>
+          <div id="adminSaveMsg" class="feedback-msg hidden"></div>
+        </form>
+
+        <!-- سجل النتائج المزامنة -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3>النتائج المزامنة للطلاب</h3>
+              <p class="muted">تحديث تلقائي ومباشر من قاعدة البيانات</p>
+            </div>
+            <button id="clearResultsBtn" class="btn btn-outline-danger" type="button">مسح السجل</button>
+          </div>
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>الطالب</th>
+                  <th>القسم</th>
+                  <th>الدرجة</th>
+                  <th>الحالة / الشهادة</th>
+                </tr>
+              </thead>
+              <tbody id="adminResultsBody"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="field">
-          <label>البريد الإلكتروني</label>
-          <input type="email" id="regEmail" required placeholder="example@domain.com" />
-        </div>
-        <button type="submit" class="btn btn-success full-width">إتمام التسجيل</button>
-      </form>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- واجهة المنصة بعد الدخول -->
-  <section id="portalView" class="container hidden">
-    <div class="welcome-strip">
-      <div>
-        <strong id="activeUserLabel">مرحباً بك</strong>
-        <span id="activeRoleBadge" class="role-pill"></span>
-      </div>
-      <div id="activeGradeInfo" class="muted"></div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>إعداد أ. محمد حمد — طالب بالكلية الجامعية للعلوم التطبيقية</span>
+      <span>المرجع: كتاب «رعاية ذوي الاحتياجات الخاصة» — أ. عائشة يوسف السيد</span>
     </div>
-
-    <!-- شريط التنقل بين الأقسام -->
-    <nav class="tabs-bar" id="tabsBar">
-      <button class="tab-btn active" data-tab="servicesTab">خدمات الطلبة</button>
-      <button class="tab-btn" data-tab="lecturesTab">المحاضرات والمناقشات</button>
-      <button class="tab-btn" data-tab="moodleTab">المودل والاختبارات</button>
-      <button class="tab-btn" data-tab="certificatesTab">استخراج الشهادات</button>
-      <button class="tab-btn hidden" id="teacherTabBtn" data-tab="teacherTab">صلاحيات المدرس</button>
-      <button class="tab-btn hidden" id="adminTabBtn" data-tab="adminTab">لوحة تحكم المدير</button>
-    </nav>
-
-    <!-- 1. خدمات الطلبة -->
-    <div id="servicesTab" class="tab-panel active">
-      <div class="subtabs">
-        <button class="subtab-btn active" onclick="switchSubService('scheduleSub')">جدول الحصص</button>
-        <button class="subtab-btn" onclick="switchSubService('academicSub')">الجدول الأكاديمي</button>
-        <button class="subtab-btn" onclick="switchSubService('examsSub')">جدول الاختبارات</button>
-        <button class="subtab-btn" onclick="switchSubService('suppliesSub')">مستلزمات الطالب</button>
-      </div>
-
-      <div id="scheduleSub" class="card subservice-box">
-        <h3>جدول الحصص الأسبوعي</h3>
-        <div id="classScheduleContent"></div>
-      </div>
-
-      <div id="academicSub" class="card subservice-box hidden">
-        <h3>الجدول الأكاديمي والفصلي</h3>
-        <div id="academicScheduleContent"></div>
-      </div>
-
-      <div id="examsSub" class="card subservice-box hidden">
-        <h3>جدول الاختبارات المعتمد</h3>
-        <div id="examsScheduleContent"></div>
-      </div>
-
-      <div id="suppliesSub" class="card subservice-box hidden">
-        <h3>مستلزمات الطالب الدراسية</h3>
-        <ul id="suppliesList" class="clean-list"></ul>
-      </div>
-    </div>
-
-    <!-- 2. المحاضرات والمناقشات -->
-    <div id="lecturesTab" class="tab-panel">
-      <div class="card" id="addLectureCard">
-        <h3>إضافة محاضرة / فيديو شارح</h3>
-        <form id="lectureForm" class="grid-2">
-          <input type="text" id="lectureTitle" required placeholder="عنوان المحاضرة أو الدرس" />
-          <input type="text" id="lectureSubject" required placeholder="المادة الدراسية" />
-          <input type="url" id="lectureVideoUrl" required placeholder="رابط الفيديو الشارح (YouTube / رابط مباشر)" />
-          <input type="text" id="lectureNotes" placeholder="ملخص سريع أو ملاحظات الدرس" />
-          <button type="submit" class="btn btn-primary span-2">نشر المحاضرة</button>
-        </form>
-      </div>
-
-      <div id="lecturesContainer" class="stack-gap"></div>
-
-      <div class="card">
-        <h3>المناقشات العامة</h3>
-        <form id="generalDiscussionForm" class="row-form">
-          <input type="text" id="generalDiscussionInput" required placeholder="اكتب سؤالاً أو مشاركة عامة..." />
-          <button type="submit" class="btn btn-primary">إرسال</button>
-        </form>
-        <div id="generalDiscussionsList" class="stack-gap top-space"></div>
-      </div>
-    </div>
-
-    <!-- 3. صفحة المودل -->
-    <div id="moodleTab" class="tab-panel">
-      <div id="moodleMaintenanceBanner" class="alert-box hidden">
-        <strong>المودل في وضع الصيانة حالياً:</strong> لا يمكن تقديم الاختبارات لحين إعادة فتحها من الإدارة.
-      </div>
-      <div id="moodleClosedBanner" class="alert-box warn hidden">
-        <strong>تنبيه:</strong> تم إغلاق بوابة المودل مؤقتاً.
-      </div>
-
-      <div id="moodleContentArea" class="card">
-        <h3>الاختبارات المتاحة على المودل</h3>
-        <div id="moodleExamsList" class="stack-gap"></div>
-      </div>
-    </div>
-
-    <!-- 4. استخراج الشهادات -->
-    <div id="certificatesTab" class="tab-panel">
-      <div id="certificatesLockedBox" class="alert-box warn hidden">
-        تم إغلاق خانة الشهادات حالياً من قِبل الإدارة.
-      </div>
-
-      <div id="certificatesWorkspace" class="card">
-        <h3>استخراج الشهادة الرسمية</h3>
-        <div class="grid-3">
-          <div class="field">
-            <label>اختر الطالب</label>
-            <select id="certStudentSelect"></select>
-          </div>
-          <div class="field">
-            <label>الفصل الدراسي</label>
-            <select id="certSemesterSelect">
-              <option value="first">الفصل الأول</option>
-              <option value="second">الفصل الثاني</option>
-            </select>
-          </div>
-          <div class="field align-end">
-            <button type="button" class="btn btn-primary" onclick="renderCertificate()">عرض الشهادة</button>
-          </div>
-        </div>
-
-        <div id="certificateSheet" class="certificate-sheet"></div>
-        <div class="top-space">
-          <button type="button" class="btn btn-success" onclick="window.print()">طباعة الشهادة</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. صلاحيات المدرس -->
-    <div id="teacherTab" class="tab-panel">
-      <div class="card">
-        <h3>إدارة درجات الطلبة والمودل والملاحظات</h3>
-        <div class="grid-2">
-          <div class="boxed-subform">
-            <h4>رصد / تحديث درجة مادة لطالب</h4>
-            <form id="teacherGradeForm" class="stack-form">
-              <select id="tGradeStudent"></select>
-              <select id="tGradeSemester">
-                <option value="first">الفصل الأول</option>
-                <option value="second">الفصل الثاني</option>
-              </select>
-              <input type="text" id="tGradeSubject" required placeholder="اسم المادة (مثال: الرياضيات)" />
-              <input type="number" id="tGradeScore" min="0" max="100" required placeholder="الدرجة من 100" />
-              <button type="submit" class="btn btn-primary">حفظ الدرجة</button>
-            </form>
-          </div>
-
-          <div class="boxed-subform">
-            <h4>إجراءات المودل والملاحظات</h4>
-            <div class="stack-gap">
-              <button type="button" class="btn btn-success" onclick="setMoodleState('open')">فتح المودل</button>
-              <button type="button" class="btn btn-warn" onclick="setMoodleState('closed')">إغلاق المودل</button>
-              <button type="button" class="btn btn-dark" onclick="setMoodleState('maintenance')">إغلاق المودل بوضع الصيانة</button>
-              <button type="button" class="btn btn-outline" onclick="toggleCertificatesLock()">تبديل فتح/إغلاق الشهادات</button>
-            </div>
-            <form id="teacherNoteForm" class="stack-form top-space">
-              <input type="text" id="teacherNoteText" required placeholder="إنشاء ملاحظة تربوية أو إعلان للطلبة..." />
-              <button type="submit" class="btn btn-primary">نشر الملاحظة</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. لوحة تحكم المدير الكاملة -->
-    <div id="adminTab" class="tab-panel">
-      <!-- مظهر المنصة والصور والألوان -->
-      <div class="card">
-        <h3>تخصيص مظهر المنصة والألوان والصور</h3>
-        <form id="appearanceForm" class="grid-3">
-          <div class="field">
-            <label>اسم المنصة</label>
-            <input type="text" id="cfgTitle" required />
-          </div>
-          <div class="field">
-            <label>اللون الأساسي للمنصة</label>
-            <input type="color" id="cfgPrimaryColor" />
-          </div>
-          <div class="field">
-            <label>لون التمييز الثانوي</label>
-            <input type="color" id="cfgAccentColor" />
-          </div>
-          <div class="field">
-            <label>رفع شعار / صورة المنصة</label>
-            <input type="file" id="cfgLogoFile" accept="image/*" />
-          </div>
-          <div class="field">
-            <label>أو رابط صورة خارجي</label>
-            <input type="url" id="cfgLogoUrl" placeholder="https://..." />
-          </div>
-          <div class="field align-end">
-            <button type="submit" class="btn btn-primary">حفظ المظهر فوراً</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- إعدادات أساسية وثانوية -->
-      <div class="card">
-        <h3>الإعدادات الأساسية والثانوية للمنصة</h3>
-        <div class="settings-grid">
-          <label class="check-item"><input type="checkbox" id="setBasicSync" /> مزامنة فورية للبيانات (أساسي)</label>
-          <label class="check-item"><input type="checkbox" id="setBasicCerts" /> إتاحة استخراج الشهادات (أساسي)</label>
-          <label class="check-item"><input type="checkbox" id="setBasicStudentReg" /> تفعيل تسجيل طالب جديد (أساسي)</label>
-          <label class="check-item"><input type="checkbox" id="setSecDiscussions" /> تفعيل المناقشات العامة (ثانوي)</label>
-          <label class="check-item"><input type="checkbox" id="setSecSupplies" /> إظهار قائمة المستلزمات (ثانوي)</label>
-          <label class="check-item"><input type="checkbox" id="setSecAutoHonors" /> إصدار شهادة تفوق تلقائية لمن ≥ 90 (ثانوي)</label>
-        </div>
-        <div class="top-space">
-          <button type="button" class="btn btn-success" onclick="saveAdvancedSettings()">حفظ الإعدادات</button>
-        </div>
-      </div>
-
-      <!-- كلمات المرور وتوزيع المربين والصلاحيات -->
-      <div class="card">
-        <h3>إدارة كلمات المرور، توزيع المربين، وصلاحيات الطلاب</h3>
-        <div class="grid-3">
-          <div class="boxed-subform">
-            <h4>تغيير كلمات المرور</h4>
-            <form id="passwordsForm" class="stack-form">
-              <input type="password" id="newAdminPass" placeholder="كلمة مرور المدير الجديدة" />
-              <input type="password" id="newTeacherPass" placeholder="كلمة مرور المدرس الجديدة" />
-              <button type="submit" class="btn btn-dark">تحديث كلمات المرور</button>
-            </form>
-          </div>
-
-          <div class="boxed-subform">
-            <h4>توزيع مربّي الفصول على الصفوف</h4>
-            <form id="homeroomForm" class="stack-form">
-              <select id="hrGradeSelect">
-                <option>الصف الأول الأساسي</option>
-                <option>الصف الثاني الأساسي</option>
-                <option>الصف الثالث الأساسي</option>
-                <option>الصف الرابع الأساسي</option>
-                <option>الصف الخامس الأساسي</option>
-                <option>الصف السادس الأساسي</option>
-              </select>
-              <input type="text" id="hrTeacherName" required placeholder="اسم مربي الصف" />
-              <button type="submit" class="btn btn-primary">تعيين المربي</button>
-            </form>
-            <ul id="homeroomList" class="clean-list small-list"></ul>
-          </div>
-
-          <div class="boxed-subform">
-            <h4>التحكم بصلاحيات الطالب</h4>
-            <select id="permStudentSelect" onchange="loadStudentPermissions()"></select>
-            <div class="stack-gap top-space">
-              <label class="check-item"><input type="checkbox" id="permCanViewCert" /> السماح باستخراج الشهادة</label>
-              <label class="check-item"><input type="checkbox" id="permCanTakeExam" /> السماح بدخول المودل</label>
-              <label class="check-item"><input type="checkbox" id="permCanComment" /> السماح بالتعليق والمناقشة</label>
-              <button type="button" class="btn btn-success" onclick="saveStudentPermissions()">حفظ صلاحيات الطالب</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- رصد الدرجات وإدارة الطلاب والمحاضرات -->
-      <div class="card">
-        <h3>إدارة الطلاب ورصد الدرجات ومراقبة المحاضرات</h3>
-        <div id="adminStudentsTableWrap" class="table-wrap"></div>
-      </div>
-
-      <!-- التخزين السحابي والنسخ الاحتياطي -->
-      <div class="card">
-        <h3>التخزين السحابي والمزامنة</h3>
-        <p class="muted">يمكنك ربط رابط Webhook / Cloud Endpoint للتخزين السحابي التلقائي، أو تصدير/استيراد نسخة كاملة فورية.</p>
-        <div class="row-form">
-          <input type="url" id="cloudEndpointInput" placeholder="رابط التخزين السحابي (اختياري - Firebase / Webhook URL)" />
-          <button type="button" class="btn btn-primary" onclick="saveCloudEndpoint()">حفظ الربط السحابي</button>
-          <button type="button" class="btn btn-outline" onclick="syncToCloudNow()">مزامنة سحابية الآن</button>
-          <button type="button" class="btn btn-light" onclick="exportBackupJson()">تصدير JSON</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- نافذة دخول المدير والمدرس -->
-  <div id="staffModal" class="modal hidden">
-    <div class="modal-card">
-      <h3 id="staffModalTitle">تسجيل الدخول</h3>
-      <form id="staffLoginForm" class="stack-form">
-        <input type="password" id="staffPasswordInput" required placeholder="أدخل كلمة المرور" />
-        <div class="row-form">
-          <button type="submit" class="btn btn-primary">دخول</button>
-          <button type="button" class="btn btn-light" onclick="closeStaffModal()">إلغاء</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
