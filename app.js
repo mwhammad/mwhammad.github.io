@@ -1,761 +1,740 @@
-const DB_KEY = "official_school_platform_v1";
-const SESSION_KEY = "official_school_session_v1";
-// تم تثبيت رابط Firebase Realtime Database الخاص بمشروعك مباشرة بدون شرطة مائلة في النهاية
-const DEFAULT_FIREBASE_URL = "https://school-platform-69408-default-rtdb.firebaseio.com";
-
-const defaultData = {
-  config: {
-    title: "المنصة الدراسية الإلكترونية الرسمية",
-    subtitle: "بوابة الخدمات الأكاديمية، المحاضرات، المودل، والشهادات",
-    primaryColor: "#1e3a8a",
-    accentColor: "#0284c7",
-    logo: "",
-    cloudEndpoint: DEFAULT_FIREBASE_URL
-  },
-  credentials: {
-    adminPass: "admin123",
-    teacherPass: "teacher123"
-  },
-  settings: {
-    basicSync: true,
-    basicCerts: true,
-    basicStudentReg: true,
-    secDiscussions: true,
-    secSupplies: true,
-    secAutoHonors: true
-  },
-  moodleState: "open", // open | closed | maintenance
-  certificatesOpen: true,
-  homerooms: [
-    { grade: "الصف الأول الأساسي", teacher: "أ. رامي أبو الخير" },
-    { grade: "الصف الرابع الأساسي", teacher: "أ. هدى العلي" }
-  ],
-  students: [
-    {
-      id: "1001",
-      name: "محمد رائد وصفي حمد",
-      grade: "الصف الرابع الأساسي",
-      email: "student1@school.edu",
-      permissions: { canViewCert: true, canTakeExam: true, canComment: true },
-      grades: {
-        first: [
-          { subject: "اللغة العربية", score: 95 },
-          { subject: "الرياضيات", score: 92 },
-          { subject: "العلوم", score: 91 }
-        ],
-        second: [
-          { subject: "اللغة العربية", score: 88 },
-          { subject: "الرياضيات", score: 86 },
-          { subject: "العلوم", score: 90 }
-        ]
-      }
-    }
-  ],
-  lectures: [
-    {
-      id: "lec1",
-      title: "مقدمة في الكسور والعمليات الحسابية",
-      subject: "الرياضيات",
-      videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      notes: "يرجى مراجعة الأمثلة التطبيقية قبل اختبار المودل.",
-      comments: [{ author: "المدير", text: "محاضرة موفقة وواضحة للطلبة." }]
-    }
-  ],
-  generalDiscussions: [
-    { author: "النظام", text: "أهلاً بكم في مساحة المناقشات العامة للمنصة." }
-  ],
-  moodleExams: [
-    {
-      id: "ex1",
-      title: "اختبار الشهر الأول - رياضيات",
-      openTime: "2026-11-29 08:00",
-      closeTime: "2026-12-05 22:00",
-      questions: [
-        { q: "ما ناتج 25 + 35؟", options: ["50", "60", "70"], ans: 1 }
-      ]
-    }
-  ],
-  notes: ["مرحباً بالطلبة الأعزاء، يرجى متابعة الجداول والمحاضرات باستمرار."]
+const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
+const ADMIN_PASSCODE = "admin2026";
+const STORAGE_KEYS = {
+  settings: "special_ed_platform_settings_v1",
+  results: "special_ed_platform_results_v1",
+  session: "special_ed_platform_session_v1"
 };
 
-function normalizeFirebaseUrl(rawUrl) {
-  const clean = (rawUrl || "").trim().replace(/\/+$/, "");
-  if (!clean) return "";
-  if (clean.endsWith(".json")) return clean;
-  return `${clean}/platformData.json`;
+const DEFAULT_SETTINGS = {
+  siteTitle: "منصة رعاية ذوي الاحتياجات الخاصة",
+  announcement: "أهلاً بكم في منصة مساق «رعاية ذوي الاحتياجات الخاصة» — إعداد أ. محمد حمد (طالب بالكلية الجامعية للعلوم التطبيقية).",
+  studentPass: "2026",
+  passScore: 60,
+  excellenceScore: 90,
+  allowLogin: true,
+  allowSummaries: true,
+  allowChapterQuizzes: true,
+  allowFinalExam: true,
+  allowCertificates: true
+};
+
+const CHAPTERS_DATA = [
+  {
+    id: 1,
+    title: "الفصل الأول: مفاهيم وقضايا أساسية في التربية الخاصة",
+    summary: "يناقش الفصل مفهوم التربية الخاصة وتعريفاتها، وفئات الأطفال غير العاديين، والمصطلحات الأساسية (الضعف Impairment، ضعف القدرة Disability، الإعاقة Handicap، الحالات الخاصة Exceptionalities)، وواقع ذوي الإعاقة في فلسطين ومحافظات غزة، وأهداف التربية الخاصة واستراتيجياتها (الشمول، اللامركزية، سهولة الوصول، الدمج، التنسيق، الواقعية، التكاملية، توفر المهنيين)، ومراحل التنظيم الهرمي لبرامج التربية الخاصة، ومشاركة أولياء الأمور وتقنيات التدريس.",
+    points: [
+      "يشمل الأطفال ذوي الاحتياجات الخاصة المعوقين والموهوبين والمتفوقين الذين ينحرفون انحرافاً ملحوظاً عن المتوسط العام.",
+      "الدمج أنواع: وظيفي، ومكاني (صف خاص في مدرسة عادية)، واجتماعي.",
+      "التنظيم الهرمي للبرامج يبدأ من مراكز الإقامة الكاملة ثم النهارية والصفوف الخاصة ثم الدمج الأكاديمي والدمج الاجتماعي."
+    ],
+    questions: [
+      { type: "tf", q: "التربية الخاصة تهتم بالمعوقين فقط ولا تشمل الموهوبين والمتفوقين.", answer: false },
+      { type: "tf", q: "الدمج المكاني يأخذ شكل صف خاص ملحق بالمدرسة العادية.", answer: true },
+      { type: "mcq", q: "أي مما يلي يُعد من استراتيجيات التربية الخاصة الواردة في الفصل الأول؟", options: ["الشمول واللامركزية", "المركزية المطلقة", "العزل الدائم"], answer: 0 },
+      { type: "mcq", q: "المصطلح الذي يشير إلى محدودية الوظيفة وبخاصة الحالات الحسية هو:", options: ["الضعف (Impairment)", "التسريع الأكاديمي", "الدمج الوظيفي"], answer: 0 }
+    ]
+  },
+  {
+    id: 2,
+    title: "الفصل الثاني: الطفل الموهوب — قدرات عقلية تنميها الرعاية",
+    summary: "يتناول الفصل تعريف الموهبة لغوياً واصطلاحياً ومبررات رعاية الموهوبين (قصور المناهج الجماعية، حق الطفل الموهوب في التربية الخاصة، رفاه المجتمع، تكافؤ الفرص، النمو المتوازن)، وأهداف رعايتهم، وخصائصهم السلوكية والمعرفية والانفعالية والاجتماعية والإبداعية، وأساليب اكتشافهم، وأساليب رعايتهم (التسريع الأكاديمي، الإثراء التربوي، الإرشاد)، ومشكلاتهم المدرسية، وخصائص معلم الموهوبين والمؤسسات الداعمة.",
+    points: [
+      "تُعد الدرجات المرتفعة على مقاييس الذكاء مثل ستانفورد-بينيه (130 فأكثر) أو الوقوع ضمن أعلى النسب من المؤشرات الكمية للموهبة.",
+      "تشمل أساليب رعاية الموهوبين: التسريع الأكاديمي، والإثراء التربوي، والإرشاد النفسي والأكاديمي والمهني.",
+      "يحتاج الموهوب إلى بيئة داعمة تتجنب الروتين الممل وتنمي التفكير الناقد والابتكاري."
+    ],
+    questions: [
+      { type: "tf", q: "من مبررات رعاية الموهوبين قصور المناهج المدرسية الجماعية عن تلبية قدراتهم المتمايزة.", answer: true },
+      { type: "tf", q: "الطفل الموهوب لا يواجه أي مشكلات تكيفية أو انفعالية إطلاقاً.", answer: false },
+      { type: "mcq", q: "أي مما يلي يُعد من الأساليب الرئيسية لرعاية الموهوبين؟", options: ["التسريع الأكاديمي والإثراء التربوي", "الإقصاء عن الأنشطة", "إلغاء الإرشاد"], answer: 0 },
+      { type: "mcq", q: "من الجهات المسؤولة عن الاكتشاف المبكر للموهوبين:", options: ["أولياء الأمور والمعلمون والأخصائيون النفسيون", "حراس المدرسة فقط", "الطلاب فقط"], answer: 0 }
+    ]
+  },
+  {
+    id: 3,
+    title: "الفصل الثالث: الإعاقة في ضوء القرآن والسنة",
+    summary: "يبرز الفصل عناية الإسلام بالمعوقين ورفضه لعزلهم أو السخرية منهم، وتكريم الرسول ﷺ ومواساته لهم وزيارته لهم وقضاء حوائجهم، ونماذج من عباقرة الإسلام رغم الإعاقة (مثل عبد الله بن عباس، عبد الله بن أم مكتوم، طلحة بن عبيد الله، موسى بن نصير، معاذ بن جبل، عمرو بن الجموح)، وحقوق الطفل المعوق ومتطلباته التربوية ومسؤولية الدولة وولي الأمر في رعايته.",
+    points: [
+      "حرّم الإسلام السخرية واللمز والتنابز بالألقاب، وأكد كرامة الإنسان وحقه في المشاركة الاجتماعية.",
+      "أثبت التاريخ الإسلامي نماذج بارزة أبدعت في العلم والقيادة والحديث رغم الإعاقة.",
+      "تقع على الدولة وولي الأمر مسؤولية الرعاية والتمكين وتوفير سبل العيش الكريم دون ذل السؤال."
+    ],
+    questions: [
+      { type: "tf", q: "أقرّ الإسلام السخرية من أصحاب الإعاقات وعزلهم عن المجتمع.", answer: false },
+      { type: "tf", q: "من الصحابة والعلماء الذين برزوا في التاريخ الإسلامي رغم الإعاقة عبد الله بن عباس رضي الله عنهما.", answer: true },
+      { type: "mcq", q: "من المتطلبات التربوية لرعاية الطفل المعوق في التصور الإسلامي:", options: ["توعية المجتمع وتوفير التعليم والعلاج والعيش الكريم", "منعه من التعلم", "إهمال دمجه الاجتماعي"], answer: 0 },
+      { type: "mcq", q: "من الصحابة الذين ورد ذكرهم في الفصل ضمن عباقرة الإسلام رغم الإعاقة:", options: ["معاذ بن جبل", "أبو لهب", "مسلمة الكذاب"], answer: 0 }
+    ]
+  },
+  {
+    id: 4,
+    title: "الفصل الرابع: الإعاقة العقلية",
+    summary: "يعرض الفصل مفهوم الإعاقة العقلية وتعريفاتها (الطبي، السيكومتري، الاجتماعي، التربوي، والجمعية الأمريكية)، وتصنيفاتها حسب درجة الذكاء والبعد التربوي (القابلون للتعلم، القابلون للتدريب، الاعتماديون)، وأسبابها الوراثية والبيئية، وخصائص المعاقين عقلياً، وطرق التدريس (الحوار، التوجيه اللفظي والبدني، التمثيل، المحاكاة، اللعب، القصص)، وصفات المعلم وواقع المراكز في غزة.",
+    points: [
+      "تظهر الإعاقة العقلية في مراحل العمر النمائية وتصاحبها محدودية في الأداء العقلي والسلوك التكيفي.",
+      "تربوياً تُصنف إلى: القابلين للتعلم، والقابلين للتدريب، والاعتماديين.",
+      "يعتمد التدريس الفعال على التدرج من السهل إلى الصعب، وتقليل المشتتات، والتعزيز الفوري، واستخدام المحسوسات."
+    ],
+    questions: [
+      { type: "tf", q: "تُصنف الإعاقة العقلية تربوياً إلى القابلين للتعلم والقابلين للتدريب والاعتماديين.", answer: true },
+      { type: "tf", q: "الأطفال ذوو الإعاقة العقلية لا يحتاجون إلى تعزيز فوري أو تبسيط للمهارات.", answer: false },
+      { type: "mcq", q: "من طرق التدريس المناسبة لفئة الإعاقة العقلية الواردة في الفصل:", options: ["التعلم باللعب والقصص والتوجيه اللفظي والبدني", "المحاضرات النظرية المجردة الطويلة", "الاختبارات الكتابية المعقدة فقط"], answer: 0 },
+      { type: "mcq", q: "تنقسم الأسباب البيئية للإعاقة العقلية إلى مراحل:", options: ["ما قبل الولادة وأثناء الولادة وما بعدها", "المرحلة الجامعية فقط", "مرحلة الشيخوخة فقط"], answer: 0 }
+    ]
+  },
+  {
+    id: 5,
+    title: "الفصل الخامس: الإعاقة السمعية",
+    summary: "يشرح الفصل أجزاء الأذن (الخارجية، الوسطى، الداخلية) وآلية السمع، وتعريف الإعاقة السمعية (الصمم وضعف السمع) وأسبابها الوراثية والبيئية، وطرق القياس والتشخيص التقليدية والحديثة، ومؤشرات التدخل المبكر، وخصائص المعوقين سمعياً، ومهارات التواصل (التدريب السمعي، التواصل اللفظي، قراءة الشفاه، لغة الإشارة وأبجدية الأصابع، التواصل الكلي)، وطرق التدريس ومراكز التأهيل في غزة.",
+    points: [
+      "تتكون الأذن من ثلاثة أجزاء رئيسية هي الأذن الخارجية والوسطى والداخلية، ولكل منها دور محدد في نقل الصوت وتحويله.",
+      "يُعد التدخل المبكر حاسماً للحد من الآثار اللغوية والاجتماعية للفقدان السمعي.",
+      "من أساليب التدريس المناسبة للمعوقين سمعياً: التدريس من خلال البيئة، والأسلوب التمثيلي، والطريقة الفردية."
+    ],
+    questions: [
+      { type: "tf", q: "تتكون الأذن من أذن خارجية وأذن وسطى وأذن داخلية.", answer: true },
+      { type: "tf", q: "التدخل المبكر في الإعاقة السمعية ليس له أثر في الحد من صعوبات التواصل.", answer: false },
+      { type: "mcq", q: "أي مما يلي يُعد من مهارات التواصل لدى المعوقين سمعياً؟", options: ["لغة الإشارة وقراءة الشفاه والتواصل الكلي", "الكتابة السرية فقط", "الامتناع عن التفاعل البصري"], answer: 0 },
+      { type: "mcq", q: "من طرق التدريس المناسبة للمعوقين سمعياً الواردة في الفصل:", options: ["التدريس من خلال البيئة والأسلوب التمثيلي والطريقة الفردية", "الاعتماد على الإملاء الصوتي فقط", "تجاهل الفروق الفردية"], answer: 0 }
+    ]
+  },
+  {
+    id: 6,
+    title: "الفصل السادس: الإعاقة البصرية",
+    summary: "يتناول الفصل تعريف الإعاقة البصرية (القانوني والتربوي) وأهمية حاسة البصر وآلية الإبصار، وأعراض ومؤشرات التشخيص ولوحة سنلن، وتصنيف المعوقين بصرياً (المكفوفون والمبصرون جزئياً)، وأشكال ضعف البصر (طول النظر، قصر البصر، اللابؤرية، الجلاكوما، الماء الأبيض، الحول، انفصال الشبكية، الرأرأة، وغيرها)، وأسبابها، وخصائصهم، والبرامج التربوية ومهارات التنقل والتعرف والتوجه وأساليب التعامل السليم ومراكز التأهيل في غزة.",
+    points: [
+      "يُصنف المعوقون بصرياً إلى فئتين رئيسيتين: المكفوفين (قارئي برايل) والمبصرين جزئياً (قارئي الكلمات المكبرة).",
+      "يشمل التدريب على التنقل والتعرف والتوجه علامات الطريق، والإيماءات، والتنظيمات الداخلية والخارجية، والاتجاهات.",
+      "من أساليب التعامل السليم مع الكفيف مخاطبته باسمه وبأسلوب طبيعي دون شفقة مبالغ فيها أو رفع الصوت."
+    ],
+    questions: [
+      { type: "tf", q: "يُصنف المعوقون بصرياً إلى فئتين رئيسيتين هما المكفوفون والمبصرون جزئياً.", answer: true },
+      { type: "tf", q: "من المناسب رفع الصوت بشدة عند التحدث مع الشخص الكفيف.", answer: false },
+      { type: "mcq", q: "من أشكال ضعف البصر الواردة في الفصل السادس:", options: ["طول النظر وقصر البصر والجلاكوما والماء الأبيض", "التهاب القناة السمعية", "انحناء العمود الفقري"], answer: 0 },
+      { type: "mcq", q: "من عناصر التدريب على مهارات التنقل والتعرف والتوجه للكفيف:", options: ["علامات الطريق والتنظيمات الداخلية والخارجية ومعرفة الاتجاهات", "تجنب معرفة الاتجاهات", "الاعتماد على التخمين فقط"], answer: 0 }
+    ]
+  },
+  {
+    id: 7,
+    title: "الفصل السابع: الإعاقة الجسمية (الحركية) والصحية",
+    summary: "يوضح الفصل مفهوم الإعاقة الجسمية والحركية والصحية وتصنيفاتها (الشلل الدماغي، شلل الأطفال، بتر الأطراف، سوء التغذية، الأمراض العصبية-العضلية، تشوهات الهيئة)، وآثارها النفسية والاجتماعية والتحصيلية، وقياسها وتشخيصها، وخصائص الأطفال حركياً وتعليمياً، وكفايات المعلم، والبرامج التربوية والتأهيلية (الطبي، المهني، الاجتماعي)، وتكييف المنزل والمدرسة وإزالة العوائق، وطرق التعليم والإرشاد الأسري والفردي.",
+    points: [
+      "لا تعني الإعاقة الجسمية عدم القدرة على التعلم، بل تتطلب تكييف المواد والبيئة وإزالة العوائق المادية والنفسية.",
+      "تشمل برامج التأهيل: التأهيل الطبي، والتأهيل المهني، والتأهيل الاجتماعي.",
+      "من طرق تعليم المعوقين حركياً: التنويع، وتحليل المهارات وتبسيطها، والتسلسل من السهل إلى الصعب، والتعليم التعاوني."
+    ],
+    questions: [
+      { type: "tf", q: "الإعاقة الجسمية تعني بالضرورة انعدام قدرة الطفل على التعلم.", answer: false },
+      { type: "tf", q: "تشمل برامج تأهيل الأفراد المعوقين حركياً التأهيل الطبي والمهني والاجتماعي.", answer: true },
+      { type: "mcq", q: "من أمثلة تكييف البيئة المدرسية والمنزلية للأفراد ذوي الإعاقة الحركية:", options: ["الأسطح المائلة وتوسيع الممرات وتوفير مرافق مناسبة", "زيادة العوائق والدرج دون ممر", "تضييق الأبواب"], answer: 0 },
+      { type: "mcq", q: "من فئات الإعاقة الحركية الواردة في الفصل السابع:", options: ["المصابون بالشلل الدماغي أو شلل الأطفال أو بتر الأطراف", "ضعاف البصر فقط", "ذوو اضطرابات النطق فقط"], answer: 0 }
+    ]
+  },
+  {
+    id: 8,
+    title: "الفصل الثامن: صعوبات التعلم",
+    summary: "يناقش الفصل طبيعة صعوبات التعلم ومفهومها وتباين القدرة عن التحصيل، وتعريفاتها (كيرك، مايكل بست، ليرنر)، والفرق بين صعوبات التعلم وبطء التعلم والتأخر الدراسي، وتصنيفها إلى صعوبات نمائية وأكاديمية (عسر القراءة Dyslexia، صعوبة الكتابة Dysgraphia، اضطرابات الانتباه والتركيز، صعوبة الحساب Discalculia، صعوبة الحركة Dyspraxia)، وعلاماتها حسب المراحل العمرية، وأسبابها وعلاجها وبرامجها التربوية وإرشادات المعلمين والأسرة.",
+    points: [
+      "يتميز ذوو صعوبات التعلم بوجود تباين واضح بين قدراتهم العقلية ومستوى تحصيلهم الفعلي في مهارات محددة كالقراءة أو الكتابة أو الحساب.",
+      "تُصنف إلى صعوبات تعلم نمائية وصعوبات تعلم أكاديمية، ولا تعود لإعاقة حسية أو تخلف عقلي أو حرمان بيئي.",
+      "يقوم العلاج على التشخيص المبكر، والبرنامج التعليمي الفردي، والتدرج، وتعزيز الإيجابيات، وتعاون الأسرة والمدرسة."
+    ],
+    questions: [
+      { type: "tf", q: "صعوبات التعلم تعود إلى إعاقة سمعية أو بصرية أو تخلف عقلي.", answer: false },
+      { type: "tf", q: "تُصنف صعوبات التعلم إلى صعوبات تعلم نمائية وصعوبات تعلم أكاديمية.", answer: true },
+      { type: "mcq", q: "المصطلح الذي يشير إلى صعوبة اكتساب المهارات الحسابية وفهم العلاقة بين الأرقام هو:", options: ["عسر الحساب (Discalculia)", "الدمج الاجتماعي", "الترفيع الاستثنائي"], answer: 0 },
+      { type: "mcq", q: "من الإرشادات المهمة للمعلم عند التعامل مع طالب لديه صعوبات تعلم:", options: ["التدرج من المحسوس إلى المجرد وتعزيز المحاولات الناجحة", "السخرية من أخطائه أمام الزملاء", "إهمال الفروق الفردية"], answer: 0 }
+    ]
+  }
+];
+
+const FINAL_EXAM_QUESTIONS = [
+  { type: "tf", q: "تهدف التربية الخاصة إلى مساعدة ذوي الاحتياجات الخاصة على تنمية قدراتهم إلى أقصى حد ممكن.", answer: true },
+  { type: "tf", q: "يُعد التسريع الأكاديمي والإثراء التربوي من أساليب رعاية الموهوبين والمتفوقين.", answer: true },
+  { type: "tf", q: "أقرّ الإسلام عزل ذوي الإعاقة ومنعهم من المشاركة في الحياة الاجتماعية.", answer: false },
+  { type: "tf", q: "يُصنف الأطفال القابلون للتعلم والقابلون للتدريب والاعتماديون ضمن التصنيف التربوي للإعاقة العقلية.", answer: true },
+  { type: "tf", q: "قراءة الشفاه ولغة الإشارة والتواصل الكلي من مهارات التواصل لدى المعوقين سمعياً.", answer: true },
+  { type: "tf", q: "طريقة برايل تُستخدم للقراءة والكتابة لدى فئة المكفوفين.", answer: true },
+  { type: "tf", q: "تكييف البيئة المدرسية وإزالة العوائق المعمارية يساعد الطلبة ذوي الإعاقة الحركية.", answer: true },
+  { type: "tf", q: "يظهر لدى ذوي صعوبات التعلم تباين بين القدرة العقلية والتحصيل الأكاديمي الفعلي.", answer: true },
+  { type: "mcq", q: "مؤلف كتاب «رعاية ذوي الاحتياجات الخاصة» المعتمد في المنصة هو:", options: ["أ. عائشة يوسف السيد", "أ. محمد حمد", "د. فتحي جروان"], answer: 0 },
+  { type: "mcq", q: "معد هذه المنصة الأكاديمية هو:", options: ["أ. محمد حمد — طالب بالكلية الجامعية للعلوم التطبيقية", "وزارة الشؤون الاجتماعية", "مؤسسة غير تابعة للكلية"], answer: 0 },
+  { type: "mcq", q: "من أجزاء الأذن التي تنقل الذبذبات الصوتية عبر العظيمات الثلاث (المطرقة، السندان، الركاب):", options: ["الأذن الوسطى", "القرنية", "الشبكية"], answer: 0 },
+  { type: "mcq", q: "أي مما يلي يُعد من أشكال ضعف البصر؟", options: ["قصر البصر وطول النظر والماء الأبيض", "فقدان حاسة الشم فقط", "تصلب الأوتار الصوتية"], answer: 0 }
+];
+
+let state = {
+  settings: { ...DEFAULT_SETTINGS },
+  results: [],
+  session: null,
+  cloudConnected: false
+};
+
+const els = {};
+
+function cacheElements() {
+  const ids = [
+    "siteTitle", "siteSubtitle", "syncStatus", "logoutBtn", "announcementBar",
+    "loginView", "studentView", "adminView", "studentLoginForm", "adminLoginForm",
+    "studentNameInput", "studentIdInput", "studentPassInput", "studentLoginBtn",
+    "studentAccessBadge", "adminPassInput", "loginMessage",
+    "studentWelcomeTitle", "studentInfoSub", "studentFeaturesSummary",
+    "chapterSummarySelect", "chapterSummaryContent",
+    "chapterQuizSelect", "chapterQuizForm", "chapterQuizResult",
+    "finalExamStatusBadge", "finalExamLockNotice", "finalExamForm", "finalExamResult",
+    "studentResultsList", "certificatePreviewArea",
+    "resetDemoDataBtn", "adminSettingsForm", "cfgSiteTitle", "cfgAnnouncement",
+    "cfgStudentPass", "cfgPassScore", "cfgExcellenceScore",
+    "cfgAllowLogin", "cfgAllowSummaries", "cfgAllowChapterQuizzes",
+    "cfgAllowFinalExam", "cfgAllowCertificates", "adminSaveMsg",
+    "clearResultsBtn", "adminResultsBody"
+  ];
+  ids.forEach((id) => {
+    els[id] = document.getElementById(id);
+  });
 }
 
-function getActiveCloudUrl(db) {
-  const candidate = (db?.config?.cloudEndpoint || "").trim();
-  if (candidate && !candidate.includes("YOUR-PROJECT-ID")) {
-    return normalizeFirebaseUrl(candidate);
-  }
-  if (DEFAULT_FIREBASE_URL && !DEFAULT_FIREBASE_URL.includes("YOUR-PROJECT-ID")) {
-    return normalizeFirebaseUrl(DEFAULT_FIREBASE_URL);
-  }
-  return "";
-}
-
-function loadDB() {
-  const raw = localStorage.getItem(DB_KEY);
-  if (!raw) {
-    const initial = structuredClone(defaultData);
-    localStorage.setItem(DB_KEY, JSON.stringify(initial));
-    return initial;
-  }
-  const parsed = JSON.parse(raw);
-  const mergedConfig = { ...structuredClone(defaultData.config), ...(parsed.config || {}) };
-  if (!mergedConfig.cloudEndpoint || mergedConfig.cloudEndpoint.includes("YOUR-PROJECT-ID")) {
-    mergedConfig.cloudEndpoint = DEFAULT_FIREBASE_URL;
-  }
-  return {
-    ...structuredClone(defaultData),
-    ...parsed,
-    config: mergedConfig,
-    credentials: { ...structuredClone(defaultData.credentials), ...(parsed.credentials || {}) },
-    settings: { ...structuredClone(defaultData.settings), ...(parsed.settings || {}) }
-  };
-}
-
-function saveDB(db, syncCloud = true) {
-  if (!db.config.cloudEndpoint || db.config.cloudEndpoint.includes("YOUR-PROJECT-ID")) {
-    db.config.cloudEndpoint = DEFAULT_FIREBASE_URL;
-  }
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
-  window.dispatchEvent(new StorageEvent("storage", { key: DB_KEY }));
-  updateSyncBadge("تم الحفظ محلياً");
-  applyAllUI();
-
-  if (syncCloud && db.settings?.basicSync) {
-    pushToFirebase(db);
-  }
-}
-
-function updateSyncBadge(text) {
-  const badge = document.getElementById("syncStatus");
-  if (badge) badge.textContent = text;
-}
-
-async function pushToFirebase(db) {
-  const endpoint = getActiveCloudUrl(db);
-  if (!endpoint) {
-    updateSyncBadge("محلي (أدخل رابط Firebase)");
-    return;
-  }
-
+function loadLocalData() {
   try {
-    updateSyncBadge("جاري المزامنة مع Firebase...");
-    const payload = {
-      updatedAt: new Date().toISOString(),
-      data: db
-    };
-    const res = await fetch(endpoint, {
+    const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "null");
+    if (savedSettings) {
+      state.settings = { ...DEFAULT_SETTINGS, ...savedSettings };
+    }
+    const savedResults = JSON.parse(localStorage.getItem(STORAGE_KEYS.results) || "[]");
+    if (Array.isArray(savedResults)) {
+      state.results = savedResults;
+    }
+    const savedSession = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null");
+    if (savedSession) {
+      state.session = savedSession;
+    }
+  } catch (err) {
+    console.warn("تعذر قراءة التخزين المحلي:", err);
+  }
+}
+
+function saveLocalData() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+    localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(state.results));
+    if (state.session) {
+      localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(state.session));
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.session);
+    }
+  } catch (err) {
+    console.warn("تعذر حفظ التخزين المحلي:", err);
+  }
+}
+
+function updateSyncBadge(connected) {
+  state.cloudConnected = connected;
+  if (!els.syncStatus) return;
+  if (connected) {
+    els.syncStatus.textContent = "● متزامن مع قاعدة البيانات السحابية";
+    els.syncStatus.className = "sync-badge sync-cloud";
+  } else {
+    els.syncStatus.textContent = "● مزامنة محلية (تحقق من صلاحيات قاعدة البيانات)";
+    els.syncStatus.className = "sync-badge sync-local";
+  }
+}
+
+async function syncFromCloud() {
+  try {
+    const [settingsRes, resultsRes] = await Promise.all([
+      fetch(`${FIREBASE_DB_URL}/settings.json`),
+      fetch(`${FIREBASE_DB_URL}/results.json`)
+    ]);
+    if (!settingsRes.ok || !resultsRes.ok) {
+      updateSyncBadge(false);
+      return;
+    }
+    const cloudSettings = await settingsRes.json();
+    const cloudResults = await resultsRes.json();
+
+    if (cloudSettings && typeof cloudSettings === "object") {
+      state.settings = { ...DEFAULT_SETTINGS, ...cloudSettings };
+    }
+    if (cloudResults && typeof cloudResults === "object") {
+      state.results = Array.isArray(cloudResults) ? cloudResults : Object.values(cloudResults);
+    }
+    saveLocalData();
+    updateSyncBadge(true);
+    renderAll();
+  } catch (err) {
+    updateSyncBadge(false);
+  }
+}
+
+async function pushSettingsToCloud() {
+  saveLocalData();
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/settings.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(state.settings)
     });
-    if (!res.ok) throw new Error("Firebase write failed");
-    updateSyncBadge("متزامن مع Firebase");
-  } catch {
-    updateSyncBadge("محلي (تعذر الاتصال بـ Firebase)");
+    updateSyncBadge(res.ok);
+  } catch (err) {
+    updateSyncBadge(false);
   }
 }
 
-async function pullFromFirebase() {
-  const localDb = loadDB();
-  const endpoint = getActiveCloudUrl(localDb);
-  if (!endpoint) return;
-
+async function pushResultToCloud(record) {
+  state.results.unshift(record);
+  saveLocalData();
   try {
-    const res = await fetch(endpoint);
-    if (!res.ok) return;
-    const remote = await res.json();
-    if (remote && remote.data) {
-      const merged = {
-        ...structuredClone(defaultData),
-        ...remote.data,
-        config: {
-          ...structuredClone(defaultData.config),
-          ...(remote.data.config || {}),
-          cloudEndpoint: DEFAULT_FIREBASE_URL
-        },
-        credentials: {
-          ...structuredClone(defaultData.credentials),
-          ...(remote.data.credentials || {})
-        },
-        settings: {
-          ...structuredClone(defaultData.settings),
-          ...(remote.data.settings || {})
-        }
-      };
-      localStorage.setItem(DB_KEY, JSON.stringify(merged));
-      updateSyncBadge("مزامنة تلقائية من Firebase");
-      applyAllUI();
-    }
-  } catch {
-    // الإبقاء على النسخة المحلية عند انقطاع الشبكة
+    const res = await fetch(`${FIREBASE_DB_URL}/results.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    });
+    updateSyncBadge(res.ok);
+  } catch (err) {
+    updateSyncBadge(false);
   }
 }
 
-window.addEventListener("storage", (e) => {
-  if (e.key === DB_KEY) {
-    updateSyncBadge("تحديث فوري من المنصة");
-    applyAllUI();
+async function clearAllResults() {
+  state.results = [];
+  saveLocalData();
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/results.json`, { method: "DELETE" });
+    updateSyncBadge(res.ok);
+  } catch (err) {
+    updateSyncBadge(false);
   }
-});
-
-let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-let pendingStaffRole = null;
-
-function setSession(sess) {
-  session = sess;
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
-  applyAllUI();
+  renderAdminResults();
+  renderStudentResults();
 }
 
-function logoutUser() {
-  session = null;
-  sessionStorage.removeItem(SESSION_KEY);
-  applyAllUI();
+function renderHeaderAndGate() {
+  els.siteTitle.textContent = state.settings.siteTitle || DEFAULT_SETTINGS.siteTitle;
+  els.announcementBar.textContent = state.settings.announcement || DEFAULT_SETTINGS.announcement;
+
+  const loginAllowed = Boolean(state.settings.allowLogin);
+  els.studentAccessBadge.textContent = loginAllowed ? "متاح" : "مغلق من المدير";
+  els.studentAccessBadge.className = `status-pill ${loginAllowed ? "pill-open" : "pill-locked"}`;
+  els.studentLoginBtn.disabled = !loginAllowed;
 }
 
-// دخول الطالب بالاسم الرباعي ورقم الهوية فقط
-document.getElementById("studentLoginForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  const name = document.getElementById("loginStudentName").value.trim();
-  const id = document.getElementById("loginStudentId").value.trim();
-  const found = db.students.find(
-    (s) => s.id === id && s.name.trim() === name
-  );
-  if (!found) {
-    alert("لم يتم العثور على طالب مطابق للاسم الرباعي ورقم الهوية. يمكنك تسجيل طالب جديد.");
-    return;
-  }
-  setSession({ role: "student", studentId: found.id });
-});
-
-function toggleNewStudentBox() {
-  const db = loadDB();
-  if (!db.settings.basicStudentReg) {
-    alert("تسجيل الطلاب الجدد متوقف حالياً من إعدادات المنصة.");
-    return;
-  }
-  document.getElementById("newStudentForm").classList.toggle("hidden");
+function showMessage(targetEl, text) {
+  targetEl.textContent = text;
+  targetEl.classList.remove("hidden");
 }
 
-document.getElementById("newStudentForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  const fullName = document.getElementById("regFullName").value.trim();
-  const nationalId = document.getElementById("regNationalId").value.trim();
-  const grade = document.getElementById("regGrade").value;
-  const email = document.getElementById("regEmail").value.trim();
+function renderViewBySession() {
+  els.loginView.classList.add("hidden");
+  els.studentView.classList.add("hidden");
+  els.adminView.classList.add("hidden");
+  els.logoutBtn.classList.add("hidden");
 
-  if (db.students.some((s) => s.id === nationalId)) {
-    alert("رقم الهوية مسجل مسبقاً.");
+  if (!state.session) {
+    els.loginView.classList.remove("hidden");
     return;
   }
 
-  db.students.push({
-    id: nationalId,
-    name: fullName,
-    grade,
-    email,
-    permissions: { canViewCert: true, canTakeExam: true, canComment: true },
-    grades: { first: [], second: [] }
-  });
-  saveDB(db);
-  alert("تم تسجيل الطالب بنجاح! يمكنك الآن الدخول بالاسم الرباعي ورقم الهوية.");
-  e.target.reset();
-  e.target.classList.add("hidden");
-});
+  els.logoutBtn.classList.remove("hidden");
 
-function openStaffModal(role) {
-  pendingStaffRole = role;
-  document.getElementById("staffModalTitle").textContent =
-    role === "admin" ? "دخول المدير" : "دخول المدرس";
-  document.getElementById("staffPasswordInput").value = "";
-  document.getElementById("staffModal").classList.remove("hidden");
-}
-
-function closeStaffModal() {
-  pendingStaffRole = null;
-  document.getElementById("staffModal").classList.add("hidden");
-}
-
-document.getElementById("staffLoginForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  const pass = document.getElementById("staffPasswordInput").value;
-  const expected =
-    pendingStaffRole === "admin" ? db.credentials.adminPass : db.credentials.teacherPass;
-  if (pass !== expected) {
-    alert("كلمة المرور غير صحيحة.");
-    return;
-  }
-  const role = pendingStaffRole;
-  closeStaffModal();
-  setSession({ role });
-});
-
-// التنقل بين التبويبات
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
-  });
-});
-
-function switchSubService(targetId) {
-  document.querySelectorAll(".subservice-box").forEach((box) => box.classList.add("hidden"));
-  document.getElementById(targetId).classList.remove("hidden");
-  document.querySelectorAll(".subtab-btn").forEach((b, idx) => {
-    const ids = ["scheduleSub", "academicSub", "examsSub", "suppliesSub"];
-    b.classList.toggle("active", ids[idx] === targetId);
-  });
-}
-
-// المحاضرات والمناقشات
-document.getElementById("lectureForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!session || (session.role !== "admin" && session.role !== "teacher")) return;
-  const db = loadDB();
-  db.lectures.unshift({
-    id: "lec_" + Date.now(),
-    title: document.getElementById("lectureTitle").value.trim(),
-    subject: document.getElementById("lectureSubject").value.trim(),
-    videoUrl: document.getElementById("lectureVideoUrl").value.trim(),
-    notes: document.getElementById("lectureNotes").value.trim(),
-    comments: []
-  });
-  saveDB(db);
-  e.target.reset();
-});
-
-function addLectureComment(lecId, inputEl) {
-  const db = loadDB();
-  const text = inputEl.value.trim();
-  if (!text) return;
-  if (session?.role === "student") {
-    const st = db.students.find((s) => s.id === session.studentId);
-    if (!st?.permissions.canComment) {
-      alert("صلاحية التعليق غير مفعلة لهذا الطالب.");
-      return;
-    }
-  }
-  const lec = db.lectures.find((l) => l.id === lecId);
-  if (!lec) return;
-  const author =
-    session?.role === "admin"
-      ? "المدير"
-      : session?.role === "teacher"
-      ? "المدرس"
-      : db.students.find((s) => s.id === session?.studentId)?.name || "طالب";
-  lec.comments.push({ author, text });
-  saveDB(db);
-  inputEl.value = "";
-}
-
-document.getElementById("generalDiscussionForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  if (!db.settings.secDiscussions) {
-    alert("المناقشات العامة معطلة حالياً.");
-    return;
-  }
-  if (session?.role === "student") {
-    const st = db.students.find((s) => s.id === session.studentId);
-    if (!st?.permissions.canComment) {
-      alert("صلاحية المشاركة غير مفعلة لهذا الطالب.");
-      return;
-    }
-  }
-  const input = document.getElementById("generalDiscussionInput");
-  const author =
-    session?.role === "admin"
-      ? "المدير"
-      : session?.role === "teacher"
-      ? "المدرس"
-      : db.students.find((s) => s.id === session?.studentId)?.name || "طالب";
-  db.generalDiscussions.unshift({ author, text: input.value.trim() });
-  saveDB(db);
-  input.value = "";
-});
-
-// المودل
-function setMoodleState(state) {
-  const db = loadDB();
-  db.moodleState = state;
-  saveDB(db);
-}
-
-// الشهادات
-function renderCertificate() {
-  const db = loadDB();
-  const studentId = document.getElementById("certStudentSelect").value;
-  const semester = document.getElementById("certSemesterSelect").value;
-  const student = db.students.find((s) => s.id === studentId);
-  const sheet = document.getElementById("certificateSheet");
-  if (!student) return;
-
-  const list = student.grades[semester] || [];
-  const avg = list.length
-    ? (list.reduce((sum, item) => sum + Number(item.score), 0) / list.length).toFixed(2)
-    : "0.00";
-  const isHonor = db.settings.secAutoHonors && Number(avg) >= 90 && list.length > 0;
-
-  sheet.innerHTML = `
-    <div style="text-align:center;">
-      <h3>${db.config.title}</h3>
-      <h4>${isHonor ? "شهادة تفوق وتميّز رسمية" : "شهادة إنجاز أكاديمي رسمية"}</h4>
-      ${isHonor ? `<div class="honor-badge">شهادة تفوق — المعدل ${avg}% (90 فأعلى)</div>` : ""}
-    </div>
-    <p><strong>اسم الطالب:</strong> ${student.name} | <strong>رقم الهوية:</strong> ${student.id}</p>
-    <p><strong>الصف الدراسي:</strong> ${student.grade} | <strong>الفصل:</strong> ${
-    semester === "first" ? "الفصل الأول" : "الفصل الثاني"
-  }</p>
-    <table>
-      <thead><tr><th>المادة المنجزة</th><th>الدرجة</th><th>التقدير</th></tr></thead>
-      <tbody>
-        ${
-          list.length
-            ? list
-                .map(
-                  (g) => `<tr><td>${g.subject}</td><td>${g.score}</td><td>${
-                    g.score >= 90 ? "ممتاز" : g.score >= 80 ? "جيد جداً" : g.score >= 65 ? "جيد" : "متابعة"
-                  }</td></tr>`
-                )
-                .join("")
-            : `<tr><td colspan="3" style="text-align:center;">لا توجد مواد مرصودة لهذا الفصل بعد</td></tr>`
-        }
-      </tbody>
-    </table>
-    <p class="top-space"><strong>المعدل الفصلي:</strong> ${avg}%</p>
-  `;
-}
-
-// صلاحيات المدرس
-document.getElementById("teacherGradeForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  const studentId = document.getElementById("tGradeStudent").value;
-  const semester = document.getElementById("tGradeSemester").value;
-  const subject = document.getElementById("tGradeSubject").value.trim();
-  const score = Number(document.getElementById("tGradeScore").value);
-
-  const student = db.students.find((s) => s.id === studentId);
-  if (!student) return;
-  const existing = student.grades[semester].find((g) => g.subject === subject);
-  if (existing) existing.score = score;
-  else student.grades[semester].push({ subject, score });
-  saveDB(db);
-  e.target.reset();
-  alert("تم رصد الدرجة وتحديث الشهادة تلقائياً.");
-});
-
-function toggleCertificatesLock() {
-  const db = loadDB();
-  db.certificatesOpen = !db.certificatesOpen;
-  saveDB(db);
-}
-
-document.getElementById("teacherNoteForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  const input = document.getElementById("teacherNoteText");
-  db.notes.unshift(input.value.trim());
-  saveDB(db);
-  input.value = "";
-});
-
-// لوحة تحكم المدير
-document.getElementById("appearanceForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  db.config.title = document.getElementById("cfgTitle").value.trim() || defaultData.config.title;
-  db.config.primaryColor = document.getElementById("cfgPrimaryColor").value;
-  db.config.accentColor = document.getElementById("cfgAccentColor").value;
-
-  const fileInput = document.getElementById("cfgLogoFile");
-  const urlInput = document.getElementById("cfgLogoUrl").value.trim();
-
-  if (fileInput.files && fileInput.files[0]) {
-    db.config.logo = await readFileAsDataUrl(fileInput.files[0]);
-  } else if (urlInput) {
-    db.config.logo = urlInput;
-  }
-  saveDB(db);
-});
-
-function readFileAsDataUrl(file) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.readAsDataURL(file);
-  });
-}
-
-function saveAdvancedSettings() {
-  const db = loadDB();
-  db.settings.basicSync = document.getElementById("setBasicSync").checked;
-  db.settings.basicCerts = document.getElementById("setBasicCerts").checked;
-  db.settings.basicStudentReg = document.getElementById("setBasicStudentReg").checked;
-  db.settings.secDiscussions = document.getElementById("setSecDiscussions").checked;
-  db.settings.secSupplies = document.getElementById("setSecSupplies").checked;
-  db.settings.secAutoHonors = document.getElementById("setSecAutoHonors").checked;
-  saveDB(db);
-  alert("تم حفظ الإعدادات وتطبيقها.");
-}
-
-document.getElementById("passwordsForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  const newAdmin = document.getElementById("newAdminPass").value;
-  const newTeacher = document.getElementById("newTeacherPass").value;
-  if (newAdmin) db.credentials.adminPass = newAdmin;
-  if (newTeacher) db.credentials.teacherPass = newTeacher;
-  saveDB(db);
-  e.target.reset();
-  alert("تم تحديث كلمات المرور بنجاح.");
-});
-
-document.getElementById("homeroomForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const db = loadDB();
-  const grade = document.getElementById("hrGradeSelect").value;
-  const teacher = document.getElementById("hrTeacherName").value.trim();
-  const existing = db.homerooms.find((h) => h.grade === grade);
-  if (existing) existing.teacher = teacher;
-  else db.homerooms.push({ grade, teacher });
-  saveDB(db);
-  e.target.reset();
-});
-
-function loadStudentPermissions() {
-  const db = loadDB();
-  const id = document.getElementById("permStudentSelect").value;
-  const st = db.students.find((s) => s.id === id);
-  if (!st) return;
-  document.getElementById("permCanViewCert").checked = st.permissions.canViewCert;
-  document.getElementById("permCanTakeExam").checked = st.permissions.canTakeExam;
-  document.getElementById("permCanComment").checked = st.permissions.canComment;
-}
-
-function saveStudentPermissions() {
-  const db = loadDB();
-  const id = document.getElementById("permStudentSelect").value;
-  const st = db.students.find((s) => s.id === id);
-  if (!st) return;
-  st.permissions.canViewCert = document.getElementById("permCanViewCert").checked;
-  st.permissions.canTakeExam = document.getElementById("permCanTakeExam").checked;
-  st.permissions.canComment = document.getElementById("permCanComment").checked;
-  saveDB(db);
-  alert("تم تحديث صلاحيات الطالب.");
-}
-
-function saveCloudEndpoint() {
-  const db = loadDB();
-  db.config.cloudEndpoint = document.getElementById("cloudEndpointInput").value.trim() || DEFAULT_FIREBASE_URL;
-  saveDB(db, false);
-  pushToFirebase(db);
-  alert("تم حفظ رابط Firebase وبدء المزامنة.");
-}
-
-function syncToCloudNow() {
-  const db = loadDB();
-  if (!getActiveCloudUrl(db)) {
-    alert("أدخل رابط Firebase Realtime Database أولاً أو صدّر ملف JSON.");
-    return;
-  }
-  pushToFirebase(db);
-}
-
-function exportBackupJson() {
-  const db = loadDB();
-  const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "platform-backup.json";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-// عرض وتحديث كامل الواجهة
-function applyAllUI() {
-  const db = loadDB();
-
-  document.documentElement.style.setProperty("--primary", db.config.primaryColor);
-  document.documentElement.style.setProperty("--accent", db.config.accentColor);
-  document.title = db.config.title;
-  document.getElementById("platformTitle").textContent = db.config.title;
-  document.getElementById("platformSubtitle").textContent = db.config.subtitle;
-
-  const logoImg = document.getElementById("schoolLogoImg");
-  if (db.config.logo) {
-    logoImg.src = db.config.logo;
-    logoImg.classList.remove("hidden");
+  if (state.session.role === "admin") {
+    els.adminView.classList.remove("hidden");
+    populateAdminForm();
+    renderAdminResults();
   } else {
-    logoImg.classList.add("hidden");
-  }
-
-  const authView = document.getElementById("authView");
-  const portalView = document.getElementById("portalView");
-  const logoutBtn = document.getElementById("logoutBtn");
-
-  if (!session) {
-    authView.classList.remove("hidden");
-    portalView.classList.add("hidden");
-    logoutBtn.classList.add("hidden");
-    return;
-  }
-
-  authView.classList.add("hidden");
-  portalView.classList.remove("hidden");
-  logoutBtn.classList.remove("hidden");
-
-  const isAdmin = session.role === "admin";
-  const isTeacher = session.role === "teacher";
-  const currentStudent =
-    session.role === "student" ? db.students.find((s) => s.id === session.studentId) : null;
-
-  document.getElementById("activeUserLabel").textContent = isAdmin
-    ? "المدير العام للمنصة"
-    : isTeacher
-    ? "عضو هيئة التدريس (المدرس)"
-    : `الطالب: ${currentStudent?.name || ""}`;
-
-  document.getElementById("activeRoleBadge").textContent = isAdmin
-    ? "صلاحيات كاملة"
-    : isTeacher
-    ? "صلاحيات مدرس"
-    : `رقم الهوية: ${currentStudent?.id || ""}`;
-
-  document.getElementById("activeGradeInfo").textContent = currentStudent
-    ? `الصف: ${currentStudent.grade}`
-    : "وضع الإدارة والمتابعة";
-
-  document.getElementById("teacherTabBtn").classList.toggle("hidden", !(isAdmin || isTeacher));
-  document.getElementById("adminTabBtn").classList.toggle("hidden", !isAdmin);
-  document.getElementById("addLectureCard").classList.toggle("hidden", !(isAdmin || isTeacher));
-
-  // خدمات الطلبة
-  document.getElementById("classScheduleContent").innerHTML = `
-    <p>الأحد - الخميس: من 07:45 صباحاً حتى 01:15 ظهراً (6 حصص يومية).</p>
-    <p class="muted">آخر ملاحظات الإدارة: ${db.notes.join(" | ")}</p>
-  `;
-  document.getElementById("academicScheduleContent").innerHTML = `
-    <p>بداية الفصل الأول — منتصف الفصل — الاختبارات النصفية — نهاية الفصل وبداية الفصل الثاني.</p>
-  `;
-  document.getElementById("examsScheduleContent").innerHTML = `
-    <ul>${db.moodleExams.map((ex) => `<li><strong>${ex.title}</strong> (${ex.openTime} إلى ${ex.closeTime})</li>`).join("")}</ul>
-  `;
-  document.getElementById("suppliesList").innerHTML = db.settings.secSupplies
-    ? `<li>دفتر لكل مادة دراسية</li><li>أدوات هندسية وأقلام</li><li>ملف حفظ أوراق العمل والشهادات</li>`
-    : `<li>تم إخفاء قائمة المستلزمات من إعدادات المنصة.</li>`;
-
-  // المحاضرات
-  document.getElementById("lecturesContainer").innerHTML = db.lectures
-    .map(
-      (lec) => `
-      <div class="card">
-        <h4>${lec.title} <span class="role-pill">${lec.subject}</span></h4>
-        <p class="muted">${lec.notes || ""}</p>
-        <p><a href="${lec.videoUrl}" target="_blank">فتح / تنزيل الفيديو الشارح</a></p>
-        <div class="boxed-subform top-space">
-          <strong>التعليقات على المحاضرة:</strong>
-          <ul class="clean-list">${lec.comments.map((c) => `<li><strong>${c.author}:</strong> ${c.text}</li>`).join("")}</ul>
-          <div class="row-form top-space">
-            <input type="text" placeholder="أضف تعليقاً على المحاضرة..." id="cInput_${lec.id}" />
-            <button class="btn btn-outline" onclick="addLectureComment('${lec.id}', document.getElementById('cInput_${lec.id}'))">تعليق</button>
-          </div>
-        </div>
-      </div>`
-    )
-    .join("");
-
-  document.getElementById("generalDiscussionsList").innerHTML = db.generalDiscussions
-    .map((d) => `<div class="boxed-subform"><strong>${d.author}:</strong> ${d.text}</div>`)
-    .join("");
-
-  // المودل
-  const maintBanner = document.getElementById("moodleMaintenanceBanner");
-  const closedBanner = document.getElementById("moodleClosedBanner");
-  const moodleArea = document.getElementById("moodleContentArea");
-  maintBanner.classList.toggle("hidden", db.moodleState !== "maintenance");
-  closedBanner.classList.toggle("hidden", db.moodleState !== "closed");
-
-  const studentExamBlocked = currentStudent && !currentStudent.permissions.canTakeExam;
-  const moodleBlocked = db.moodleState !== "open" || studentExamBlocked;
-  moodleArea.classList.toggle("hidden", moodleBlocked && !isAdmin && !isTeacher);
-
-  document.getElementById("moodleExamsList").innerHTML = db.moodleExams
-    .map(
-      (ex) => `
-      <div class="boxed-subform">
-        <strong>${ex.title}</strong>
-        <p class="muted">وقت الفتح: ${ex.openTime} | وقت الإغلاق: ${ex.closeTime}</p>
-        <p>السؤال: ${ex.questions[0].q}</p>
-      </div>`
-    )
-    .join("");
-
-  // الشهادات
-  const certLocked = !db.settings.basicCerts || !db.certificatesOpen || (currentStudent && !currentStudent.permissions.canViewCert);
-  document.getElementById("certificatesLockedBox").classList.toggle("hidden", !certLocked && !isAdmin);
-  document.getElementById("certificatesWorkspace").classList.toggle("hidden", certLocked && !isAdmin);
-
-  const studentOptions = db.students
-    .filter((s) => !currentStudent || s.id === currentStudent.id)
-    .map((s) => `<option value="${s.id}">${s.name} (${s.id})</option>`)
-    .join("");
-
-  document.getElementById("certStudentSelect").innerHTML = studentOptions;
-  document.getElementById("tGradeStudent").innerHTML = db.students
-    .map((s) => `<option value="${s.id}">${s.name} - ${s.grade}</option>`)
-    .join("");
-  document.getElementById("permStudentSelect").innerHTML = db.students
-    .map((s) => `<option value="${s.id}">${s.name} (${s.id})</option>`)
-    .join("");
-
-  renderCertificate();
-
-  // لوحة المدير
-  if (isAdmin) {
-    document.getElementById("cfgTitle").value = db.config.title;
-    document.getElementById("cfgPrimaryColor").value = db.config.primaryColor;
-    document.getElementById("cfgAccentColor").value = db.config.accentColor;
-    document.getElementById("cfgLogoUrl").value = db.config.logo.startsWith("data:") ? "" : db.config.logo;
-    document.getElementById("cloudEndpointInput").value = db.config.cloudEndpoint || DEFAULT_FIREBASE_URL;
-
-    document.getElementById("setBasicSync").checked = db.settings.basicSync;
-    document.getElementById("setBasicCerts").checked = db.settings.basicCerts;
-    document.getElementById("setBasicStudentReg").checked = db.settings.basicStudentReg;
-    document.getElementById("setSecDiscussions").checked = db.settings.secDiscussions;
-    document.getElementById("setSecSupplies").checked = db.settings.secSupplies;
-    document.getElementById("setSecAutoHonors").checked = db.settings.secAutoHonors;
-
-    document.getElementById("homeroomList").innerHTML = db.homerooms
-      .map((h) => `<li><strong>${h.grade}:</strong> ${h.teacher}</li>`)
-      .join("");
-
-    document.getElementById("adminStudentsTableWrap").innerHTML = `
-      <table>
-        <thead><tr><th>الاسم الرباعي</th><th>الهوية</th><th>الصف</th><th>البريد</th></tr></thead>
-        <tbody>
-          ${db.students
-            .map((s) => `<tr><td>${s.name}</td><td>${s.id}</td><td>${s.grade}</td><td>${s.email}</td></tr>`)
-            .join("")}
-        </tbody>
-      </table>`;
-
-    loadStudentPermissions();
+    if (!state.settings.allowLogin) {
+      state.session = null;
+      saveLocalData();
+      els.loginView.classList.remove("hidden");
+      els.logoutBtn.classList.add("hidden");
+      showMessage(els.loginMessage, "قام المدير بإيقاف دخول الطلاب مؤقتاً.");
+      return;
+    }
+    els.studentView.classList.remove("hidden");
+    renderStudentWorkspace();
   }
 }
 
-applyAllUI();
-pullFromFirebase();
-setInterval(pullFromFirebase, 15000);
+function renderStudentWorkspace() {
+  const { name, studentId } = state.session;
+  els.studentWelcomeTitle.textContent = `مرحباً بك يا ${name}`;
+  els.studentInfoSub.textContent = studentId
+    ? `الرقم الجامعي: ${studentId} • إعداد أ. محمد حمد (الكلية الجامعية للعلوم التطبيقية)`
+    : "إعداد أ. محمد حمد (الكلية الجامعية للعلوم التطبيقية)";
+
+  const features = [];
+  if (state.settings.allowSummaries) features.push("ملخصات الفصول متاحة");
+  if (state.settings.allowChapterQuizzes) features.push("اختبارات الفصول متاحة");
+  if (state.settings.allowFinalExam) features.push("الاختبار النهائي متاح");
+  if (state.settings.allowCertificates) features.push(`التفوق: ${state.settings.excellenceScore}%+`);
+
+  els.studentFeaturesSummary.innerHTML = features
+    .map((f) => `<span class="feature-chip">${f}</span>`)
+    .join("");
+
+  renderChapterSummary();
+  renderChapterQuiz();
+  renderFinalExam();
+  renderStudentResults();
+}
+
+function populateChapterSelects() {
+  const optionsHtml = CHAPTERS_DATA.map(
+    (ch) => `<option value="${ch.id}">${ch.title}</option>`
+  ).join("");
+  els.chapterSummarySelect.innerHTML = optionsHtml;
+  els.chapterQuizSelect.innerHTML = optionsHtml;
+}
+
+function renderChapterSummary() {
+  if (!state.settings.allowSummaries) {
+    els.chapterSummaryContent.innerHTML = `<div class="notice-box">قام المدير بإخفاء خانة ملخصات الفصول حالياً.</div>`;
+    return;
+  }
+  const chId = Number(els.chapterSummarySelect.value || 1);
+  const chapter = CHAPTERS_DATA.find((c) => c.id === chId) || CHAPTERS_DATA[0];
+  els.chapterSummaryContent.innerHTML = `
+    <h4>${chapter.title}</h4>
+    <p>${chapter.summary}</p>
+    <ul>
+      ${chapter.points.map((pt) => `<li>${pt}</li>`).join("")}
+    </ul>
+  `;
+}
+
+function buildQuestionsHtml(questions, prefix) {
+  return questions
+    .map((item, idx) => {
+      const qName = `${prefix}_q_${idx}`;
+      if (item.type === "tf") {
+        return `
+          <div class="question-card">
+            <div class="question-title">${idx + 1}. (صح / خطأ) ${item.q}</div>
+            <label class="option-label">
+              <input type="radio" name="${qName}" value="true" required /> صح
+            </label>
+            <label class="option-label">
+              <input type="radio" name="${qName}" value="false" required /> خطأ
+            </label>
+          </div>
+        `;
+      }
+      return `
+        <div class="question-card">
+          <div class="question-title">${idx + 1}. (اختيار من متعدد) ${item.q}</div>
+          ${item.options
+            .map(
+              (opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="${qName}" value="${oIdx}" required /> ${opt}
+            </label>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderChapterQuiz() {
+  els.chapterQuizResult.classList.add("hidden");
+  if (!state.settings.allowChapterQuizzes) {
+    els.chapterQuizForm.innerHTML = `<div class="notice-box">قام المدير بإيقاف اختبارات الفصول مؤقتاً.</div>`;
+    return;
+  }
+  const chId = Number(els.chapterQuizSelect.value || 1);
+  const chapter = CHAPTERS_DATA.find((c) => c.id === chId) || CHAPTERS_DATA[0];
+  els.chapterQuizForm.innerHTML = `
+    ${buildQuestionsHtml(chapter.questions, `ch${chapter.id}`)}
+    <button class="btn btn-primary full-width" type="submit">اعتماد الإجابة ومزامنة النتيجة</button>
+  `;
+}
+
+function renderFinalExam() {
+  els.finalExamResult.classList.add("hidden");
+  const allowed = Boolean(state.settings.allowFinalExam);
+  els.finalExamStatusBadge.textContent = allowed ? "متاح" : "مغلق من المدير";
+  els.finalExamStatusBadge.className = `status-pill ${allowed ? "pill-open" : "pill-locked"}`;
+
+  if (!allowed) {
+    els.finalExamLockNotice.textContent = "الاختبار النهائي للمساق غير متاح حالياً بقرار من المدير.";
+    els.finalExamLockNotice.classList.remove("hidden");
+    els.finalExamForm.innerHTML = "";
+    return;
+  }
+
+  els.finalExamLockNotice.classList.add("hidden");
+  els.finalExamForm.innerHTML = `
+    ${buildQuestionsHtml(FINAL_EXAM_QUESTIONS, "final")}
+    <button class="btn btn-primary full-width" type="submit">تسليم الاختبار النهائي وإصدار النتيجة</button>
+  `;
+}
+
+function evaluateQuestions(questions, prefix, formEl) {
+  let correct = 0;
+  questions.forEach((item, idx) => {
+    const chosen = formEl.querySelector(`input[name="${prefix}_q_${idx}"]:checked`);
+    if (!chosen) return;
+    if (item.type === "tf") {
+      if (String(item.answer) === chosen.value) correct += 1;
+    } else if (Number(item.answer) === Number(chosen.value)) {
+      correct += 1;
+    }
+  });
+  return Math.round((correct / questions.length) * 100);
+}
+
+function classifyScore(score, isFinalExam) {
+  const passScore = Number(state.settings.passScore) || 60;
+  const excScore = Number(state.settings.excellenceScore) || 90;
+
+  if (score >= excScore) {
+    return { status: "تفوق امتياز", certType: "excellence" };
+  }
+  if (score >= passScore) {
+    return {
+      status: isFinalExam ? "ناجح — شهادة الاختبار النهائي" : "ناجح",
+      certType: isFinalExam ? "final" : "none"
+    };
+  }
+  return { status: "يحتاج إعادة المحاولة", certType: "none" };
+}
+
+function renderStudentResults() {
+  if (!state.session || state.session.role !== "student") return;
+  const studentName = state.session.name;
+  const mine = state.results.filter((r) => r.studentName === studentName);
+
+  if (!mine.length) {
+    els.studentResultsList.innerHTML = `<p class="muted">لم تقم بتسليم أي اختبار بعد.</p>`;
+    els.certificatePreviewArea.classList.add("hidden");
+    return;
+  }
+
+  els.studentResultsList.innerHTML = mine
+    .map(
+      (r, index) => `
+      <div class="result-card">
+        <div><strong>${r.sectionTitle}</strong></div>
+        <div>الدرجة: <strong>${r.score}%</strong></div>
+        <div>الحالة: <strong>${r.status}</strong></div>
+        <div class="muted">${r.date || ""}</div>
+        ${
+          state.settings.allowCertificates && r.certType !== "none"
+            ? `<button class="btn btn-primary full-width" type="button" onclick="openCertificate(${index})">عرض الشهادة</button>`
+            : ""
+        }
+      </div>
+    `
+    )
+    .join("");
+}
+
+window.openCertificate = function (index) {
+  if (!state.settings.allowCertificates) {
+    alert("إصدار الشهادات متوقف حالياً من قبل المدير.");
+    return;
+  }
+  const mine = state.results.filter((r) => r.studentName === state.session.name);
+  const rec = mine[index];
+  if (!rec || rec.certType === "none") return;
+
+  const isExcellence = rec.certType === "excellence";
+  const certTitle = isExcellence
+    ? "شهادة تفوق أكاديمي (90% فأعلى)"
+    : "شهادة اجتياز الاختبار النهائي للمساق";
+
+  els.certificatePreviewArea.classList.remove("hidden");
+  els.certificatePreviewArea.innerHTML = `
+    <div class="certificate-sheet ${isExcellence ? "excellence" : ""}">
+      <div class="cert-badge">${certTitle}</div>
+      <h3>${state.settings.siteTitle}</h3>
+      <p>تُمنح هذه الشهادة تقديراً لأداء الطالب / الطالبة:</p>
+      <div class="cert-student-name">${rec.studentName}</div>
+      <p>عن اجتياز <strong>${rec.sectionTitle}</strong> بنسبة <strong>${rec.score}%</strong> ضمن مساق «رعاية ذوي الاحتياجات الخاصة».</p>
+      <div class="cert-footer">
+        <span>إعداد: أ. محمد حمد — طالب بالكلية الجامعية للعلوم التطبيقية</span>
+        <span>التاريخ: ${rec.date || new Date().toLocaleDateString("ar-EG")}</span>
+      </div>
+      <button class="btn btn-dark no-print" style="margin-top:16px" type="button" onclick="window.print()">طباعة الشهادة</button>
+    </div>
+  `;
+};
+
+function populateAdminForm() {
+  els.cfgSiteTitle.value = state.settings.siteTitle;
+  els.cfgAnnouncement.value = state.settings.announcement;
+  els.cfgStudentPass.value = state.settings.studentPass;
+  els.cfgPassScore.value = state.settings.passScore;
+  els.cfgExcellenceScore.value = state.settings.excellenceScore;
+  els.cfgAllowLogin.checked = Boolean(state.settings.allowLogin);
+  els.cfgAllowSummaries.checked = Boolean(state.settings.allowSummaries);
+  els.cfgAllowChapterQuizzes.checked = Boolean(state.settings.allowChapterQuizzes);
+  els.cfgAllowFinalExam.checked = Boolean(state.settings.allowFinalExam);
+  els.cfgAllowCertificates.checked = Boolean(state.settings.allowCertificates);
+}
+
+function renderAdminResults() {
+  if (!state.results.length) {
+    els.adminResultsBody.innerHTML = `<tr><td colspan="4">لا توجد نتائج مسجلة حتى الآن.</td></tr>`;
+    return;
+  }
+  els.adminResultsBody.innerHTML = state.results
+    .map(
+      (r) => `
+      <tr>
+        <td>${r.studentName} ${r.studentId ? `(${r.studentId})` : ""}</td>
+        <td>${r.sectionTitle}</td>
+        <td><strong>${r.score}%</strong></td>
+        <td>${r.status}</td>
+      </tr>
+    `
+    )
+    .join("");
+}
+
+function renderAll() {
+  renderHeaderAndGate();
+  renderViewBySession();
+}
+
+function bindEvents() {
+  els.studentLoginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!state.settings.allowLogin) {
+      showMessage(els.loginMessage, "دخول الطلاب معطل حالياً من قبل المدير.");
+      return;
+    }
+    const pass = els.studentPassInput.value.trim();
+    if (pass !== String(state.settings.studentPass)) {
+      showMessage(els.loginMessage, "كلمة سر الطلاب غير صحيحة.");
+      return;
+    }
+    state.session = {
+      role: "student",
+      name: els.studentNameInput.value.trim(),
+      studentId: els.studentIdInput.value.trim()
+    };
+    saveLocalData();
+    els.loginMessage.classList.add("hidden");
+    renderViewBySession();
+  });
+
+  els.adminLoginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pass = els.adminPassInput.value.trim();
+    if (pass !== ADMIN_PASSCODE) {
+      showMessage(els.loginMessage, "كلمة سر المدير غير صحيحة.");
+      return;
+    }
+    state.session = { role: "admin", name: "المدير" };
+    saveLocalData();
+    els.loginMessage.classList.add("hidden");
+    renderViewBySession();
+  });
+
+  els.logoutBtn.addEventListener("click", () => {
+    state.session = null;
+    saveLocalData();
+    renderViewBySession();
+  });
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      const targetId = btn.getAttribute("data-tab");
+      document.getElementById(targetId).classList.add("active");
+    });
+  });
+
+  els.chapterSummarySelect.addEventListener("change", renderChapterSummary);
+  els.chapterQuizSelect.addEventListener("change", renderChapterQuiz);
+
+  els.chapterQuizForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const chId = Number(els.chapterQuizSelect.value || 1);
+    const chapter = CHAPTERS_DATA.find((c) => c.id === chId) || CHAPTERS_DATA[0];
+    const score = evaluateQuestions(chapter.questions, `ch${chapter.id}`, els.chapterQuizForm);
+    const info = classifyScore(score, false);
+
+    const record = {
+      studentName: state.session.name,
+      studentId: state.session.studentId || "",
+      sectionTitle: `اختبار ${chapter.title}`,
+      score,
+      status: info.status,
+      certType: info.certType,
+      date: new Date().toLocaleDateString("ar-EG")
+    };
+
+    await pushResultToCloud(record);
+    els.chapterQuizResult.textContent = `نتيجتك في ${chapter.title}: ${score}% — ${info.status}`;
+    els.chapterQuizResult.classList.remove("hidden");
+    renderStudentResults();
+  });
+
+  els.finalExamForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const score = evaluateQuestions(FINAL_EXAM_QUESTIONS, "final", els.finalExamForm);
+    const info = classifyScore(score, true);
+
+    const record = {
+      studentName: state.session.name,
+      studentId: state.session.studentId || "",
+      sectionTitle: "الاختبار النهائي الشامل للمساق",
+      score,
+      status: info.status,
+      certType: info.certType,
+      date: new Date().toLocaleDateString("ar-EG")
+    };
+
+    await pushResultToCloud(record);
+    els.finalExamResult.textContent = `نتيجتك في الاختبار النهائي الشامل: ${score}% — ${info.status}`;
+    els.finalExamResult.classList.remove("hidden");
+    renderStudentResults();
+  });
+
+  els.adminSettingsForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    state.settings = {
+      siteTitle: els.cfgSiteTitle.value.trim() || DEFAULT_SETTINGS.siteTitle,
+      announcement: els.cfgAnnouncement.value.trim() || DEFAULT_SETTINGS.announcement,
+      studentPass: els.cfgStudentPass.value.trim() || DEFAULT_SETTINGS.studentPass,
+      passScore: Number(els.cfgPassScore.value) || DEFAULT_SETTINGS.passScore,
+      excellenceScore: Number(els.cfgExcellenceScore.value) || DEFAULT_SETTINGS.excellenceScore,
+      allowLogin: els.cfgAllowLogin.checked,
+      allowSummaries: els.cfgAllowSummaries.checked,
+      allowChapterQuizzes: els.cfgAllowChapterQuizzes.checked,
+      allowFinalExam: els.cfgAllowFinalExam.checked,
+      allowCertificates: els.cfgAllowCertificates.checked
+    };
+    await pushSettingsToCloud();
+    renderHeaderAndGate();
+    showMessage(els.adminSaveMsg, "تم حفظ ومزامنة إعدادات الصفحة وصلاحيات الطلاب بنجاح.");
+  });
+
+  els.resetDemoDataBtn.addEventListener("click", async () => {
+    state.settings = { ...DEFAULT_SETTINGS };
+    await pushSettingsToCloud();
+    populateAdminForm();
+    renderHeaderAndGate();
+    showMessage(els.adminSaveMsg, "تمت إعادة ضبط الإعدادات إلى القيم الافتراضية.");
+  });
+
+  els.clearResultsBtn.addEventListener("click", async () => {
+    await clearAllResults();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  cacheElements();
+  loadLocalData();
+  populateChapterSelects();
+  bindEvents();
+  renderAll();
+  syncFromCloud();
+});
