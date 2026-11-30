@@ -9,12 +9,12 @@
 <body>
   <div id="bgLayer" class="bg-layer"></div>
 
-  <header id="mainHeader" class="site-header">
+  <header class="site-header">
     <div class="container header-flex">
       <img id="logoRight" class="site-logo hidden" alt="شعار" />
       <div class="header-center">
         <h1 id="siteTitle">منصة رعاية ذوي الاحتياجات الخاصة</h1>
-        <p id="announcementText" class="announcement">أهلاً بكم في منصة مساق رعاية ذوي الاحتياجات الخاصة — إعداد أ. محمد حمد</p>
+        <p id="announcementText" class="announcement">البوابة التعليمية الإلكترونية — إعداد أ. محمد حمد</p>
       </div>
       <img id="logoLeft" class="site-logo hidden" alt="شعار" />
       <button id="logoutBtn" class="btn btn-light hidden" type="button">خروج</button>
@@ -22,217 +22,83 @@
   </header>
 
   <main class="container main-wrap">
+    <div id="inAppAlert" class="in-app-alert hidden"></div>
+
     <section id="maintenanceBox" class="panel maintenance-panel hidden">
-      <h2 id="maintenanceTitle">النظام متوقف مؤقتاً للصيانة</h2>
+      <h2>النظام متوقف مؤقتاً للصيانة</h2>
       <p id="maintenanceDesc">يرجى المحاولة لاحقاً، المنصة قيد الصيانة حالياً.</p>
     </section>
 
-    <section id="authSection" class="panel">
-      <div class="auth-grid">
-        <form id="studentLoginForm" class="box">
-          <h2>دخول الطالب</h2>
-          <label for="studentQuadName">الاسم الرباعي</label>
-          <input id="studentQuadName" type="text" required />
-
-          <label for="studentUniId">الرقم الجامعي (اختياري)</label>
-          <input id="studentUniId" type="text" />
-
-          <label for="studentPassword">كلمة المرور</label>
-          <input id="studentPassword" type="password" required />
-
-          <button class="btn btn-primary full" type="submit">دخول</button>
-        </form>
-
-        <form id="adminLoginForm" class="box">
-          <h2>دخول المدير</h2>
-          <label for="adminPassword">كلمة المرور</label>
-          <input id="adminPassword" type="password" required />
-          <button id="adminEnterBtn" class="btn btn-dark full" type="submit">دخول المدير</button>
-        </form>
-      </div>
-      <div id="authError" class="msg-error hidden"></div>
-    </section>
-
-    <section id="studentSection" class="hidden">
-      <div class="panel student-top">
-        <div>
-          <h2 id="studentGreeting"></h2>
-          <p id="studentMeta" class="muted"></p>
-        </div>
-        <div class="nav-row">
-          <button class="btn btn-tab active" data-panel="summariesPanel" type="button">الملخصات</button>
-          <button class="btn btn-tab" data-panel="lecturesPanel" type="button">المحاضرات</button>
-          <button class="btn btn-tab" data-panel="quizPanel" type="button">الاختبارات</button>
-          <button class="btn btn-tab" data-panel="certsPanel" type="button">الشهادات</button>
-        </div>
-      </div>
-
-      <div id="summariesPanel" class="panel student-panel">
-        <div class="row-head">
-          <h3>ملخصات الفصول المفصلة</h3>
-          <select id="summaryChapterSelect" class="select"></select>
-        </div>
-        <div id="summaryContent" class="content-area"></div>
-      </div>
-
-      <div id="lecturesPanel" class="panel student-panel hidden">
-        <div class="row-head">
-          <h3>محاضرات الفصول</h3>
-          <select id="lectureChapterSelect" class="select"></select>
-        </div>
-        <div id="lectureContent" class="content-area"></div>
-      </div>
-
-      <div id="quizPanel" class="panel student-panel hidden">
-        <div class="row-head">
-          <h3>اختبار الفصل (15 سؤالاً)</h3>
-          <div class="quiz-head-right">
-            <select id="quizChapterSelect" class="select"></select>
-            <span id="quizCountdown" class="countdown hidden"></span>
+    <section id="portalGateSection" class="panel">
+      <div class="gate-card">
+        <div class="gate-top">
+          <div>
+            <h2 id="gateHeading">صفحة خاصة أ. محمد حمد</h2>
+            <p class="muted">البوابة التعليمية الإلكترونية للطلاب والمدرسين</p>
+          </div>
+          <div class="gate-badges">
+            <span id="cloudStatusChip" class="chip chip-ok">متصل — مزامنة</span>
+            <span id="activeRoleChip" class="chip chip-soft">بوابة الدخول</span>
           </div>
         </div>
-        <div id="quizStatusMsg" class="msg-error hidden"></div>
-        <form id="quizForm"></form>
-        <div id="quizScoreBox" class="msg-ok hidden"></div>
-        <div id="quizCorrectionBox" class="content-area hidden"></div>
-      </div>
 
-      <div id="certsPanel" class="panel student-panel hidden">
-        <h3>الشهادات والنتائج</h3>
-        <div id="studentCertsList" class="certs-list"></div>
-        <div id="certificateSheetWrap" class="hidden"></div>
+        <div id="studentLoginBox" class="login-panel">
+          <h3>دخول الطالب</h3>
+          <form id="studentLoginForm">
+            <label for="studentQuadName">الاسم الرباعي</label>
+            <input id="studentQuadName" type="text" required />
+
+            <label for="studentUniId">الرقم الجامعي (اختياري)</label>
+            <input id="studentUniId" type="text" />
+
+            <label for="studentPassword">كلمة المرور</label>
+            <input id="studentPassword" type="password" required />
+
+            <button class="btn btn-teal full" type="submit">دخول</button>
+          </form>
+        </div>
+
+        <div id="teacherLoginBox" class="login-panel hidden">
+          <h3>دخول المدرس</h3>
+          <form id="teacherLoginForm">
+            <label for="teacherNameInput">اسم المدرس</label>
+            <input id="teacherNameInput" type="text" required />
+
+            <label for="teacherPassword">كلمة المرور</label>
+            <input id="teacherPassword" type="password" required />
+
+            <button class="btn btn-primary full" type="submit">دخول المدرس</button>
+          </form>
+        </div>
+
+        <div id="adminLoginBox" class="login-panel hidden">
+          <h3>دخول المدير</h3>
+          <form id="adminLoginForm">
+            <label for="adminPassword">كلمة المرور</label>
+            <input id="adminPassword" type="password" required />
+
+            <button class="btn btn-dark full" type="submit">دخول المدير</button>
+          </form>
+        </div>
+
+        <div id="gateError" class="msg-error hidden"></div>
+
+        <div class="role-switch-row">
+          <button id="chooseAdminBtn" class="btn btn-role-gold" type="button">المدير</button>
+          <button id="chooseTeacherBtn" class="btn btn-role-light" type="button">المدرس</button>
+          <button id="chooseStudentBtn" class="btn btn-role-light hidden" type="button">الطالب</button>
+        </div>
       </div>
     </section>
 
-    <section id="adminSection" class="hidden">
-      <div class="panel">
-        <h2>إعدادات البوابة والصيانة والتسلسل</h2>
-
-        <label class="check-row">
-          <input id="adminMaintenanceToggle" type="checkbox" />
-          <span>إيقاف المودل والبوابة للصيانة</span>
-        </label>
-
-        <label for="adminMaintenanceText">نص رسالة الصيانة</label>
-        <input id="adminMaintenanceText" type="text" />
-
-        <label class="check-row">
-          <input id="adminSequentialToggle" type="checkbox" />
-          <span>قفل الانتقال للفصل التالي إلا بعد إنجاز الفصل السابق</span>
-        </label>
-
-        <label for="adminSiteTitle">اسم المنصة</label>
-        <input id="adminSiteTitle" type="text" />
-
-        <label for="adminAnnouncement">الإعلان</label>
-        <input id="adminAnnouncement" type="text" />
-
-        <div class="grid-2">
-          <div>
-            <label for="adminPrimaryColor">اللون الرئيسي</label>
-            <input id="adminPrimaryColor" type="color" />
-          </div>
-          <div>
-            <label for="adminSecondaryColor">اللون الثانوي</label>
-            <input id="adminSecondaryColor" type="color" />
-          </div>
-        </div>
-
-        <label for="adminBgUrl">رابط صورة الخلفية</label>
-        <input id="adminBgUrl" type="text" />
-
-        <label for="adminLogoRightUrl">رابط الشعار الأيمن</label>
-        <input id="adminLogoRightUrl" type="text" />
-
-        <label for="adminLogoLeftUrl">رابط الشعار الأيسر</label>
-        <input id="adminLogoLeftUrl" type="text" />
-
-        <button id="savePortalBtn" class="btn btn-primary full" type="button">حفظ إعدادات البوابة</button>
-      </div>
-
-      <div class="panel">
-        <h2>الدرجات والاختبارات والمحاضرات</h2>
-
-        <label for="adminStudentPass">كلمة مرور الطلاب</label>
-        <input id="adminStudentPass" type="text" />
-
-        <div class="grid-3">
-          <div>
-            <label for="adminFailPct">نسبة الرسوب (%)</label>
-            <input id="adminFailPct" type="number" min="0" max="100" />
-          </div>
-          <div>
-            <label for="adminPassPct">نسبة النجاح (%)</label>
-            <input id="adminPassPct" type="number" min="0" max="100" />
-          </div>
-          <div>
-            <label for="adminCertPct">علامة ظهور الشهادة (%)</label>
-            <input id="adminCertPct" type="number" min="0" max="100" />
-          </div>
-        </div>
-
-        <label for="adminTargetChapter">اختر الفصل</label>
-        <select id="adminTargetChapter" class="select full-select"></select>
-
-        <label for="adminOpenTime">وقت فتح الاختبار</label>
-        <input id="adminOpenTime" type="datetime-local" />
-
-        <label for="adminCloseTime">وقت إغلاق الاختبار</label>
-        <input id="adminCloseTime" type="datetime-local" />
-
-        <label for="adminDurationMin">مدة الاختبار (بالدقائق)</label>
-        <input id="adminDurationMin" type="number" min="1" max="300" />
-
-        <label class="check-row">
-          <input id="adminSingleAttempt" type="checkbox" />
-          <span>فتح الاختبار لمرة واحدة فقط</span>
-        </label>
-
-        <label class="check-row">
-          <input id="adminShowScore" type="checkbox" />
-          <span>إظهار النتيجة بعد الانتهاء</span>
-        </label>
-
-        <label class="check-row">
-          <input id="adminShowCorrection" type="checkbox" />
-          <span>إظهار التصحيح بعد الانتهاء</span>
-        </label>
-
-        <label for="adminLectureTitle">عنوان محاضرة الفصل</label>
-        <input id="adminLectureTitle" type="text" />
-
-        <label for="adminLectureLink">رابط / ملف المحاضرة</label>
-        <input id="adminLectureLink" type="text" />
-
-        <label for="adminLectureBody">نص / شرح المحاضرة</label>
-        <input id="adminLectureBody" type="text" />
-
-        <button id="toggleLectureVisibilityBtn" class="btn btn-dark full" type="button">إخفاء / إظهار المحاضرة لدى الطلاب</button>
-        <div id="lectureVisibilityState" class="muted"></div>
-
-        <button id="saveChapterAndGradesBtn" class="btn btn-primary full" type="button">حفظ إعدادات الفصل والدرجات</button>
-        <div id="adminSavedMsg" class="msg-ok hidden"></div>
-      </div>
-
-      <div class="panel">
-        <h2>نتائج الطلاب</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الاسم الرباعي</th>
-                <th>الفصل</th>
-                <th>الدرجة</th>
-                <th>التقدير</th>
-              </tr>
-            </thead>
-            <tbody id="adminResultsTbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+    <section id="studentWorkspace" class="hidden"></section>
+    <section id="teacherWorkspace" class="hidden"></section>
+    <section id="adminWorkspace" class="hidden"></section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="quiz-engine.js"></script>
+  <script src="student.js"></script>
+  <script src="teacher.js"></script>
+  <script src="admin-core.js"></script>
 </body>
 </html>
