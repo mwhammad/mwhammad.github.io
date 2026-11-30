@@ -1,6 +1,6 @@
 const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
 const ADMIN_PASSCODE = "admin2026";
-const STORAGE_KEY = "special_ed_modular_v1";
+const STORAGE_KEY = "special_ed_modular_v2";
 
 function defaultChaptersCfg() {
   const obj = {};
@@ -62,6 +62,9 @@ const DEFAULT_DB = {
 let db = JSON.parse(JSON.stringify(DEFAULT_DB));
 let draftQs = [];
 let seenStamp = "";
+let activeStudentTab = "sSummaries";
+let isAdminBusy = false;
+let adminBuiltOnce = false;
 const dom = {};
 
 function loadLocal() {
@@ -132,7 +135,21 @@ async function pullCloud() {
 
     saveLocal();
     checkAlert();
-    renderAll();
+    applyTheme();
+
+    const liveBanner = document.getElementById("admLiveEntry");
+    if (liveBanner && db.settings.lastStudentEntry) {
+      liveBanner.textContent = `آخر دخول طالب: ${db.settings.lastStudentEntry.name}`;
+    }
+
+    const quizStarted = window.QuizEngine && window.QuizEngine.isStarted();
+    const studentOnQuiz =
+      db.session && db.session.role === "student" && activeStudentTab === "sQuizzes";
+    const adminActive = db.session && db.session.role === "admin";
+
+    if (!quizStarted && !studentOnQuiz && !adminActive) {
+      renderAll();
+    }
   } catch (_) {}
 }
 
@@ -238,6 +255,9 @@ function switchGateRole(mode) {
 }
 
 function renderAdminConsole() {
+  if (adminBuiltOnce || isAdminBusy) return;
+  adminBuiltOnce = true;
+
   const s = db.settings;
   const sp = s.studentPerms || {};
   const tp = s.teacherPerms || {};
@@ -380,6 +400,15 @@ function renderAdminConsole() {
     </div>
   `;
 
+  dom.adminWorkspace.addEventListener("focusin", () => {
+    isAdminBusy = true;
+  });
+  dom.adminWorkspace.addEventListener("focusout", (e) => {
+    if (!dom.adminWorkspace.contains(e.relatedTarget)) {
+      isAdminBusy = false;
+    }
+  });
+
   const loadCh = () => {
     const chId = Number(document.getElementById("admChSel").value || 1);
     const c = db.settings.chapters[chId] || defaultChaptersCfg()[chId];
@@ -398,9 +427,9 @@ function renderAdminConsole() {
   document.getElementById("admChSel").onchange = loadCh;
 
   const notify = (txt) => {
-    const el = document.getElementById("admMsg");
-    el.textContent = txt;
-    el.classList.remove("hidden");
+    const msgEl = document.getElementById("admMsg");
+    msgEl.textContent = txt;
+    msgEl.classList.remove("hidden");
   };
 
   document.getElementById("admSaveMainBtn").onclick = async () => {
@@ -561,6 +590,7 @@ function renderAll() {
   dom.logoutBtn.classList.add("hidden");
 
   if (!db.session) {
+    adminBuiltOnce = false;
     dom.portalGateSection.classList.remove("hidden");
     return;
   }
@@ -571,6 +601,10 @@ function renderAll() {
     settings: db.settings,
     results: db.results,
     session: db.session,
+    activeTab: activeStudentTab,
+    onTabChange: (tabId) => {
+      activeStudentTab = tabId;
+    },
     rateScore,
     canAccessChapter,
     hasTakenQuiz,
@@ -581,9 +615,11 @@ function renderAll() {
     dom.adminWorkspace.classList.remove("hidden");
     renderAdminConsole();
   } else if (db.session.role === "teacher") {
+    adminBuiltOnce = false;
     dom.teacherWorkspace.classList.remove("hidden");
     window.TeacherModule.render(dom.teacherWorkspace, api);
   } else {
+    adminBuiltOnce = false;
     dom.studentWorkspace.classList.remove("hidden");
     window.StudentModule.render(dom.studentWorkspace, api);
   }
@@ -618,6 +654,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dom.gateError.classList.remove("hidden");
       return;
     }
+    activeStudentTab = "sSummaries";
     const stamp = `${Date.now()}_${Math.random()}`;
     db.session = { role: "student", name, uniId: dom.studentUniId.value.trim() };
     db.settings.lastStudentEntry = { name, stamp };
@@ -650,6 +687,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dom.gateError.classList.remove("hidden");
       return;
     }
+    adminBuiltOnce = false;
     db.session = { role: "admin", name: "المدير" };
     saveLocal();
     renderAll();
@@ -658,6 +696,8 @@ document.addEventListener("DOMContentLoaded", () => {
   dom.logoutBtn.onclick = () => {
     window.QuizEngine.stopTimer(document.getElementById("stTimer"));
     window.QuizEngine.setStarted(false);
+    adminBuiltOnce = false;
+    activeStudentTab = "sSummaries";
     db.session = null;
     saveLocal();
     renderAll();
@@ -665,5 +705,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderAll();
   pullCloud();
-  setInterval(pullCloud, 4000);
+  setInterval(pullCloud, 5000);
 });
