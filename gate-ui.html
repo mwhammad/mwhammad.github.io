@@ -1,0 +1,61 @@
+<section id="portalGateSection" class="panel">
+  <div class="gate-card">
+    <div class="gate-top">
+      <div>
+        <h2 id="gateHeading">صفحة خاصة أ. محمد حمد</h2>
+        <p class="muted">البوابة التعليمية الإلكترونية للطلاب والمدرسين</p>
+      </div>
+      <div class="gate-badges">
+        <span id="cloudStatusChip" class="chip chip-ok">متصل — مزامنة عند الطلب</span>
+        <span id="activeRoleChip" class="chip chip-soft">بوابة الدخول</span>
+      </div>
+    </div>
+
+    <div id="studentLoginBox" class="login-panel">
+      <h3>دخول الطالب</h3>
+      <form id="studentLoginForm">
+        <label for="studentQuadName">الاسم الرباعي</label>
+        <input id="studentQuadName" type="text" required />
+
+        <label for="studentUniId">الرقم الجامعي</label>
+        <input id="studentUniId" type="text" />
+
+        <label for="studentPassword">كلمة المرور</label>
+        <input id="studentPassword" type="password" required />
+
+        <button class="btn btn-teal full" type="submit">دخول</button>
+      </form>
+    </div>
+
+    <div id="teacherLoginBox" class="login-panel hidden">
+      <h3>دخول المدرس</h3>
+      <form id="teacherLoginForm">
+        <label for="teacherNameInput">اسم المدرس</label>
+        <input id="teacherNameInput" type="text" required />
+
+        <label for="teacherPassword">كلمة المرور</label>
+        <input id="teacherPassword" type="password" required />
+
+        <button class="btn btn-primary full" type="submit">دخول المدرس</button>
+      </form>
+    </div>
+
+    <div id="adminLoginBox" class="login-panel hidden">
+      <h3>دخول المدير</h3>
+      <form id="adminLoginForm">
+        <label for="adminPassword">كلمة المرور</label>
+        <input id="adminPassword" type="password" required />
+
+        <button class="btn btn-dark full" type="submit">دخول المدير</button>
+      </form>
+    </div>
+
+    <div id="gateError" class="msg-error hidden"></div>
+
+    <div class="role-switch-row">
+      <button id="chooseAdminBtn" class="btn btn-role-gold" type="button">المدير</button>
+      <button id="chooseTeacherBtn" class="btn btn-role-light" type="button">المدرس</button>
+      <button id="chooseStudentBtn" class="btn btn-role-light hidden" type="button">الطالب</button>
+    </div>
+  </div>
+</section>
