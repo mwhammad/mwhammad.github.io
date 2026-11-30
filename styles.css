@@ -45,7 +45,6 @@ body {
   font-size: 0.94rem;
 }
 
-/* الهيدر */
 .site-header {
   background: linear-gradient(135deg, #092c4c 0%, #0f4c81 60%, #0d7377 100%);
   color: #fff;
@@ -114,7 +113,6 @@ body {
   font-size: 0.95rem;
 }
 
-/* البطاقات والنماذج */
 .main-content {
   padding: 26px 0 42px;
 }
@@ -214,7 +212,6 @@ select.select-control {
   min-width: 240px;
 }
 
-/* الأزرار والشارات */
 .btn {
   border: none;
   border-radius: 10px;
@@ -299,7 +296,6 @@ select.select-control {
   font-weight: 600;
 }
 
-/* التبويبات */
 .tabs-bar {
   display: flex;
   flex-wrap: wrap;
@@ -331,7 +327,6 @@ select.select-control {
   display: block;
 }
 
-/* الملخصات والاختبارات */
 .summary-box {
   margin-top: 16px;
   background: var(--surface-alt);
@@ -404,7 +399,6 @@ select.select-control {
   color: var(--primary-dark);
 }
 
-/* الشهادات والنتائج */
 .results-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -472,7 +466,6 @@ select.select-control {
   color: var(--muted);
 }
 
-/* الإدارة والجدول */
 .toggles-group {
   margin-top: 14px;
   display: flex;
