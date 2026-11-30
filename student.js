@@ -66,14 +66,11 @@ window.StudentModule = (function () {
     }
   };
 
-  function getSections() {
-    return Object.values(CHAPTER_SUMMARIES);
-  }
-
   function render(hostEl, ctx) {
     const perms = ctx.settings.studentPerms || {};
-    const sections = getSections();
+    const sections = Object.values(CHAPTER_SUMMARIES);
     const opts = sections.map((s, idx) => `<option value="${idx + 1}">${s.title}</option>`).join("");
+    const currentTab = ctx.activeTab || "sSummaries";
 
     hostEl.innerHTML = `
       <div class="panel">
@@ -83,15 +80,15 @@ window.StudentModule = (function () {
             <p class="muted">${ctx.session.uniId ? `الرقم الجامعي: ${ctx.session.uniId}` : ""}</p>
           </div>
           <div class="nav-row">
-            <button class="btn btn-primary s-tab" data-s="sSummaries" type="button">الملخصات</button>
-            <button class="btn btn-role-light s-tab" data-s="sLectures" type="button">المحاضرات</button>
-            <button class="btn btn-role-light s-tab" data-s="sQuizzes" type="button">الاختبارات</button>
-            <button class="btn btn-role-light s-tab" data-s="sCerts" type="button">الشهادات</button>
+            <button class="btn ${currentTab === "sSummaries" ? "btn-primary" : "btn-role-light"} s-tab" data-s="sSummaries" type="button">الملخصات</button>
+            <button class="btn ${currentTab === "sLectures" ? "btn-primary" : "btn-role-light"} s-tab" data-s="sLectures" type="button">المحاضرات</button>
+            <button class="btn ${currentTab === "sQuizzes" ? "btn-primary" : "btn-role-light"} s-tab" data-s="sQuizzes" type="button">الاختبارات</button>
+            <button class="btn ${currentTab === "sCerts" ? "btn-primary" : "btn-role-light"} s-tab" data-s="sCerts" type="button">الشهادات</button>
           </div>
         </div>
       </div>
 
-      <div id="sSummaries" class="panel s-box">
+      <div id="sSummaries" class="panel s-box ${currentTab === "sSummaries" ? "" : "hidden"}">
         <div class="row-head">
           <h3>ملخصات الفصول المفصلة</h3>
           <select id="stSummarySelect" class="select">${opts}</select>
@@ -99,7 +96,7 @@ window.StudentModule = (function () {
         <div id="stSummaryBody" class="content-area"></div>
       </div>
 
-      <div id="sLectures" class="panel s-box hidden">
+      <div id="sLectures" class="panel s-box ${currentTab === "sLectures" ? "" : "hidden"}">
         <div class="row-head">
           <h3>محاضرات الفصول</h3>
           <select id="stLectureSelect" class="select">${opts}</select>
@@ -107,7 +104,7 @@ window.StudentModule = (function () {
         <div id="stLectureBody" class="content-area"></div>
       </div>
 
-      <div id="sQuizzes" class="panel s-box hidden">
+      <div id="sQuizzes" class="panel s-box ${currentTab === "sQuizzes" ? "" : "hidden"}">
         <div class="row-head">
           <h3>الاختبارات</h3>
           <div class="quiz-toolbar">
@@ -137,7 +134,7 @@ window.StudentModule = (function () {
         <div id="stQuizCorr" class="content-area hidden"></div>
       </div>
 
-      <div id="sCerts" class="panel s-box hidden">
+      <div id="sCerts" class="panel s-box ${currentTab === "sCerts" ? "" : "hidden"}">
         <h3>الشهادات</h3>
         <div id="stCertsCards" class="certs-list"></div>
         <div id="stCertSheet" class="hidden"></div>
@@ -193,21 +190,7 @@ window.StudentModule = (function () {
         const m = manuals[Number(manualSel.value)];
         if (!m) return null;
         return {
-          quizKey: `manual_${manualSel.value}`,
-          chapterId: 0,
-          title: m.title,
-          questions: m.questions || [],
-          durationMinutes: m.durationMinutes || 15,
-          singleAttempt: true,
-          showScore: true,
-          showCorrection: true,
-          checkSeq: false
-        };
-      }
-      const chId = Number(document.getElementById("stQuizChapter").value || 1);
-      const cfg = (ctx.settings.chapters && ctx.settings.chapters[chId]) || {};
-      return {
-        quizKey: `chapter_${chId}`,
+          quizKey: `manual_${manualSel.value}`, chapterId: 0, title: m.title, questions: m.questions \vert{}\vert{} [], durationMinutes: m.durationMinutes \vert{}\vert{} 15, singleAttempt: true, showScore: true, showCorrection: true, checkSeq: false }; } const chId = Number(document.getElementById("stQuizChapter").value \vert{}\vert{} 1); const cfg = (ctx.settings.chapters && ctx.settings.chapters[chId]) \vert{}\vert{} {}; return { quizKey: `chapter_${chId}`,
         chapterId: chId,
         title: CHAPTER_SUMMARIES[chId].title,
         questions: window.QuizEngine.CHAPTER_QUIZZES[chId] || [],
@@ -299,13 +282,13 @@ window.StudentModule = (function () {
       form.innerHTML = "";
       if (payload.showScore) {
         const sBox = document.getElementById("stQuizScore");
-        sBox.textContent = `الدرجة: ${pct}% — التقدير: ${rating}`;
+        sBox.textContent = `الدرجة: ${pct}\% — التقدير: ${rating}`;
         sBox.classList.remove("hidden");
       }
       if (payload.showCorrection) {
         const cBox = document.getElementById("stQuizCorr");
         cBox.innerHTML = details
-          .map((d, i) => `<div class="corr-item"><div><strong>${i + 1}. ${d.q}</strong></div><div>إجابتك: ${d.chosenLabel}</div><div>الصحيح: <strong>${d.rightLabel}</strong></div></div>`)
+          .map((d, i) => `<div class="corr-item"><div><strong>${i + 1}.${d.q}</strong></div><div>إجابتك: ${d.chosenLabel}</div><div>الصحيح: <strong>${d.rightLabel}</strong></div></div>`)
           .join("");
         cBox.classList.remove("hidden");
       }
@@ -348,8 +331,7 @@ window.StudentModule = (function () {
             <div><strong>${r.chapterTitle}</strong></div>
             <div>الشعبة: ${r.sectionName || ""}</div>
             <div>الدرجة: <strong>${r.pct}%</strong></div>
-            <div>التقدير: <strong>${r.rating}</strong></div>
-            ${r.hasCert ? `<button class="btn btn-primary full cert-open-btn" data-idx="${i}" type="button">عرض الشهادة</button>` : ""}
+            <div>التقدير: <strong>${r.rating}</strong></div>${r.hasCert ? `<button class="btn btn-primary full cert-open-btn" data-idx="${i}" type="button">عرض الشهادة</button>` : ""}
           </div>
         `
         )
@@ -364,7 +346,7 @@ window.StudentModule = (function () {
             <div class="certificate-box">
               <p class="cert-verse">﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾</p>
               <p class="cert-course-line">مساق رعاية ذوي الاحتياجات الخاصة</p>
-              <p>تشهد منصة <strong>${pName}</strong> بأن الطالب/ة <strong>${rec.studentName}</strong> قد اجتاز اختبار <strong>${rec.chapterTitle}</strong> بدرجة <strong>${rec.pct}%</strong> بتقدير <strong>${rec.rating}</strong></p>
+              <p>تشهد منصة <strong>${pName}</strong> بأن الطالب/ة <strong>${rec.studentName}</strong> قد اجتاز اختبار <strong>${rec.chapterTitle}</strong> بدرجة <strong>${rec.pct}\%</strong> بتقدير <strong>${rec.rating}</strong></p>
               <div class="cert-closing-block">
                 <div>نسأل الله المزيد من التفوق والنجاح</div>
                 <div>منصة مساق رعاية ذوي الاحتياجات الخاصة</div>
@@ -379,6 +361,7 @@ window.StudentModule = (function () {
 
     document.querySelectorAll(".s-tab").forEach((btn) => {
       btn.onclick = () => {
+        if (ctx.onTabChange) ctx.onTabChange(btn.dataset.s);
         document.querySelectorAll(".s-tab").forEach((b) => {
           b.classList.toggle("btn-primary", b === btn);
           b.classList.toggle("btn-role-light", b !== btn);
