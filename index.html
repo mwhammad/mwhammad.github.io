@@ -37,7 +37,7 @@
     }
 
     .container {
-      width: min(1160px, 92%);
+      width: min(1180px, 92%);
       margin: 0 auto;
     }
 
@@ -435,7 +435,7 @@
     (function () {
       const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
       const ADMIN_PASSCODE = "admin2026";
-      const STORAGE_KEY = "special_ed_platform_v5";
+      const STORAGE_KEY = "special_ed_platform_v6";
 
       const CHAPTER_SUMMARIES = {
         1: {
@@ -557,6 +557,7 @@
             canAccessPortal: true,
             canRecordGrades: true,
             canViewGrades: true,
+            canViewStudentEntries: true,
             canSetAttempts: true,
             canSetSchedule: true,
             canManageQuestions: true
@@ -573,6 +574,7 @@
           availableCourses: [
             { code: "SPED-301", title: "رعاية ذوي الاحتياجات الخاصة", instructor: "أ. محمد حمد", status: "متاح حالياً" }
           ],
+          studentEntries: [],
           kickedStudents: []
         },
         results: [],
@@ -605,6 +607,7 @@
               studySchedule: Array.isArray(raw.settings && raw.settings.studySchedule) ? raw.settings.studySchedule : DEFAULT_DB.settings.studySchedule,
               examSchedule: Array.isArray(raw.settings && raw.settings.examSchedule) ? raw.settings.examSchedule : DEFAULT_DB.settings.examSchedule,
               availableCourses: Array.isArray(raw.settings && raw.settings.availableCourses) ? raw.settings.availableCourses : DEFAULT_DB.settings.availableCourses,
+              studentEntries: Array.isArray(raw.settings && raw.settings.studentEntries) ? raw.settings.studentEntries : [],
               kickedStudents: Array.isArray(raw.settings && raw.settings.kickedStudents) ? raw.settings.kickedStudents : []
             };
             db = {
@@ -638,6 +641,7 @@
               studySchedule: Array.isArray(cS.studySchedule) ? cS.studySchedule : DEFAULT_DB.settings.studySchedule,
               examSchedule: Array.isArray(cS.examSchedule) ? cS.examSchedule : DEFAULT_DB.settings.examSchedule,
               availableCourses: Array.isArray(cS.availableCourses) ? cS.availableCourses : DEFAULT_DB.settings.availableCourses,
+              studentEntries: Array.isArray(cS.studentEntries) ? cS.studentEntries : [],
               kickedStudents: Array.isArray(cS.kickedStudents) ? cS.kickedStudents : []
             };
           }
@@ -682,6 +686,55 @@
             body: JSON.stringify(entry)
           });
         } catch (_) {}
+      }
+
+      function formatEntryTime() {
+        try {
+          return new Date().toLocaleString("ar-EG", {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          });
+        } catch (_) {
+          return new Date().toISOString();
+        }
+      }
+
+      function buildStudentEntriesTableHTML(titleText, entries) {
+        return `
+          <div class="panel">
+            <h3>${titleText}</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>الاسم الرباعي</th>
+                    <th>الرقم الجامعي</th>
+                    <th>وقت الدخول</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${
+                    entries && entries.length
+                      ? entries.map((item, idx) => `
+                          <tr>
+                            <td>${idx + 1}</td>
+                            <td>${item.name}</td>
+                            <td>${item.uniId}</td>
+                            <td>${item.enteredAt}</td>
+                          </tr>
+                        `).join("")
+                      : `<tr><td colspan="4">لا يوجد دخول مسجل للطلبة حتى الآن</td></tr>`
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
       }
 
       function rateScore(pct) {
@@ -750,12 +803,15 @@
         dom.gateError.classList.add("hidden");
       }
 
-      function buildGradesTableHTML(titleText, rows, allowManualGradeEdit = false) {
+      function buildGradesTableHTML(titleText, rows, allowManualGradeEdit = false, allowClearGrades = false) {
         return `
           <div id="printableGradesArea" class="panel">
             <div class="row-head">
               <h3>${titleText}</h3>
-              <button class="btn btn-primary no-print export-pdf-btn" type="button">تصدير كشف الدرجات PDF</button>
+              <div class="row-head no-print">
+                ${allowClearGrades ? `<button class="btn btn-danger clear-grades-btn" type="button">مسح سجل الدرجات</button>` : ""}
+                <button class="btn btn-primary export-pdf-btn" type="button">تصدير كشف الدرجات PDF</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table>
@@ -805,6 +861,17 @@
         containerEl.querySelectorAll(".export-pdf-btn").forEach((btn) => {
           btn.onclick = () => window.print();
         });
+
+        containerEl.querySelectorAll(".clear-grades-btn").forEach((btn) => {
+          btn.onclick = async () => {
+            const ok = window.confirm("هل أنت متأكد من مسح سجل الدرجات بالكامل؟");
+            if (!ok) return;
+            db.results = [];
+            await pushResults();
+            if (onRefreshView) onRefreshView();
+          };
+        });
+
         if (!canEditGrades) return;
         containerEl.querySelectorAll(".quick-grade-btn").forEach((btn) => {
           btn.onclick = async () => {
@@ -948,6 +1015,13 @@
           </div>
         `;
 
+        const returnToRectMenu = () => {
+          window.QuizEngine.stopTimer(document.getElementById("stTimer"));
+          document.querySelectorAll(".st-page").forEach((p) => p.classList.add("hidden"));
+          document.getElementById("studentRectMenu").classList.remove("hidden");
+          document.getElementById("stBackToMenuBtn").classList.add("hidden");
+        };
+
         const openStudentPage = (pageId) => {
           window.QuizEngine.stopTimer(document.getElementById("stTimer"));
           document.getElementById("studentRectMenu").classList.add("hidden");
@@ -962,10 +1036,11 @@
         });
 
         document.getElementById("stBackToMenuBtn").onclick = () => {
-          window.QuizEngine.stopTimer(document.getElementById("stTimer"));
-          document.querySelectorAll(".st-page").forEach((p) => p.classList.add("hidden"));
-          document.getElementById("studentRectMenu").classList.remove("hidden");
-          document.getElementById("stBackToMenuBtn").classList.add("hidden");
+          if (window.QuizEngine.isStarted()) {
+            window.QuizEngine.confirmAndLeaveQuiz("خروج من صفحة الاختبار / رجوع للقائمة");
+            return;
+          }
+          returnToRectMenu();
         };
 
         const drawSummary = () => {
@@ -1320,6 +1395,7 @@
 
         const canRecord = tp.canRecordGrades !== false;
         const canView = tp.canViewGrades !== false;
+        const canViewEntries = tp.canViewStudentEntries !== false;
         const canSetAttempts = tp.canSetAttempts !== false;
         const canSetSchedule = tp.canSetSchedule !== false;
         const canManageQuestions = tp.canManageQuestions !== false;
@@ -1329,11 +1405,17 @@
             <div class="row-head">
               <div>
                 <h2>صفحة المدرس — ${db.session.name}</h2>
-                <p class="muted">الدرجات مرتبطة بالمدير دون إعادة تحميل تلقائية</p>
+                <p class="muted">الدرجات وسجل دخول الطلبة مرتبطان بالمدير دون إعادة تحميل تلقائية</p>
               </div>
               <button id="trSyncBtn" class="btn btn-role-light" type="button">مزامنة السحابة</button>
             </div>
           </div>
+
+          ${
+            canViewEntries
+              ? buildStudentEntriesTableHTML("سجل دخول الطلبة (الاسم الرباعي والرقم الجامعي ووقت الدخول)", db.settings.studentEntries || [])
+              : `<div class="panel"><div class="msg-error">عرض سجل دخول الطلبة متوقف حالياً بقرار المدير.</div></div>`
+          }
 
           ${
             canRecord
@@ -1464,7 +1546,7 @@
           <div id="trGradesSection">
             ${
               canView
-                ? buildGradesTableHTML("كشف رصد الدرجات (المدرس)", db.results, canRecord)
+                ? buildGradesTableHTML("كشف رصد الدرجات (المدرس)", db.results, canRecord, canRecord)
                 : `<div class="panel"><div class="msg-error">عرض كشف الدرجات غير متاح حالياً.</div></div>`
             }
           </div>
@@ -1472,7 +1554,7 @@
 
         const refreshGradesArea = () => {
           if (!canView) return;
-          document.getElementById("trGradesSection").innerHTML = buildGradesTableHTML("كشف رصد الدرجات (المدرس)", db.results, canRecord);
+          document.getElementById("trGradesSection").innerHTML = buildGradesTableHTML("كشف رصد الدرجات (المدرس)", db.results, canRecord, canRecord);
           bindPdfAndGrading(dom.teacherWorkspace, canRecord, refreshGradesArea);
         };
 
@@ -1663,6 +1745,7 @@
             <label class="check-row"><input id="tpPortal" type="checkbox" ${tp.canAccessPortal !== false ? "checked" : ""} /><span>السماح بدخول المدرس</span></label>
             <label class="check-row"><input id="tpRecord" type="checkbox" ${tp.canRecordGrades !== false ? "checked" : ""} /><span>السماح برصد الدرجات</span></label>
             <label class="check-row"><input id="tpView" type="checkbox" ${tp.canViewGrades !== false ? "checked" : ""} /><span>السماح بعرض كشف الدرجات</span></label>
+            <label class="check-row"><input id="tpViewEntries" type="checkbox" ${tp.canViewStudentEntries !== false ? "checked" : ""} /><span>السماح للمدرس بعرض جدول دخول الطلبة ووقت الدخول</span></label>
             <label class="check-row"><input id="tpAttempts" type="checkbox" ${tp.canSetAttempts !== false ? "checked" : ""} /><span>السماح بفتح الاختبار لمرة واحدة أو عدة مرات</span></label>
             <label class="check-row"><input id="tpSchedule" type="checkbox" ${tp.canSetSchedule !== false ? "checked" : ""} /><span>السماح بتحديد مواعيد الاختبارات</span></label>
             <label class="check-row"><input id="tpQuestions" type="checkbox" ${tp.canManageQuestions !== false ? "checked" : ""} /><span>السماح بإضافة الأسئلة وتحديد نوع التصحيح</span></label>
@@ -1840,8 +1923,13 @@
             </div>
           </div>
 
+          <!-- خانة مستقلة لجدول دخول الطلبة عند المدير -->
+          <div id="admStudentEntriesSection">
+            ${buildStudentEntriesTableHTML("جدول دخول الطلبة إلى المنصة (المدير)", s.studentEntries || [])}
+          </div>
+
           <div id="admGradesSection">
-            ${buildGradesTableHTML("كشف درجات الطلاب الموحد (المدير)", db.results, true)}
+            ${buildGradesTableHTML("كشف درجات الطلاب الموحد (المدير)", db.results, true, true)}
           </div>
         `;
 
@@ -1852,7 +1940,7 @@
         };
 
         const refreshAdminGrades = () => {
-          document.getElementById("admGradesSection").innerHTML = buildGradesTableHTML("كشف درجات الطلاب الموحد (المدير)", db.results, true);
+          document.getElementById("admGradesSection").innerHTML = buildGradesTableHTML("كشف درجات الطلاب الموحد (المدير)", db.results, true, true);
           bindPdfAndGrading(dom.adminWorkspace, true, refreshAdminGrades);
         };
 
@@ -1894,6 +1982,7 @@
               canAccessPortal: document.getElementById("tpPortal").checked,
               canRecordGrades: document.getElementById("tpRecord").checked,
               canViewGrades: document.getElementById("tpView").checked,
+              canViewStudentEntries: document.getElementById("tpViewEntries").checked,
               canSetAttempts: document.getElementById("tpAttempts").checked,
               canSetSchedule: document.getElementById("tpSchedule").checked,
               canManageQuestions: document.getElementById("tpQuestions").checked
@@ -1929,12 +2018,14 @@
             const keepTeachers = s.teachers;
             const keepChapters = s.chapters;
             const keepManual = s.manualQuizzes;
+            const keepEntries = s.studentEntries;
             const keepKicked = s.kickedStudents;
             db.settings = {
               ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
               teachers: keepTeachers,
               chapters: keepChapters,
               manualQuizzes: keepManual,
+              studentEntries: keepEntries,
               kickedStudents: keepKicked
             };
             await pushSettings();
@@ -2231,8 +2322,18 @@
             dom.gateError.classList.remove("hidden");
             return;
           }
+
+          if (!Array.isArray(db.settings.studentEntries)) {
+            db.settings.studentEntries = [];
+          }
+          db.settings.studentEntries.unshift({
+            name,
+            uniId,
+            enteredAt: formatEntryTime()
+          });
+
           db.session = { role: "student", name, uniId };
-          saveLocal();
+          await pushSettings();
           renderAll();
         };
 
@@ -2277,7 +2378,13 @@
         };
 
         dom.logoutBtn.onclick = () => {
-          window.QuizEngine.stopTimer(document.getElementById("stTimer"));
+          if (window.QuizEngine && window.QuizEngine.isStarted()) {
+            window.QuizEngine.confirmAndLeaveQuiz("خروج من الحساب أثناء الاختبار");
+            return;
+          }
+          if (window.QuizEngine) {
+            window.QuizEngine.stopTimer(document.getElementById("stTimer"));
+          }
           db.session = null;
           saveLocal();
           renderAll();
