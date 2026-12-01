@@ -1,244 +1,264 @@
 window.QuizEngine = (function () {
   let activeTimer = null;
-  let started = false;
+  let quizInProgress = false;
+  let safeGuardHandlers = null;
 
   const CHAPTER_QUIZZES = {
     1: [
-      { type: "tf", q: "تشمل التربية الخاصة المعوقين والموهوبين والمتفوقين.", answer: true },
-      { type: "tf", q: "الضعف والإعاقة مصطلحان متطابقان تماماً.", answer: false },
-      { type: "tf", q: "الدمج المكاني يكون داخل صف خاص في مدرسة عادية.", answer: true },
-      { type: "tf", q: "مشاركة الأسرة عنصر مهم في نجاح برامج التربية الخاصة.", answer: true },
-      { type: "tf", q: "التنظيم الهرمي يلغي الحاجة إلى الخدمات المساندة.", answer: false },
-      { type: "mcq", q: "محدودية أداء مهمة معينة نتيجة قصور وظيفي تسمى:", options: ["ضعف القدرة", "التسريع", "اللامركزية"], answer: 0 },
-      { type: "mcq", q: "من أنواع الدمج:", options: ["الوظيفي والمكاني والاجتماعي", "العسكري", "العزل"], answer: 0 },
-      { type: "mcq", q: "من استراتيجيات التربية الخاصة:", options: ["الشمول واللامركزية", "المركزية المطلقة", "الإقصاء"], answer: 0 },
-      { type: "mcq", q: "المظلة التي تشمل الإعاقة والموهبة معاً هي:", options: ["الحالات الخاصة", "الضعف الحسي", "التأخر الدراسي"], answer: 0 },
-      { type: "mcq", q: "يهدف الدمج الاجتماعي إلى:", options: ["تفاعل الطلبة في أنشطة مشتركة وبناء علاقات طبيعية", "عزل الطالب", "إلغاء المنهاج"], answer: 0 },
-      { type: "mcq", q: "من قضايا واقع الإعاقة في غزة:", options: ["الحاجة لتطوير الدمج والخدمات رغم الصعوبات", "انعدام الحاجة للتأهيل", "الاكتفاء بالعزل"], answer: 0 },
-      { type: "mcq", q: "إعداد هذه المنصة يعود إلى:", options: ["أ. محمد حمد", "د. طه حسين", "أ. ساطع الحصري"], answer: 0 },
-      { type: "mcq", q: "المرجع العلمي المعتمد في المنصة هو كتاب:", options: ["رعاية ذوي الاحتياجات الخاصة لأ. عائشة يوسف السيد", "علم النفس الصناعي", "تاريخ العمارة"], answer: 0 },
-      { type: "mcq", q: "تتدرج برامج التربية الخاصة هرمياً لتناسب:", options: ["احتياجات كل طفل ومستوى دعمه", "شكلاً واحداً للجميع", "العزل الدائم فقط"], answer: 0 },
-      { type: "mcq", q: "تعتمد فاعلية التربية الخاصة على:", options: ["التكامل بين الأسرة والمدرسة والمختصين", "الفرد وحده", "إهمال التقويم"], answer: 0 }
+      { type: "tf", q: "تشمل التربية الخاصة المعوقين والموهوبين والمتفوقين.", answer: true, manualGrade: false },
+      { type: "tf", q: "الضعف والإعاقة مصطلحان متطابقان تماماً.", answer: false, manualGrade: false },
+      { type: "tf", q: "الدمج المكاني يكون داخل صف خاص في مدرسة عادية.", answer: true, manualGrade: false },
+      { type: "mcq", q: "محدودية أداء مهمة معينة نتيجة قصور وظيفي تسمى:", options: ["ضعف القدرة", "التسريع", "اللامركزية"], answer: 0, manualGrade: false },
+      { type: "mcq", q: "من أنواع الدمج:", options: ["الوظيفي والمكاني والاجتماعي", "العسكري", "العزل"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: من أنواع الدمج في التربية الخاصة الدمج الوظيفي والمكاني و____.", answer: "الاجتماعي", manualGrade: false },
+      { type: "essay", q: "وضح بأسلوبك أهمية الدمج التربوي لذوي الاحتياجات الخاصة.", answer: "", manualGrade: true }
     ],
     2: [
-      { type: "tf", q: "من مبررات رعاية الموهوبين قصور المناهج الجماعية.", answer: true },
-      { type: "tf", q: "الطفل الموهوب لا يواجه أي مشكلات انفعالية أو اجتماعية أبداً.", answer: false },
-      { type: "tf", q: "الإثراء التربوي يعمّق ويوسّع الخبرات التعليمية.", answer: true },
-      { type: "tf", q: "التسريع الأكاديمي من أساليب رعاية الموهوبين.", answer: true },
-      { type: "tf", q: "يكتفي اكتشاف الموهوبين بالسن الزمني فقط.", answer: false },
-      { type: "mcq", q: "من أساليب رعاية الموهوبين:", options: ["التسريع والإثراء والإرشاد", "العزل والتهميش", "منع القراءة"], answer: 0 },
-      { type: "mcq", q: "من خصائص الموهوبين:", options: ["سرعة التعلم وحب الاستطلاع والابتكار", "الجمود الفكري", "تجنب التفكير"], answer: 0 },
-      { type: "mcq", q: "من أساليب اكتشاف الموهوبين:", options: ["المقاييس المقننة والملاحظة والترشيحات", "القرعة", "الصدفة فقط"], answer: 0 },
-      { type: "mcq", q: "يهدف الإثراء التربوي إلى:", options: ["تعميق المعرفة والمهارات البحثية والإبداعية", "تقليل التعلم", "الحفظ فقط"], answer: 0 },
-      { type: "mcq", q: "يتسم معلم الموهوبين بـ:", options: ["المرونة وتشجيع التفكير الإبداعي والناقد", "التلقين الجامد", "إحباط المبادرات"], answer: 0 },
-      { type: "mcq", q: "قد يواجه الموهوب أحياناً:", options: ["الملل من التكرار أو الحساسية المفرطة", "فقدان القدرة على التفكير", "ضعف الفهم العام"], answer: 0 },
-      { type: "mcq", q: "يشمل إرشاد الموهوبين الجوانب:", options: ["الأكاديمية والنفسية والمهنية", "المالية فقط", "البدنية فقط"], answer: 0 },
-      { type: "mcq", q: "رعاية الموهوبين تعود بالنفع على:", options: ["الفرد والمجتمع معاً", "الفرد وحده", "لا أحد"], answer: 0 },
-      { type: "mcq", q: "من عناصر التفكير الإبداعي:", options: ["الطلاقة والمرونة والأصالة", "التكرار الأعمى", "الجمود"], answer: 0 },
-      { type: "mcq", q: "تحتاج رعاية الموهوبين إلى:", options: ["بيئة محفزة ومناهج مرنة", "بيئة مقيدة", "منع الأسئلة"], answer: 0 }
+      { type: "tf", q: "من مبررات رعاية الموهوبين قصور المناهج الجماعية.", answer: true, manualGrade: false },
+      { type: "tf", q: "يكتفي اكتشاف الموهوبين بالسن الزمني فقط.", answer: false, manualGrade: false },
+      { type: "mcq", q: "من أساليب رعاية الموهوبين:", options: ["التسريع والإثراء والإرشاد", "العزل والتهميش", "منع القراءة"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: تعميق وتوسيع الخبرات التعليمية للموهوبين يسمى ____ التربوي.", answer: "الإثراء", manualGrade: false },
+      { type: "essay", q: "اذكر ثلاث صفات ترى أنها ضرورية لمعلم الموهوبين.", answer: "", manualGrade: true }
     ],
     3: [
-      { type: "tf", q: "نهى الإسلام عن السخرية واللمز والتنابز بالألقاب.", answer: true },
-      { type: "tf", q: "أقرّ الإسلام عزل أصحاب الإعاقة ومنعهم من المشاركة.", answer: false },
-      { type: "tf", q: "برز في التاريخ الإسلامي علماء وقادة رغم الإعاقة.", answer: true },
-      { type: "tf", q: "الميزان في الإسلام هو التقوى والعمل الصالح.", answer: true },
-      { type: "tf", q: "رعاية ذوي الإعاقة مسؤولية مشتركة.", answer: true },
-      { type: "mcq", q: "من الصحابة والعلماء الوارد ذكرهم في الفصل:", options: ["عبد الله بن عباس ومعاذ بن جبل", "أبو جهل", "مسلمة الكذاب"], answer: 0 },
-      { type: "mcq", q: "من الحقوق التي أكدها الإسلام لذوي الإعاقة:", options: ["التعليم والرعاية والعيش الكريم", "الحرمان من التعلم", "الاستبعاد"], answer: 0 },
-      { type: "mcq", q: "تقوم مسؤولية رعاية ذوي الإعاقة على:", options: ["الأسرة والمجتمع والدولة", "جهة واحدة فقط", "إهمال الفئة"], answer: 0 },
-      { type: "mcq", q: "من القيم الإسلامية في التعامل مع ذوي الإعاقة:", options: ["الرحمة والاحترام والتمكين", "السخرية", "التهميش"], answer: 0 },
-      { type: "mcq", q: "تدل نماذج عباقرة الإسلام رغم الإعاقة على أن:", options: ["الإعاقة لا تمنع النبوغ والعطاء", "التميز محصور في الأصحاء بدنياً", "القدرات تتوقف"], answer: 0 },
-      { type: "mcq", q: "من الصحابة الذين ذُكروا في الفصل أيضاً:", options: ["عبد الله بن أم مكتوم وطلحة بن عبيد الله", "عمر بن الخطاب فقط", "خالد بن الوليد فقط"], answer: 0 },
-      { type: "mcq", q: "واجب المجتمع نحو ذوي الإعاقة يتمثل في:", options: ["التوعية وتذليل الصعاب والدمج", "الوصم بالألقاب", "العزل"], answer: 0 },
-      { type: "mcq", q: "التمكين في الهدي النبوي يقوم على:", options: ["تقدير الكفاءة وإسناد الأدوار المناسبة", "إقصاء أصحاب الأعذار", "إهمالهم"], answer: 0 },
-      { type: "mcq", q: "تهدف التربية الدينية في هذا الفصل إلى:", options: ["ترسيخ الكرامة الإنسانية والقبول", "تكريس الشفقة السلبية", "التمييز"], answer: 0 },
-      { type: "mcq", q: "يتساوى الناس في الكرامة الإنسانية في الإسلام:", options: ["بغض النظر عن الهيئة أو القدرة البدنية", "حسب الشكل فقط", "حسب القوة البدنية فقط"], answer: 0 }
+      { type: "tf", q: "نهى الإسلام عن السخرية واللمز والتنابز بالألقاب.", answer: true, manualGrade: false },
+      { type: "mcq", q: "تقوم مسؤولية رعاية ذوي الإعاقة على:", options: ["الأسرة والمجتمع والدولة", "جهة واحدة فقط", "إهمال الفئة"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: الميزان في الإسلام هو التقوى والعمل ____.", answer: "الصالح", manualGrade: false },
+      { type: "essay", q: "كيف تجسد نماذج الصحابة والعلماء في التاريخ الإسلامي تمكين ذوي الإعاقة؟", answer: "", manualGrade: true }
     ],
     4: [
-      { type: "tf", q: "تظهر الإعاقة العقلية خلال مراحل النمو.", answer: true },
-      { type: "tf", q: "لا توجد فروق فردية بين الأفراد ذوي الإعاقة العقلية.", answer: false },
-      { type: "tf", q: "من فئات التصنيف التربوي القابلون للتعلم والقابلون للتدريب والاعتماديون.", answer: true },
-      { type: "tf", q: "التعزيز الفوري والتدرج يساعدان في تعلم ذوي الإعاقة العقلية.", answer: true },
-      { type: "tf", q: "الأسباب البيئية تقتصر على ما بعد الولادة فقط.", answer: false },
-      { type: "mcq", q: "من التصنيف التربوي للإعاقة العقلية:", options: ["القابلون للتعلم والتدريب والاعتماديون", "الموهوبون", "المتفوقون"], answer: 0 },
-      { type: "mcq", q: "من طرق التدريس المناسبة للإعاقة العقلية:", options: ["اللعب والقصص والتمثيل والتوجيه البدني واللفظي", "التجريد المجرد الصعب", "السرعة دون تكرار"], answer: 0 },
-      { type: "mcq", q: "يشير السلوك التكيفي إلى:", options: ["المهارات الحياتية والاجتماعية اليومية", "الرياضيات المتقدمة", "الحفظ فقط"], answer: 0 },
-      { type: "mcq", q: "من الأسباب أثناء الولادة:", options: ["نقص الأكسجين أو تعسر الولادة", "المذاكرة", "اللعب"], answer: 0 },
-      { type: "mcq", q: "من صفات معلم الإعاقة العقلية:", options: ["الصبر والتدرج وتجزئة المهارات", "التسرع", "الإهمال"], answer: 0 },
-      { type: "mcq", q: "تهدف مراكز الرعاية إلى:", options: ["تنمية الاستقلالية والمهارات اليومية", "عزل الطفل", "إيقاف النشاط"], answer: 0 },
-      { type: "mcq", q: "من خصائص ذوي الإعاقة العقلية:", options: ["صعوبة التعميم والتجريد دون تدريب منظم", "القدرة الفائقة على التجريد", "الاستغناء عن التكرار"], answer: 0 },
-      { type: "mcq", q: "من الأسباب الوراثية:", options: ["الاضطرابات الجينية والصبغية", "تغير الفصول", "الرياضة"], answer: 0 },
-      { type: "mcq", q: "تقليل المشتتات في الصف يساعد على:", options: ["تركيز الانتباه", "زيادة الضوضاء", "تشتيت الذهن"], answer: 0 },
-      { type: "mcq", q: "تؤدي مراكز الرعاية في غزة دوراً:", options: ["تربوياً وتأهيلياً مهماً", "هامشياً فقط", "إيوائياً مغلقاً فقط"], answer: 0 }
+      { type: "tf", q: "تظهر الإعاقة العقلية خلال مراحل النمو.", answer: true, manualGrade: false },
+      { type: "mcq", q: "من التصنيف التربوي للإعاقة العقلية:", options: ["القابلون للتعلم والتدريب والاعتماديون", "الموهوبون", "المتفوقون"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: يشير السلوك ____ إلى المهارات الحياتية والاجتماعية اليومية.", answer: "التكيفي", manualGrade: false },
+      { type: "essay", q: "لخص أبرز أساليب التدريس المناسبة للطلاب ذوي الإعاقة العقلية.", answer: "", manualGrade: true }
     ],
     5: [
-      { type: "tf", q: "تتكون الأذن من أذن خارجية ووسطى وداخلية.", answer: true },
-      { type: "tf", q: "التدخل المبكر لا يفيد في الإعاقة السمعية.", answer: false },
-      { type: "tf", q: "التواصل الكلي يجمع بين الوسائل اللفظية والإشارية والبصرية.", answer: true },
-      { type: "tf", q: "قراءة الشفاه تعتمد على متابعة حركات الشفاه والوجه.", answer: true },
-      { type: "tf", q: "الوسائل البصرية غير مفيدة للمعوقين سمعياً.", answer: false },
-      { type: "mcq", q: "توجد العظيمات السمعية الثلاث في:", options: ["الأذن الوسطى", "الشبكية", "الأنف"], answer: 0 },
-      { type: "mcq", q: "من مهارات التواصل للمعوقين سمعياً:", options: ["لغة الإشارة وقراءة الشفاه والتواصل الكلي", "التلميح الصوتي فقط", "تجنب النظر"], answer: 0 },
-      { type: "mcq", q: "من طرق التدريس للمعوقين سمعياً:", options: ["التدريس من خلال البيئة والأسلوب التمثيلي والطريقة الفردية", "الإلقاء دون إيضاح", "تغطية الفم"], answer: 0 },
-      { type: "mcq", q: "الصمم يعني:", options: ["فقدان السمع الذي يحول دون فهم الكلام عبر السمع حتى مع المعينات", "ضعفاً بسيطاً مؤقتاً", "إصابة عينية"], answer: 0 },
-      { type: "mcq", q: "يساعد التدخل المبكر في:", options: ["دعم اكتساب اللغة والتواصل", "تأخير النمو", "إهمال السمع"], answer: 0 },
-      { type: "mcq", q: "عند مخاطبة من يعتمد على قراءة الشفاه يُنصح بـ:", options: ["مواجهة الوجه بوضوح وإضاءة جيدة", "الحديث من الخلف", "تغطية الوجه"], answer: 0 },
-      { type: "mcq", q: "من الأسباب البيئية للإعاقة السمعية:", options: ["الالتهابات وبعض الأدوية والإصابات", "القراءة", "الرسم"], answer: 0 },
-      { type: "mcq", q: "تُعد الوسائل البصرية للمعوق سمعياً:", options: ["ضرورة لتوضيح المفاهيم", "غير مهمة", "عائقاً"], answer: 0 },
-      { type: "mcq", q: "تقدم مراكز التأهيل في غزة:", options: ["التأهيل السمعي واللغوي والتربوي", "العزل فقط", "إلغاء المعينات"], answer: 0 },
-      { type: "mcq", q: "أبجدية الأصابع تُستخدم لـ:", options: ["تهجئة الحروف والكلمات بالإشارة", "قياس النظر", "فحص السمع الطبي"], answer: 0 }
+      { type: "tf", q: "تتكون الأذن من أذن خارجية ووسطى وداخلية.", answer: true, manualGrade: false },
+      { type: "mcq", q: "من مهارات التواصل للمعوقين سمعياً:", options: ["لغة الإشارة وقراءة الشفاه والتواصل الكلي", "التلميح الصوتي فقط", "تجنب النظر"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: الأسلوب الذي يجمع بين الوسائل اللفظية والإشارية والبصرية يسمى التواصل ____.", answer: "الكلي", manualGrade: false },
+      { type: "essay", q: "ما أهمية التدخل المبكر في حالات الإعاقة السمعية؟", answer: "", manualGrade: true }
     ],
     6: [
-      { type: "tf", q: "يُصنف المعوقون بصرياً إلى مكفوفين ومبصرين جزئياً.", answer: true },
-      { type: "tf", q: "طريقة برايل نظام لمسي للقراءة والكتابة.", answer: true },
-      { type: "tf", q: "من الصواب جر الكفيف فجأة دون استئذان أو توضيح.", answer: false },
-      { type: "tf", q: "قصر النظر وطول النظر والماء الأبيض من المشكلات البصرية.", answer: true },
-      { type: "tf", q: "يمكن للمبصر جزئياً الإفادة من بقايا البصر والخط المكبر.", answer: true },
-      { type: "mcq", q: "الوسيلة الأساسية للقراءة والكتابة للكفيف هي:", options: ["طريقة برايل", "لغة الإشارة", "لوحة سنلن"], answer: 0 },
-      { type: "mcq", q: "تشمل مهارات التنقل والتوجه للكفيف:", options: ["الاتجاهات والعلامات والتنظيمات المكانية والعصا البيضاء", "تجنب معرفة الاتجاهات", "السير دون تنبيه"], answer: 0 },
-      { type: "mcq", q: "من أشكال ضعف البصر:", options: ["قصر النظر وطول النظر واللابؤرية والماء الأبيض", "التهاب الأذن", "ضعف النطق"], answer: 0 },
-      { type: "mcq", q: "عند إرشاد الكفيف في السير:", options: ["يُمسك بذراع المرشد مع التنبيه المسبق للعوائق", "يُدفع للأمام", "يُترك في الزحام"], answer: 0 },
-      { type: "mcq", q: "تُستخدم لوحة سنلن لـ:", options: ["قياس حدة الإبصار", "قياس السمع", "قياس الذكاء"], answer: 0 },
-      { type: "mcq", q: "من التعامل السليم مع الكفيف:", options: ["مخاطبته باسمه وبنبرة طبيعية", "رفع الصوت بشدة", "تجاهله"], answer: 0 },
-      { type: "mcq", q: "من وسائل المبصرين جزئياً:", options: ["الخط المكبر والعدسات والإضاءة المناسبة", "إطفاء النور", "حجب النصوص"], answer: 0 },
-      { type: "mcq", q: "تهدف مهارات التوجه والحركة إلى:", options: ["الحركة الآمنة والمستقلة", "تقييد الحركة", "الاعتماد الكلي"], answer: 0 },
-      { type: "mcq", q: "من مؤشرات المشكلة البصرية:", options: ["تقريب الكتاب جداً أو فرك العينين أو تضييق العينين", "الوضوح التام", "عدم الإجهاد"], answer: 0 },
-      { type: "mcq", q: "يتطلب دمج المعوقين بصرياً:", options: ["مناهج ميسرة ووسائل لمسية وسمعية", "إهمال التجهيزات", "العزل"], answer: 0 }
+      { type: "tf", q: "طريقة برايل نظام لمسي للقراءة والكتابة.", answer: true, manualGrade: false },
+      { type: "mcq", q: "الوسيلة الأساسية للقراءة والكتابة للكفيف هي:", options: ["طريقة برايل", "لغة الإشارة", "لوحة سنلن"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: تُستخدم لوحة ____ لقياس حدة الإبصار.", answer: "سنلن", manualGrade: false },
+      { type: "essay", q: "وضح آداب التعامل السليم مع الشخص الكفيف أثناء السير والتحدث.", answer: "", manualGrade: true }
     ],
     7: [
-      { type: "tf", q: "الإعاقة الجسمية تعني دائماً وجود إعاقة عقلية.", answer: false },
-      { type: "tf", q: "يشمل التأهيل الجوانب الطبية والمهنية والاجتماعية.", answer: true },
-      { type: "tf", q: "إزالة العوائق المعمارية وتكييف المقاعد يسهّلان التعلم.", answer: true },
-      { type: "tf", q: "التعلم التعاوني وتجزئة المهارات من طرق التعليم المناسبة.", answer: true },
-      { type: "tf", q: "الإرشاد الأسري غير مهم لذوي الإعاقة الحركية.", answer: false },
-      { type: "mcq", q: "من فئات الفصل السابع:", options: ["الشلل الدماغي وشلل الأطفال وبتر الأطراف والأمراض المزمنة", "عسر القراءة فقط", "ضعف السمع الطفيف"], answer: 0 },
-      { type: "mcq", q: "من تكييف البيئة المدرسية:", options: ["المنحدرات وتوسيع الممرات وتهيئة المقاعد", "وضع العوائق", "صعوبة الوصول"], answer: 0 },
-      { type: "mcq", q: "يهدف التأهيل المهني إلى:", options: ["إعداد الفرد لعمل أو مهنة مناسبة لقدراته", "منع العمل", "إلغاء التدريب"], answer: 0 },
-      { type: "mcq", q: "عند تعليم ذوي الإعاقة الحركية يُراعى:", options: ["مراعاة الإجهاد والوضعية المناسبة وتنويع الأنشطة", "إرهاقهم بدنياً", "تجاهل الأجهزة المساعدة"], answer: 0 },
-      { type: "mcq", q: "يركز التأهيل الاجتماعي على:", options: ["التكيف الاجتماعي والمشاركة المجتمعية", "العزلة", "القطيعة"], answer: 0 },
-      { type: "mcq", q: "يتم التشخيص غالباً عبر:", options: ["فريق متعدد التخصصات", "شخص واحد دون تقارير", "التخمين"], answer: 0 },
-      { type: "mcq", q: "من الآثار النفسية المحتملة عند غياب الدعم:", options: ["الإحباط أو تدني تقدير الذات", "انعدام المشاعر", "تحسن تلقائي دون دعم"], answer: 0 },
-      { type: "mcq", q: "تساعد الأجهزة المساعدة في:", options: ["تعزيز الاستقلالية وتسهيل الأداء", "تعقيد الحركة", "إلغاء التكييف"], answer: 0 },
-      { type: "mcq", q: "من كفايات المعلم:", options: ["تعديل الأنشطة والتعاون مع الأسرة والمختصين", "الجمود", "إهمال السلامة"], answer: 0 },
-      { type: "mcq", q: "من الحالات الصحية المزمنة:", options: ["الربو أو السكري أو أمراض القلب أو فقر الدم المزمن", "زكام ليوم واحد", "تغير لون الملابس"], answer: 0 }
+      { type: "tf", q: "إزالة العوائق المعمارية وتكييف المقاعد يسهّلان التعلم.", answer: true, manualGrade: false },
+      { type: "mcq", q: "من فئات الفصل السابع:", options: ["الشلل الدماغي وشلل الأطفال وبتر الأطراف والأمراض المزمنة", "عسر القراءة فقط", "ضعف السمع الطفيف"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: يشمل التأهيل الجوانب الطبية والمهنية و____.", answer: "الاجتماعية", manualGrade: false },
+      { type: "essay", q: "كيف يمكن تكييف البيئة المدرسية لاستقبال ذوي الإعاقة الحركية؟", answer: "", manualGrade: true }
     ],
     8: [
-      { type: "tf", q: "تظهر لدى ذوي صعوبات التعلم فجوة بين القدرة العقلية والتحصيل الفعلي.", answer: true },
-      { type: "tf", q: "صعوبات التعلم تعود إلى تخلف عقلي عام أو إعاقة حسية.", answer: false },
-      { type: "tf", q: "تُصنف صعوبات التعلم إلى نمائية وأكاديمية.", answer: true },
-      { type: "tf", q: "عسر القراءة وعسر الحساب من صعوبات التعلم الأكاديمية.", answer: true },
-      { type: "tf", q: "البرنامج التعليمي الفردي يخدم الطالب ذي صعوبات التعلم.", answer: true },
-      { type: "mcq", q: "صعوبة القراءة وفك الرموز تسمى:", options: ["عسر القراءة (Dyslexia)", "الدمج المكاني", "الترفيع"], answer: 0 },
-      { type: "mcq", q: "صعوبة الحساب والمفاهيم العددية تسمى:", options: ["عسر الحساب (Dyscalculia)", "الضعف السمعي", "التسريع"], answer: 0 },
-      { type: "mcq", q: "من الصعوبات النمائية:", options: ["صعوبات الانتباه والذاكرة والإدراك والتفكير", "بتر الأطراف", "الماء الأبيض"], answer: 0 },
-      { type: "mcq", q: "من أساليب تدريس صعوبات التعلم:", options: ["التدرج وتجزئة المهام والوسائل متعددة الحواس", "تكديس الواجبات دون توجيه", "الإحباط"], answer: 0 },
-      { type: "mcq", q: "تختلف صعوبات التعلم عن بطء التعلم بأنها:", options: ["نوعية في مهارات محددة مع تباين عن القدرة", "انخفاض عام شامل", "قلة دافعية فقط"], answer: 0 },
-      { type: "mcq", q: "من إرشادات الأسرة:", options: ["توفير جو هادئ وداعم وتنظيم الوقت والتعاون مع المعلم", "السخرية", "الإهمال"], answer: 0 },
-      { type: "mcq", q: "صعوبة الكتابة والتعبير الكتابي تسمى:", options: ["عسر الكتابة (Dysgraphia)", "التدريب السمعي", "التأهيل المهني"], answer: 0 },
-      { type: "mcq", q: "يفيد التشخيص المبكر في:", options: ["تقليل الفجوات الأكاديمية والمشكلات الانفعالية", "تأخير التدخل", "زيادة الإحباط"], answer: 0 },
-      { type: "mcq", q: "تُقدم التعليمات لمن لديه صعوبة انتباه بأسلوب:", options: ["واضح ومختصر ومباشر", "طويل ومعقد", "متداخل"], answer: 0 },
-      { type: "mcq", q: "تعتمد خطة العلاج الفعالة على:", options: ["تكامل المعلم والاختصاصي والأسرة والبرنامج الفردي", "التخمين", "إهمال نقاط القوة"], answer: 0 }
+      { type: "tf", q: "تظهر لدى ذوي صعوبات التعلم فجوة بين القدرة العقلية والتحصيل الفعلي.", answer: true, manualGrade: false },
+      { type: "mcq", q: "صعوبة القراءة وفك الرموز تسمى:", options: ["عسر القراءة (Dyslexia)", "الدمج المكاني", "الترفيع"], answer: 0, manualGrade: false },
+      { type: "fill", q: "أكمل: صعوبة الحساب والمفاهيم العددية تسمى عسر ____.", answer: "الحساب", manualGrade: false },
+      { type: "essay", q: "ما الفرق الأساسي بين صعوبات التعلم وبطء التعلم؟", answer: "", manualGrade: true }
     ]
   };
+
+  function isStarted() {
+    return quizInProgress;
+  }
+
+  function detachSafeGuard() {
+    if (!safeGuardHandlers) return;
+    document.removeEventListener("visibilitychange", safeGuardHandlers.onVis);
+    window.removeEventListener("blur", safeGuardHandlers.onBlur);
+    window.removeEventListener("keydown", safeGuardHandlers.onKey);
+    safeGuardHandlers = null;
+  }
 
   function stopTimer(badgeEl) {
     if (activeTimer) {
       clearInterval(activeTimer);
       activeTimer = null;
     }
+    quizInProgress = false;
+    detachSafeGuard();
     if (badgeEl) badgeEl.classList.add("hidden");
   }
 
   function startTimer(minutes, badgeEl, onExpire) {
     stopTimer(badgeEl);
+    quizInProgress = true;
     let sec = Math.max(1, Number(minutes || 20)) * 60;
-    badgeEl.classList.remove("hidden");
-
+    if (badgeEl) badgeEl.classList.remove("hidden");
     const tick = () => {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
-      badgeEl.textContent = `${m}:${s}`;
+      if (badgeEl) badgeEl.textContent = `${m}:${s}`;
       if (sec <= 0) {
         stopTimer(badgeEl);
-        onExpire();
+        onExpire("انتهى الوقت المحدد");
         return;
       }
       sec -= 1;
     };
-
     tick();
     activeTimer = setInterval(tick, 1000);
   }
 
+  function enableSafeMode(enabled, badgeEl, onViolation) {
+    detachSafeGuard();
+    if (!enabled) return;
+
+    let triggered = false;
+    const fire = (reason) => {
+      if (!quizInProgress || triggered) return;
+      triggered = true;
+      stopTimer(badgeEl);
+      onViolation(reason);
+    };
+
+    const onVis = () => {
+      if (document.hidden) fire("محاولة لقط شاشة / خروج من صفحة الاختبار");
+    };
+    const onBlur = () => {
+      fire("محاولة لقط شاشة / خروج من نافذة الاختبار");
+    };
+    const onKey = (e) => {
+      if (e.key === "PrintScreen" || (e.metaKey && e.shiftKey)) {
+        e.preventDefault();
+        fire("محاولة لقط شاشة أثناء الاختبار");
+      }
+    };
+
+    safeGuardHandlers = { onVis, onBlur, onKey };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("keydown", onKey);
+  }
+
   function renderQuestions(questions, formEl, onSubmitCallback) {
     formEl.innerHTML =
-      questions
-        .map((item, idx) => {
-          if (item.type === "tf") {
-            return `
-              <div class="q-box">
-                <div><strong>${idx + 1}. ${item.q}</strong></div>
-                <label class="opt-row"><input type="radio" name="q_${idx}" value="true" /> صح</label>
-                <label class="opt-row"><input type="radio" name="q_${idx}" value="false" /> خطأ</label>
-              </div>
-            `;
-          }
+      questions.map((item, idx) => {
+        const modeTag = item.manualGrade ? " [تصحيح يدوي]" : " [تصحيح تلقائي]";
+        if (item.type === "tf") {
           return `
             <div class="q-box">
-              <div><strong>${idx + 1}. ${item.q}</strong></div>
-              ${item.options
-                .map(
-                  (op, oIdx) => `
-                <label class="opt-row"><input type="radio" name="q_${idx}" value="${oIdx}" /> ${op}</label>
-              `
-                )
-                .join("")}
+              <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted">${modeTag}</span></div>
+              <label class="opt-row"><input type="radio" name="q_${idx}" value="true" /> صح</label>
+              <label class="opt-row"><input type="radio" name="q_${idx}" value="false" /> خطأ</label>
             </div>
           `;
-        })
-        .join("") + `<button class="btn btn-primary full" type="submit">تسليم الاختبار</button>`;
+        }
+        if (item.type === "mcq") {
+          const opts = Array.isArray(item.options) ? item.options : [];
+          return `
+            <div class="q-box">
+              <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted">${modeTag}</span></div>
+              ${opts.map((op, oIdx) => `<label class="opt-row"><input type="radio" name="q_${idx}" value="${oIdx}" /> ${op}</label>`).join("")}
+            </div>
+          `;
+        }
+        if (item.type === "fill") {
+          return `
+            <div class="q-box">
+              <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted">${modeTag}</span></div>
+              <input type="text" name="q_${idx}" placeholder="اكتب الإجابة هنا..." />
+            </div>
+          `;
+        }
+        return `
+          <div class="q-box">
+            <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted"> [مقالي — تصحيح يدوي]</span></div>
+            <textarea name="q_${idx}" rows="3" placeholder="اكتب إجابتك المقالية هنا..."></textarea>
+          </div>
+        `;
+      }).join("") + `<button class="btn btn-primary full" type="submit">تسليم الاختبار</button>`;
 
     formEl.onsubmit = (e) => {
       e.preventDefault();
-      onSubmitCallback();
+      onSubmitCallback("");
     };
   }
 
-  function gradeQuestions(questions, formEl) {
-    let rightCount = 0;
+  function normalizeText(v) {
+    return String(v || "").trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function gradeQuestions(questions, formEl, options = {}) {
+    const forceManual = Boolean(options.forceManualGrading);
+    let autoRight = 0;
+    let autoTotal = 0;
+    let hasPendingManual = false;
+
     const details = questions.map((item, idx) => {
-      const picked = formEl.querySelector(`input[name="q_${idx}"]:checked`);
-      const val = picked ? picked.value : null;
-      let ok = false;
-      let rightLabel = "";
-      let chosenLabel = "";
+      const isManual = forceManual || Boolean(item.manualGrade) || item.type === "essay";
 
       if (item.type === "tf") {
-        ok = val !== null && String(item.answer) === val;
-        rightLabel = item.answer ? "صح" : "خطأ";
-        chosenLabel = val === null ? "بدون إجابة" : val === "true" ? "صح" : "خطأ";
-      } else {
-        ok = val !== null && Number(item.answer) === Number(val);
-        rightLabel = item.options[Number(item.answer)];
-        chosenLabel = val === null ? "بدون إجابة" : item.options[Number(val)];
+        const picked = formEl.querySelector(`input[name="q_${idx}"]:checked`);
+        const val = picked ? picked.value : null;
+        const chosenLabel = val === null ? "بدون إجابة" : val === "true" ? "صح" : "خطأ";
+        const rightLabel = item.answer ? "صح" : "خطأ";
+        const ok = val !== null && String(item.answer) === val;
+
+        if (isManual) {
+          hasPendingManual = true;
+          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true };
+        }
+        autoTotal += 1;
+        if (ok) autoRight += 1;
+        return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false };
       }
 
-      if (ok) rightCount += 1;
-      return { q: item.q, chosenLabel, rightLabel, ok };
+      if (item.type === "mcq") {
+        const opts = Array.isArray(item.options) ? item.options : [];
+        const picked = formEl.querySelector(`input[name="q_${idx}"]:checked`);
+        const val = picked ? picked.value : null;
+        const chosenLabel = val === null ? "بدون إجابة" : (opts[Number(val)] ?? "");
+        const rightLabel = opts[Number(item.answer)] ?? "";
+        const ok = val !== null && Number(item.answer) === Number(val);
+
+        if (isManual) {
+          hasPendingManual = true;
+          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true };
+        }
+        autoTotal += 1;
+        if (ok) autoRight += 1;
+        return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false };
+      }
+
+      if (item.type === "fill") {
+        const inp = formEl.querySelector(`[name="q_${idx}"]`);
+        const rawVal = inp ? inp.value.trim() : "";
+        const chosenLabel = rawVal || "بدون إجابة";
+        const rightLabel = item.answer || "";
+        const ok = Boolean(rawVal) && normalizeText(rawVal) === normalizeText(item.answer);
+
+        if (isManual) {
+          hasPendingManual = true;
+          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true };
+        }
+        autoTotal += 1;
+        if (ok) autoRight += 1;
+        return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false };
+      }
+
+      const ta = formEl.querySelector(`[name="q_${idx}"]`);
+      const essayAns = ta ? ta.value.trim() : "";
+      hasPendingManual = true;
+      return {
+        q: item.q,
+        chosenLabel: essayAns || "بدون إجابة",
+        rightLabel: "يُصحّح يدوياً من المدرس/المدير",
+        ok: false,
+        pendingManual: true
+      };
     });
 
-    const pct = Math.round((rightCount / questions.length) * 100);
-    return { pct, details };
+    const pct = autoTotal > 0 ? Math.round((autoRight / autoTotal) * 100) : 0;
+    return { pct, details, hasPendingManual, autoTotal };
   }
 
   return {
     CHAPTER_QUIZZES,
-    isStarted: () => started,
-    setStarted: (v) => {
-      started = Boolean(v);
-    },
+    isStarted,
     stopTimer,
     startTimer,
+    enableSafeMode,
     renderQuestions,
     gradeQuestions
   };
