@@ -37,12 +37,12 @@
     }
 
     .container {
-      width: min(1140px, 92%);
+      width: min(1160px, 92%);
       margin: 0 auto;
     }
 
     .hidden { display: none !important; }
-    .muted { color: var(--muted); margin: 4px 0 0; font-size: 0.92rem; }
+    .muted { color: var(--muted); margin: 4px 0 0; font-size: 0.9rem; }
 
     .site-header {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -59,8 +59,8 @@
     }
 
     .header-center { flex: 1; min-width: 220px; }
-    .header-center h1 { margin: 0 0 4px; font-size: 1.55rem; }
-    .announcement { margin: 0; opacity: 0.94; font-size: 0.95rem; }
+    .header-center h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .announcement { margin: 0; opacity: 0.95; font-size: 0.95rem; }
 
     .site-logo {
       width: 60px;
@@ -71,7 +71,7 @@
       padding: 4px;
     }
 
-    .main-wrap { padding: 24px 0 44px; }
+    .main-wrap { padding: 24px 0 48px; }
 
     .panel {
       background: var(--card);
@@ -105,7 +105,8 @@
     input[type="password"],
     input[type="number"],
     input[type="datetime-local"],
-    select.select {
+    select.select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #94a3b8;
@@ -113,6 +114,7 @@
       font-size: 0.95rem;
       background: #fff;
       color: var(--text);
+      font-family: inherit;
     }
 
     input[type="color"] {
@@ -165,7 +167,7 @@
     }
 
     .full { width: 100%; margin-top: 14px; }
-    .row-head, .nav-row, .quiz-toolbar {
+    .row-head, .quiz-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -174,7 +176,75 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+
+    /* نظام مستطيلات أقسام الطالب */
+    .rect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .rect-card {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 2px solid var(--border);
+      border-right: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rect-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+    }
+
+    .rect-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .rect-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* نظام مربعات المدير التفاعلية */
+    .admin-boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .admin-tile-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: right;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .admin-tile-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .admin-tile-btn.active span { color: #e2e8f0; }
 
     .check-row {
       display: flex;
@@ -185,7 +255,7 @@
       cursor: pointer;
     }
 
-    .content-area, .q-box, .corr-item, .cert-card, .lesson-item {
+    .content-area, .q-box, .corr-item, .cert-card, .lesson-item, .list-row-item {
       margin-top: 12px;
       padding: 14px;
       border: 1px solid var(--border);
@@ -221,7 +291,7 @@
       font-weight: 700;
     }
 
-    .msg-ok, .in-app-alert {
+    .msg-ok {
       margin-top: 12px;
       padding: 12px 14px;
       border-radius: 10px;
@@ -293,8 +363,6 @@
   </header>
 
   <main class="container main-wrap">
-    <div id="inAppAlert" class="in-app-alert hidden"></div>
-
     <section id="portalGateSection" class="panel">
       <div class="gate-card">
         <div class="gate-top">
@@ -303,8 +371,8 @@
             <p class="muted">البوابة التعليمية الإلكترونية للطلاب والمدرسين</p>
           </div>
           <div class="gate-badges">
-            <span id="cloudStatusChip" class="chip chip-ok">متصل — مزامنة عند الطلب</span>
-            <span id="activeRoleChip" class="chip chip-soft">بوابة الدخول</span>
+            <span id="cloudStatusChip" class="chip chip-ok">تخزين سحابي نشط</span>
+            <span id="activeRoleChip" class="chip chip-soft">بوابة دخول الطالب</span>
           </div>
         </div>
 
@@ -314,8 +382,8 @@
             <label for="studentQuadName">الاسم الرباعي</label>
             <input id="studentQuadName" type="text" required />
 
-            <label for="studentUniId">الرقم الجامعي </label>
-            <input id="studentUniId" type="text" />
+            <label for="studentUniId">الرقم الجامعي (إجباري)</label>
+            <input id="studentUniId" type="text" required />
 
             <label for="studentPassword">كلمة المرور</label>
             <input id="studentPassword" type="password" required />
@@ -327,10 +395,10 @@
         <div id="teacherLoginBox" class="login-panel hidden">
           <h3>دخول المدرس</h3>
           <form id="teacherLoginForm">
-            <label for="teacherNameInput">اسم المدرس</label>
-            <input id="teacherNameInput" type="text" required />
+            <label for="teacherSelect">اختر اسم المدرس</label>
+            <select id="teacherSelect" class="select full-select" required></select>
 
-            <label for="teacherPassword">كلمة المرور</label>
+            <label for="teacherPassword">كلمة السر الخاصة بالمدرس</label>
             <input id="teacherPassword" type="password" required />
 
             <button class="btn btn-primary full" type="submit">دخول المدرس</button>
@@ -362,11 +430,12 @@
     <section id="adminWorkspace" class="hidden"></section>
   </main>
 
+  <script src="quiz-engine.js"></script>
   <script>
     (function () {
       const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
       const ADMIN_PASSCODE = "admin2026";
-      const STORAGE_KEY = "special_ed_single_file_v1";
+      const STORAGE_KEY = "special_ed_platform_v5";
 
       const CHAPTER_SUMMARIES = {
         1: {
@@ -435,145 +504,6 @@
         }
       };
 
-      const CHAPTER_QUIZZES = {
-        1: [
-          { type: "tf", q: "تشمل التربية الخاصة المعوقين والموهوبين والمتفوقين.", answer: true },
-          { type: "tf", q: "الضعف والإعاقة مصطلحان متطابقان تماماً.", answer: false },
-          { type: "tf", q: "الدمج المكاني يكون داخل صف خاص في مدرسة عادية.", answer: true },
-          { type: "tf", q: "مشاركة الأسرة عنصر مهم في نجاح برامج التربية الخاصة.", answer: true },
-          { type: "tf", q: "التنظيم الهرمي يلغي الحاجة إلى الخدمات المساندة.", answer: false },
-          { type: "mcq", q: "محدودية أداء مهمة معينة نتيجة قصور وظيفي تسمى:", options: ["ضعف القدرة", "التسريع", "اللامركزية"], answer: 0 },
-          { type: "mcq", q: "من أنواع الدمج:", options: ["الوظيفي والمكاني والاجتماعي", "العسكري", "العزل"], answer: 0 },
-          { type: "mcq", q: "من استراتيجيات التربية الخاصة:", options: ["الشمول واللامركزية", "المركزية المطلقة", "الإقصاء"], answer: 0 },
-          { type: "mcq", q: "المظلة التي تشمل الإعاقة والموهبة معاً هي:", options: ["الحالات الخاصة", "الضعف الحسي", "التأخر الدراسي"], answer: 0 },
-          { type: "mcq", q: "يهدف الدمج الاجتماعي إلى:", options: ["تفاعل الطلبة في أنشطة مشتركة وبناء علاقات طبيعية", "عزل الطالب", "إلغاء المنهاج"], answer: 0 },
-          { type: "mcq", q: "من قضايا واقع الإعاقة في غزة:", options: ["الحاجة لتطوير الدمج والخدمات رغم الصعوبات", "انعدام الحاجة للتأهيل", "الاكتفاء بالعزل"], answer: 0 },
-          { type: "mcq", q: "إعداد هذه المنصة يعود إلى:", options: ["أ. محمد حمد", "د. طه حسين", "أ. ساطع الحصري"], answer: 0 },
-          { type: "mcq", q: "المرجع العلمي المعتمد في المنصة هو كتاب:", options: ["رعاية ذوي الاحتياجات الخاصة لأ. عائشة يوسف السيد", "علم النفس الصناعي", "تاريخ العمارة"], answer: 0 },
-          { type: "mcq", q: "تتدرج برامج التربية الخاصة هرمياً لتناسب:", options: ["احتياجات كل طفل ومستوى دعمه", "شكلاً واحداً للجميع", "العزل الدائم فقط"], answer: 0 },
-          { type: "mcq", q: "تعتمد فاعلية التربية الخاصة على:", options: ["التكامل بين الأسرة والمدرسة والمختصين", "الفرد وحده", "إهمال التقويم"], answer: 0 }
-        ],
-        2: [
-          { type: "tf", q: "من مبررات رعاية الموهوبين قصور المناهج الجماعية.", answer: true },
-          { type: "tf", q: "الطفل الموهوب لا يواجه أي مشكلات انفعالية أو اجتماعية أبداً.", answer: false },
-          { type: "tf", q: "الإثراء التربوي يعمّق ويوسّع الخبرات التعليمية.", answer: true },
-          { type: "tf", q: "التسريع الأكاديمي من أساليب رعاية الموهوبين.", answer: true },
-          { type: "tf", q: "يكتفي اكتشاف الموهوبين بالسن الزمني فقط.", answer: false },
-          { type: "mcq", q: "من أساليب رعاية الموهوبين:", options: ["التسريع والإثراء والإرشاد", "العزل والتهميش", "منع القراءة"], answer: 0 },
-          { type: "mcq", q: "من خصائص الموهوبين:", options: ["سرعة التعلم وحب الاستطلاع والابتكار", "الجمود الفكري", "تجنب التفكير"], answer: 0 },
-          { type: "mcq", q: "من أساليب اكتشاف الموهوبين:", options: ["المقاييس المقننة والملاحظة والترشيحات", "القرعة", "الصدفة فقط"], answer: 0 },
-          { type: "mcq", q: "يهدف الإثراء التربوي إلى:", options: ["تعميق المعرفة والمهارات البحثية والإبداعية", "تقليل التعلم", "الحفظ فقط"], answer: 0 },
-          { type: "mcq", q: "يتسم معلم الموهوبين بـ:", options: ["المرونة وتشجيع التفكير الإبداعي والناقد", "التلقين الجامد", "إحباط المبادرات"], answer: 0 },
-          { type: "mcq", q: "قد يواجه الموهوب أحياناً:", options: ["الملل من التكرار أو الحساسية المفرطة", "فقدان القدرة على التفكير", "ضعف الفهم العام"], answer: 0 },
-          { type: "mcq", q: "يشمل إرشاد الموهوبين الجوانب:", options: ["الأكاديمية والنفسية والمهنية", "المالية فقط", "البدنية فقط"], answer: 0 },
-          { type: "mcq", q: "رعاية الموهوبين تعود بالنفع على:", options: ["الفرد والمجتمع معاً", "الفرد وحده", "لا أحد"], answer: 0 },
-          { type: "mcq", q: "من عناصر التفكير الإبداعي:", options: ["الطلاقة والمرونة والأصالة", "التكرار الأعمى", "الجمود"], answer: 0 },
-          { type: "mcq", q: "تحتاج رعاية الموهوبين إلى:", options: ["بيئة محفزة ومناهج مرنة", "بيئة مقيدة", "منع الأسئلة"], answer: 0 }
-        ],
-        3: [
-          { type: "tf", q: "نهى الإسلام عن السخرية واللمز والتنابز بالألقاب.", answer: true },
-          { type: "tf", q: "أقرّ الإسلام عزل أصحاب الإعاقة ومنعهم من المشاركة.", answer: false },
-          { type: "tf", q: "برز في التاريخ الإسلامي علماء وقادة رغم الإعاقة.", answer: true },
-          { type: "tf", q: "الميزان في الإسلام هو التقوى والعمل الصالح.", answer: true },
-          { type: "tf", q: "رعاية ذوي الإعاقة مسؤولية مشتركة.", answer: true },
-          { type: "mcq", q: "من الصحابة والعلماء الوارد ذكرهم في الفصل:", options: ["عبد الله بن عباس ومعاذ بن جبل", "أبو جهل", "مسلمة الكذاب"], answer: 0 },
-          { type: "mcq", q: "من الحقوق التي أكدها الإسلام لذوي الإعاقة:", options: ["التعليم والرعاية والعيش الكريم", "الحرمان من التعلم", "الاستبعاد"], answer: 0 },
-          { type: "mcq", q: "تقوم مسؤولية رعاية ذوي الإعاقة على:", options: ["الأسرة والمجتمع والدولة", "جهة واحدة فقط", "إهمال الفئة"], answer: 0 },
-          { type: "mcq", q: "من القيم الإسلامية في التعامل مع ذوي الإعاقة:", options: ["الرحمة والاحترام والتمكين", "السخرية", "التهميش"], answer: 0 },
-          { type: "mcq", q: "تدل نماذج عباقرة الإسلام رغم الإعاقة على أن:", options: ["الإعاقة لا تمنع النبوغ والعطاء", "التميز محصور في الأصحاء بدنياً", "القدرات تتوقف"], answer: 0 },
-          { type: "mcq", q: "من الصحابة الذين ذُكروا في الفصل أيضاً:", options: ["عبد الله بن أم مكتوم وطلحة بن عبيد الله", "عمر بن الخطاب فقط", "خالد بن الوليد فقط"], answer: 0 },
-          { type: "mcq", q: "واجب المجتمع نحو ذوي الإعاقة يتمثل في:", options: ["التوعية وتذليل الصعاب والدمج", "الوصم بالألقاب", "العزل"], answer: 0 },
-          { type: "mcq", q: "التمكين في الهدي النبوي يقوم على:", options: ["تقدير الكفاءة وإسناد الأدوار المناسبة", "إقصاء أصحاب الأعذار", "إهمالهم"], answer: 0 },
-          { type: "mcq", q: "تهدف التربية الدينية في هذا الفصل إلى:", options: ["ترسيخ الكرامة الإنسانية والقبول", "تكريس الشفقة السلبية", "التمييز"], answer: 0 },
-          { type: "mcq", q: "يتساوى الناس في الكرامة الإنسانية في الإسلام:", options: ["بغض النظر عن الهيئة أو القدرة البدنية", "حسب الشكل فقط", "حسب القوة البدنية فقط"], answer: 0 }
-        ],
-        4: [
-          { type: "tf", q: "تظهر الإعاقة العقلية خلال مراحل النمو.", answer: true },
-          { type: "tf", q: "لا توجد فروق فردية بين الأفراد ذوي الإعاقة العقلية.", answer: false },
-          { type: "tf", q: "من فئات التصنيف التربوي القابلون للتعلم والقابلون للتدريب والاعتماديون.", answer: true },
-          { type: "tf", q: "التعزيز الفوري والتدرج يساعدان في تعلم ذوي الإعاقة العقلية.", answer: true },
-          { type: "tf", q: "الأسباب البيئية تقتصر على ما بعد الولادة فقط.", answer: false },
-          { type: "mcq", q: "من التصنيف التربوي للإعاقة العقلية:", options: ["القابلون للتعلم والتدريب والاعتماديون", "الموهوبون", "المتفوقون"], answer: 0 },
-          { type: "mcq", q: "من طرق التدريس المناسبة للإعاقة العقلية:", options: ["اللعب والقصص والتمثيل والتوجيه البدني واللفظي", "التجريد المجرد الصعب", "السرعة دون تكرار"], answer: 0 },
-          { type: "mcq", q: "يشير السلوك التكيفي إلى:", options: ["المهارات الحياتية والاجتماعية اليومية", "الرياضيات المتقدمة", "الحفظ فقط"], answer: 0 },
-          { type: "mcq", q: "من الأسباب أثناء الولادة:", options: ["نقص الأكسجين أو تعسر الولادة", "المذاكرة", "اللعب"], answer: 0 },
-          { type: "mcq", q: "من صفات معلم الإعاقة العقلية:", options: ["الصبر والتدرج وتجزئة المهارات", "التسرع", "الإهمال"], answer: 0 },
-          { type: "mcq", q: "تهدف مراكز الرعاية إلى:", options: ["تنمية الاستقلالية والمهارات اليومية", "عزل الطفل", "إيقاف النشاط"], answer: 0 },
-          { type: "mcq", q: "من خصائص ذوي الإعاقة العقلية:", options: ["صعوبة التعميم والتجريد دون تدريب منظم", "القدرة الفائقة على التجريد", "الاستغناء عن التكرار"], answer: 0 },
-          { type: "mcq", q: "من الأسباب الوراثية:", options: ["الاضطرابات الجينية والصبغية", "تغير الفصول", "الرياضة"], answer: 0 },
-          { type: "mcq", q: "تقليل المشتتات في الصف يساعد على:", options: ["تركيز الانتباه", "زيادة الضوضاء", "تشتيت الذهن"], answer: 0 },
-          { type: "mcq", q: "تؤدي مراكز الرعاية في غزة دوراً:", options: ["تربوياً وتأهيلياً مهماً", "هامشياً فقط", "إيوائياً مغلقاً فقط"], answer: 0 }
-        ],
-        5: [
-          { type: "tf", q: "تتكون الأذن من أذن خارجية ووسطى وداخلية.", answer: true },
-          { type: "tf", q: "التدخل المبكر لا يفيد في الإعاقة السمعية.", answer: false },
-          { type: "tf", q: "التواصل الكلي يجمع بين الوسائل اللفظية والإشارية والبصرية.", answer: true },
-          { type: "tf", q: "قراءة الشفاه تعتمد على متابعة حركات الشفاه والوجه.", answer: true },
-          { type: "tf", q: "الوسائل البصرية غير مفيدة للمعوقين سمعياً.", answer: false },
-          { type: "mcq", q: "توجد العظيمات السمعية الثلاث في:", options: ["الأذن الوسطى", "الشبكية", "الأنف"], answer: 0 },
-          { type: "mcq", q: "من مهارات التواصل للمعوقين سمعياً:", options: ["لغة الإشارة وقراءة الشفاه والتواصل الكلي", "التلميح الصوتي فقط", "تجنب النظر"], answer: 0 },
-          { type: "mcq", q: "من طرق التدريس للمعوقين سمعياً:", options: ["التدريس من خلال البيئة والأسلوب التمثيلي والطريقة الفردية", "الإلقاء دون إيضاح", "تغطية الفم"], answer: 0 },
-          { type: "mcq", q: "الصمم يعني:", options: ["فقدان السمع الذي يحول دون فهم الكلام عبر السمع حتى مع المعينات", "ضعفاً بسيطاً مؤقتاً", "إصابة عينية"], answer: 0 },
-          { type: "mcq", q: "يساعد التدخل المبكر في:", options: ["دعم اكتساب اللغة والتواصل", "تأخير النمو", "إهمال السمع"], answer: 0 },
-          { type: "mcq", q: "عند مخاطبة من يعتمد على قراءة الشفاه يُنصح بـ:", options: ["مواجهة الوجه بوضوح وإضاءة جيدة", "الحديث من الخلف", "تغطية الوجه"], answer: 0 },
-          { type: "mcq", q: "من الأسباب البيئية للإعاقة السمعية:", options: ["الالتهابات وبعض الأدوية والإصابات", "القراءة", "الرسم"], answer: 0 },
-          { type: "mcq", q: "تُعد الوسائل البصرية للمعوق سمعياً:", options: ["ضرورة لتوضيح المفاهيم", "غير مهمة", "عائقاً"], answer: 0 },
-          { type: "mcq", q: "تقدم مراكز التأهيل في غزة:", options: ["التأهيل السمعي واللغوي والتربوي", "العزل فقط", "إلغاء المعينات"], answer: 0 },
-          { type: "mcq", q: "أبجدية الأصابع تُستخدم لـ:", options: ["تهجئة الحروف والكلمات بالإشارة", "قياس النظر", "فحص السمع الطبي"], answer: 0 }
-        ],
-        6: [
-          { type: "tf", q: "يُصنف المعوقون بصرياً إلى مكفوفين ومبصرين جزئياً.", answer: true },
-          { type: "tf", q: "طريقة برايل نظام لمسي للقراءة والكتابة.", answer: true },
-          { type: "tf", q: "من الصواب جر الكفيف فجأة دون استئذان أو توضيح.", answer: false },
-          { type: "tf", q: "قصر النظر وطول النظر والماء الأبيض من المشكلات البصرية.", answer: true },
-          { type: "tf", q: "يمكن للمبصر جزئياً الإفادة من بقايا البصر والخط المكبر.", answer: true },
-          { type: "mcq", q: "الوسيلة الأساسية للقراءة والكتابة للكفيف هي:", options: ["طريقة برايل", "لغة الإشارة", "لوحة سنلن"], answer: 0 },
-          { type: "mcq", q: "تشمل مهارات التنقل والتوجه للكفيف:", options: ["الاتجاهات والعلامات والتنظيمات المكانية والعصا البيضاء", "تجنب معرفة الاتجاهات", "السير دون تنبيه"], answer: 0 },
-          { type: "mcq", q: "من أشكال ضعف البصر:", options: ["قصر النظر وطول النظر واللابؤرية والماء الأبيض", "التهاب الأذن", "ضعف النطق"], answer: 0 },
-          { type: "mcq", q: "عند إرشاد الكفيف في السير:", options: ["يُمسك بذراع المرشد مع التنبيه المسبق للعوائق", "يُدفع للأمام", "يُترك في الزحام"], answer: 0 },
-          { type: "mcq", q: "تُستخدم لوحة سنلن لـ:", options: ["قياس حدة الإبصار", "قياس السمع", "قياس الذكاء"], answer: 0 },
-          { type: "mcq", q: "من التعامل السليم مع الكفيف:", options: ["مخاطبته باسمه وبنبرة طبيعية", "رفع الصوت بشدة", "تجاهله"], answer: 0 },
-          { type: "mcq", q: "من وسائل المبصرين جزئياً:", options: ["الخط المكبر والعدسات والإضاءة المناسبة", "إطفاء النور", "حجب النصوص"], answer: 0 },
-          { type: "mcq", q: "تهدف مهارات التوجه والحركة إلى:", options: ["الحركة الآمنة والمستقلة", "تقييد الحركة", "الاعتماد الكلي"], answer: 0 },
-          { type: "mcq", q: "من مؤشرات المشكلة البصرية:", options: ["تقريب الكتاب جداً أو فرك العينين أو تضييق العينين", "الوضوح التام", "عدم الإجهاد"], answer: 0 },
-          { type: "mcq", q: "يتطلب دمج المعوقين بصرياً:", options: ["مناهج ميسرة ووسائل لمسية وسمعية", "إهمال التجهيزات", "العزل"], answer: 0 }
-        ],
-        7: [
-          { type: "tf", q: "الإعاقة الجسمية تعني دائماً وجود إعاقة عقلية.", answer: false },
-          { type: "tf", q: "يشمل التأهيل الجوانب الطبية والمهنية والاجتماعية.", answer: true },
-          { type: "tf", q: "إزالة العوائق المعمارية وتكييف المقاعد يسهّلان التعلم.", answer: true },
-          { type: "tf", q: "التعلم التعاوني وتجزئة المهارات من طرق التعليم المناسبة.", answer: true },
-          { type: "tf", q: "الإرشاد الأسري غير مهم لذوي الإعاقة الحركية.", answer: false },
-          { type: "mcq", q: "من فئات الفصل السابع:", options: ["الشلل الدماغي وشلل الأطفال وبتر الأطراف والأمراض المزمنة", "عسر القراءة فقط", "ضعف السمع الطفيف"], answer: 0 },
-          { type: "mcq", q: "من تكييف البيئة المدرسية:", options: ["المنحدرات وتوسيع الممرات وتهيئة المقاعد", "وضع العوائق", "صعوبة الوصول"], answer: 0 },
-          { type: "mcq", q: "يهدف التأهيل المهني إلى:", options: ["إعداد الفرد لعمل أو مهنة مناسبة لقدراته", "منع العمل", "إلغاء التدريب"], answer: 0 },
-          { type: "mcq", q: "عند تعليم ذوي الإعاقة الحركية يُراعى:", options: ["مراعاة الإجهاد والوضعية المناسبة وتنويع الأنشطة", "إرهاقهم بدنياً", "تجاهل الأجهزة المساعدة"], answer: 0 },
-          { type: "mcq", q: "يركز التأهيل الاجتماعي على:", options: ["التكيف الاجتماعي والمشاركة المجتمعية", "العزلة", "القطيعة"], answer: 0 },
-          { type: "mcq", q: "يتم التشخيص غالباً عبر:", options: ["فريق متعدد التخصصات", "شخص واحد دون تقارير", "التخمين"], answer: 0 },
-          { type: "mcq", q: "من الآثار النفسية المحتملة عند غياب الدعم:", options: ["الإحباط أو تدني تقدير الذات", "انعدام المشاعر", "تحسن تلقائي دون دعم"], answer: 0 },
-          { type: "mcq", q: "تساعد الأجهزة المساعدة في:", options: ["تعزيز الاستقلالية وتسهيل الأداء", "تعقيد الحركة", "إلغاء التكييف"], answer: 0 },
-          { type: "mcq", q: "من كفايات المعلم:", options: ["تعديل الأنشطة والتعاون مع الأسرة والمختصين", "الجمود", "إهمال السلامة"], answer: 0 },
-          { type: "mcq", q: "من الحالات الصحية المزمنة:", options: ["الربو أو السكري أو أمراض القلب أو فقر الدم المزمن", "زكام ليوم واحد", "تغير لون الملابس"], answer: 0 }
-        ],
-        8: [
-          { type: "tf", q: "تظهر لدى ذوي صعوبات التعلم فجوة بين القدرة العقلية والتحصيل الفعلي.", answer: true },
-          { type: "tf", q: "صعوبات التعلم تعود إلى تخلف عقلي عام أو إعاقة حسية.", answer: false },
-          { type: "tf", q: "تُصنف صعوبات التعلم إلى نمائية وأكاديمية.", answer: true },
-          { type: "tf", q: "عسر القراءة وعسر الحساب من صعوبات التعلم الأكاديمية.", answer: true },
-          { type: "tf", q: "البرنامج التعليمي الفردي يخدم الطالب ذي صعوبات التعلم.", answer: true },
-          { type: "mcq", q: "صعوبة القراءة وفك الرموز تسمى:", options: ["عسر القراءة (Dyslexia)", "الدمج المكاني", "الترفيع"], answer: 0 },
-          { type: "mcq", q: "صعوبة الحساب والمفاهيم العددية تسمى:", options: ["عسر الحساب (Dyscalculia)", "الضعف السمعي", "التسريع"], answer: 0 },
-          { type: "mcq", q: "من الصعوبات النمائية:", options: ["صعوبات الانتباه والذاكرة والإدراك والتفكير", "بتر الأطراف", "الماء الأبيض"], answer: 0 },
-          { type: "mcq", q: "من أساليب تدريس صعوبات التعلم:", options: ["التدرج وتجزئة المهام والوسائل متعددة الحواس", "تكديس الواجبات دون توجيه", "الإحباط"], answer: 0 },
-          { type: "mcq", q: "تختلف صعوبات التعلم عن بطء التعلم بأنها:", options: ["نوعية في مهارات محددة مع تباين عن القدرة", "انخفاض عام شامل", "قلة دافعية فقط"], answer: 0 },
-          { type: "mcq", q: "من إرشادات الأسرة:", options: ["توفير جو هادئ وداعم وتنظيم الوقت والتعاون مع المعلم", "السخرية", "الإهمال"], answer: 0 },
-          { type: "mcq", q: "صعوبة الكتابة والتعبير الكتابي تسمى:", options: ["عسر الكتابة (Dysgraphia)", "التدريب السمعي", "التأهيل المهني"], answer: 0 },
-          { type: "mcq", q: "يفيد التشخيص المبكر في:", options: ["تقليل الفجوات الأكاديمية والمشكلات الانفعالية", "تأخير التدخل", "زيادة الإحباط"], answer: 0 },
-          { type: "mcq", q: "تُقدم التعليمات لمن لديه صعوبة انتباه بأسلوب:", options: ["واضح ومختصر ومباشر", "طويل ومعقد", "متداخل"], answer: 0 },
-          { type: "mcq", q: "تعتمد خطة العلاج الفعالة على:", options: ["تكامل المعلم والاختصاصي والأسرة والبرنامج الفردي", "التخمين", "إهمال نقاط القوة"], answer: 0 }
-        ]
-      };
-
       function defaultChaptersCfg() {
         const obj = {};
         for (let i = 1; i <= 8; i += 1) {
@@ -581,9 +511,8 @@
             openAt: "",
             closeAt: "",
             durationMinutes: 20,
-            singleAttempt: true,
-            showScore: true,
-            showCorrection: true,
+            attemptsAllowed: 1,
+            gradingMode: "auto",
             lectureTitle: `محاضرة الفصل ${i}`,
             lectureLink: "",
             lectureBody: "",
@@ -598,9 +527,9 @@
           siteTitle: "منصة رعاية ذوي الاحتياجات الخاصة",
           announcement: "البوابة التعليمية الإلكترونية — إعداد أ. محمد حمد",
           studentPass: "2026",
-          teacherPass: "teacher2026",
           studentMoodleClosed: false,
           studentMoodleText: "المودل متوقف مؤقتاً للطلاب حالياً، يرجى المحاولة لاحقاً.",
+          safeExamMode: true,
           sequentialLock: true,
           primaryColor: "#0f4c81",
           secondaryColor: "#0f766e",
@@ -610,22 +539,41 @@
           failPct: 60,
           passPct: 60,
           certPct: 90,
+          teachers: [
+            { name: "أ. محمد حمد", pass: "teacher2026" }
+          ],
           studentPerms: {
             canLogin: true,
             canViewSummaries: true,
             canViewLectures: true,
             canTakeQuizzes: true,
-            canViewCertificates: true
+            canViewCertificates: true,
+            canViewSchedule: true,
+            canViewExamSchedule: true,
+            canViewGradeSheet: true,
+            canViewCourses: true
           },
           teacherPerms: {
-            canAccessTeacherPortal: true,
+            canAccessPortal: true,
             canRecordGrades: true,
-            canViewGrades: true
+            canViewGrades: true,
+            canSetAttempts: true,
+            canSetSchedule: true,
+            canManageQuestions: true
           },
           chapters: defaultChaptersCfg(),
           manualQuizzes: [],
-          kickedStudents: [],
-          lastStudentEntry: null
+          studySchedule: [
+            { day: "الأحد", time: "09:00 - 10:30", subject: "رعاية ذوي الاحتياجات الخاصة", room: "قاعة 101" },
+            { day: "الثلاثاء", time: "11:00 - 12:30", subject: "التربية الخاصة والدمج", room: "قاعة 204" }
+          ],
+          examSchedule: [
+            { examTitle: "اختبار الفصل الأول", dateTime: "غداً — 10:00 صباحاً", notes: "مدة الاختبار 20 دقيقة" }
+          ],
+          availableCourses: [
+            { code: "SPED-301", title: "رعاية ذوي الاحتياجات الخاصة", instructor: "أ. محمد حمد", status: "متاح حالياً" }
+          ],
+          kickedStudents: []
         },
         results: [],
         session: null
@@ -633,7 +581,7 @@
 
       let db = JSON.parse(JSON.stringify(DEFAULT_DB));
       let draftQs = [];
-      let activeTimer = null;
+      let activeAdminTile = "moodle";
       const dom = {};
 
       function saveLocal() {
@@ -644,18 +592,25 @@
         try {
           const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
           if (raw && typeof raw === "object") {
+            const mergedS = {
+              ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
+              ...(raw.settings || {}),
+              studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...((raw.settings && raw.settings.studentPerms) || {}) },
+              teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...((raw.settings && raw.settings.teacherPerms) || {}) },
+              chapters: { ...defaultChaptersCfg(), ...((raw.settings && raw.settings.chapters) || {}) },
+              teachers: Array.isArray(raw.settings && raw.settings.teachers) && raw.settings.teachers.length
+                ? raw.settings.teachers
+                : DEFAULT_DB.settings.teachers,
+              manualQuizzes: Array.isArray(raw.settings && raw.settings.manualQuizzes) ? raw.settings.manualQuizzes : [],
+              studySchedule: Array.isArray(raw.settings && raw.settings.studySchedule) ? raw.settings.studySchedule : DEFAULT_DB.settings.studySchedule,
+              examSchedule: Array.isArray(raw.settings && raw.settings.examSchedule) ? raw.settings.examSchedule : DEFAULT_DB.settings.examSchedule,
+              availableCourses: Array.isArray(raw.settings && raw.settings.availableCourses) ? raw.settings.availableCourses : DEFAULT_DB.settings.availableCourses,
+              kickedStudents: Array.isArray(raw.settings && raw.settings.kickedStudents) ? raw.settings.kickedStudents : []
+            };
             db = {
               ...JSON.parse(JSON.stringify(DEFAULT_DB)),
               ...raw,
-              settings: {
-                ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
-                ...(raw.settings || {}),
-                studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...((raw.settings && raw.settings.studentPerms) || {}) },
-                teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...((raw.settings && raw.settings.teacherPerms) || {}) },
-                chapters: { ...defaultChaptersCfg(), ...((raw.settings && raw.settings.chapters) || {}) },
-                manualQuizzes: Array.isArray(raw.settings && raw.settings.manualQuizzes) ? raw.settings.manualQuizzes : [],
-                kickedStudents: Array.isArray(raw.settings && raw.settings.kickedStudents) ? raw.settings.kickedStudents : []
-              },
+              settings: mergedS,
               results: Array.isArray(raw.results) ? raw.results : []
             };
           }
@@ -678,7 +633,11 @@
               studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...(cS.studentPerms || {}) },
               teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...(cS.teacherPerms || {}) },
               chapters: { ...defaultChaptersCfg(), ...(cS.chapters || {}) },
+              teachers: Array.isArray(cS.teachers) && cS.teachers.length ? cS.teachers : DEFAULT_DB.settings.teachers,
               manualQuizzes: Array.isArray(cS.manualQuizzes) ? cS.manualQuizzes : [],
+              studySchedule: Array.isArray(cS.studySchedule) ? cS.studySchedule : DEFAULT_DB.settings.studySchedule,
+              examSchedule: Array.isArray(cS.examSchedule) ? cS.examSchedule : DEFAULT_DB.settings.examSchedule,
+              availableCourses: Array.isArray(cS.availableCourses) ? cS.availableCourses : DEFAULT_DB.settings.availableCourses,
               kickedStudents: Array.isArray(cS.kickedStudents) ? cS.kickedStudents : []
             };
           }
@@ -687,6 +646,7 @@
           }
           saveLocal();
           applyTheme();
+          populateTeacherSelect();
         } catch (_) {}
       }
 
@@ -740,54 +700,17 @@
         return db.results.some((r) => r.studentName === db.session.name && Number(r.chapterId) === chId - 1);
       }
 
-      function hasTakenQuiz(quizKey) {
-        if (!db.session || db.session.role !== "student") return false;
-        return db.results.some((r) => r.studentName === db.session.name && String(r.quizKey) === String(quizKey));
+      function countQuizAttempts(quizKey) {
+        if (!db.session || db.session.role !== "student") return 0;
+        return db.results.filter((r) => r.studentName === db.session.name && String(r.quizKey) === String(quizKey)).length;
       }
 
-      function buildGradesTableHTML(titleText, rows) {
-        return `
-          <div id="printableGradesArea" class="panel">
-            <div class="row-head">
-              <h3>${titleText}</h3>
-              <button class="btn btn-primary no-print export-pdf-btn" type="button">تصدير الدرجات PDF</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>الاسم الرباعي</th>
-                    <th>الشعبة</th>
-                    <th>المادة / الفصل</th>
-                    <th>الدرجة</th>
-                    <th>التقدير</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${
-                    rows.length
-                      ? rows.map((r) => `
-                          <tr>
-                            <td>${r.studentName}</td>
-                            <td>${r.sectionName || ""}</td>
-                            <td>${r.chapterTitle}</td>
-                            <td>${r.pct}%</td>
-                            <td>${r.rating}</td>
-                          </tr>
-                        `).join("")
-                      : `<tr><td colspan="5">لا توجد درجات مسجلة</td></tr>`
-                  }
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-
-      function bindPdfExportButtons(containerEl) {
-        containerEl.querySelectorAll(".export-pdf-btn").forEach((btn) => {
-          btn.onclick = () => window.print();
-        });
+      function populateTeacherSelect() {
+        if (!dom.teacherSelect) return;
+        const list = db.settings.teachers || [];
+        dom.teacherSelect.innerHTML = list.length
+          ? list.map((t, i) => `<option value="${i}">${t.name}</option>`).join("")
+          : `<option value="">لا يوجد مدرسون مضافون</option>`;
       }
 
       function applyTheme() {
@@ -827,36 +750,81 @@
         dom.gateError.classList.add("hidden");
       }
 
-      function stopQuizTimer() {
-        if (activeTimer) {
-          clearInterval(activeTimer);
-          activeTimer = null;
-        }
-        const badge = document.getElementById("stTimer");
-        if (badge) badge.classList.add("hidden");
+      function buildGradesTableHTML(titleText, rows, allowManualGradeEdit = false) {
+        return `
+          <div id="printableGradesArea" class="panel">
+            <div class="row-head">
+              <h3>${titleText}</h3>
+              <button class="btn btn-primary no-print export-pdf-btn" type="button">تصدير كشف الدرجات PDF</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الاسم الرباعي</th>
+                    <th>الرقم الجامعي</th>
+                    <th>الشعبة</th>
+                    <th>المادة / الاختبار</th>
+                    <th>الدرجة</th>
+                    <th>التقدير</th>
+                    <th>ملاحظات</th>
+                    ${allowManualGradeEdit ? `<th class="no-print">تصحيح / اعتماد</th>` : ""}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${
+                    rows.length
+                      ? rows.map((r, idx) => `
+                          <tr>
+                            <td>${r.studentName}</td>
+                            <td>${r.uniId || "-"}</td>
+                            <td>${r.sectionName || "-"}</td>
+                            <td>${r.chapterTitle}</td>
+                            <td>${r.pct}%</td>
+                            <td>${r.rating}</td>
+                            <td>${r.notes || "لا يوجد"}</td>
+                            ${
+                              allowManualGradeEdit
+                                ? `<td class="no-print">
+                                     <button class="btn btn-dark quick-grade-btn" data-idx="${idx}" type="button">تعديل الدرجة</button>
+                                   </td>`
+                                : ""
+                            }
+                          </tr>
+                        `).join("")
+                      : `<tr><td colspan="${allowManualGradeEdit ? 8 : 7}">لا توجد درجات مسجلة</td></tr>`
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
       }
 
-      function startQuizTimer(minutes, onExpire) {
-        stopQuizTimer();
-        const badge = document.getElementById("stTimer");
-        if (!badge) return;
-        let sec = Math.max(1, Number(minutes || 20)) * 60;
-        badge.classList.remove("hidden");
-        const tick = () => {
-          const m = String(Math.floor(sec / 60)).padStart(2, "0");
-          const s = String(sec % 60).padStart(2, "0");
-          badge.textContent = `${m}:${s}`;
-          if (sec <= 0) {
-            stopQuizTimer();
-            onExpire();
-            return;
-          }
-          sec -= 1;
-        };
-        tick();
-        activeTimer = setInterval(tick, 1000);
+      function bindPdfAndGrading(containerEl, canEditGrades, onRefreshView) {
+        containerEl.querySelectorAll(".export-pdf-btn").forEach((btn) => {
+          btn.onclick = () => window.print();
+        });
+        if (!canEditGrades) return;
+        containerEl.querySelectorAll(".quick-grade-btn").forEach((btn) => {
+          btn.onclick = async () => {
+            const idx = Number(btn.dataset.idx);
+            const rec = db.results[idx];
+            if (!rec) return;
+            const input = prompt(`أدخل الدرجة الجديدة للطالب ${rec.studentName} (0 - 100):`, String(rec.pct));
+            if (input === null) return;
+            const pct = Math.max(0, Math.min(100, Number(input)));
+            if (Number.isNaN(pct)) return;
+            rec.pct = pct;
+            rec.rating = rateScore(pct);
+            rec.hasCert = (db.settings.studentPerms && db.settings.studentPerms.canViewCertificates !== false) && pct >= Number(db.settings.certPct ?? 90);
+            await pushResults();
+            if (onRefreshView) onRefreshView();
+          };
+        });
       }
 
+      /* ===================== واجهة الطالب (نظام المستطيلات) ===================== */
       function renderStudentWorkspace() {
         const s = db.settings;
         if (s.studentMoodleClosed) {
@@ -873,23 +841,41 @@
         const sections = Object.values(CHAPTER_SUMMARIES);
         const opts = sections.map((sec, idx) => `<option value="${idx + 1}">${sec.title}</option>`).join("");
 
+        const cards = [
+          { id: "secSummaries", title: "الملخصات", sub: "ملخصات الفصول المفصلة" },
+          { id: "secLectures", title: "المحاضرات", sub: "محاضرات وشروحات الفصول" },
+          { id: "secQuizzes", title: "الاختبارات", sub: "اختبارات الفصول والاختبارات اليدوية" },
+          { id: "secCerts", title: "الشهادات", sub: "شهادات التفوق والاجتياز" },
+          { id: "secSchedule", title: "الجدول الدراسي", sub: "المواعيد والقاعات الدراسية" },
+          { id: "secExamSchedule", title: "جدول الاختبارات", sub: "مواعيد الاختبارات المقررة" },
+          { id: "secGradeSheet", title: "كشف الدرجات", sub: "كشف الدرجات والتقديرات التلقائي" },
+          { id: "secCourses", title: "المساقات المتوفرة حالياً", sub: "المساقات والمدرسون المتاحون" }
+        ];
+
         dom.studentWorkspace.innerHTML = `
           <div class="panel">
             <div class="row-head">
               <div>
                 <h2>${db.session.name}</h2>
-                <p class="muted">${db.session.uniId ? `الرقم الجامعي: ${db.session.uniId}` : ""}</p>
+                <p class="muted">الرقم الجامعي: <strong>${db.session.uniId}</strong></p>
               </div>
-              <div class="nav-row">
-                <button class="btn btn-primary s-tab" data-s="sSummaries" type="button">الملخصات</button>
-                <button class="btn btn-role-light s-tab" data-s="sLectures" type="button">المحاضرات</button>
-                <button class="btn btn-role-light s-tab" data-s="sQuizzes" type="button">الاختبارات</button>
-                <button class="btn btn-role-light s-tab" data-s="sCerts" type="button">الشهادات</button>
-              </div>
+              <button id="stBackToMenuBtn" class="btn btn-role-light hidden" type="button">العودة إلى قائمة الأقسام</button>
             </div>
           </div>
 
-          <div id="sSummaries" class="panel s-box">
+          <div id="studentRectMenu" class="panel">
+            <h3>أقسام الطالب</h3>
+            <div class="rect-grid">
+              ${cards.map((c) => `
+                <button class="rect-card st-rect-btn" data-target="${c.id}" type="button">
+                  <span class="rect-title">${c.title}</span>
+                  <span class="rect-sub">${c.sub}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div id="secSummaries" class="panel st-page hidden">
             <div class="row-head">
               <h3>ملخصات الفصول المفصلة</h3>
               <select id="stSummarySelect" class="select">${opts}</select>
@@ -897,7 +883,7 @@
             <div id="stSummaryBody" class="content-area"></div>
           </div>
 
-          <div id="sLectures" class="panel s-box hidden">
+          <div id="secLectures" class="panel st-page hidden">
             <div class="row-head">
               <h3>محاضرات الفصول</h3>
               <select id="stLectureSelect" class="select">${opts}</select>
@@ -905,7 +891,7 @@
             <div id="stLectureBody" class="content-area"></div>
           </div>
 
-          <div id="sQuizzes" class="panel s-box hidden">
+          <div id="secQuizzes" class="panel st-page hidden">
             <div class="row-head">
               <h3>الاختبارات</h3>
               <div class="quiz-toolbar">
@@ -935,16 +921,56 @@
             <div id="stQuizCorr" class="content-area hidden"></div>
           </div>
 
-          <div id="sCerts" class="panel s-box hidden">
+          <div id="secCerts" class="panel st-page hidden">
             <h3>الشهادات</h3>
             <div id="stCertsCards" class="certs-list"></div>
             <div id="stCertSheet" class="hidden"></div>
           </div>
+
+          <div id="secSchedule" class="panel st-page hidden">
+            <h3>الجدول الدراسي</h3>
+            <div id="stScheduleBody"></div>
+          </div>
+
+          <div id="secExamSchedule" class="panel st-page hidden">
+            <h3>جدول الاختبارات</h3>
+            <div id="stExamScheduleBody"></div>
+          </div>
+
+          <div id="secGradeSheet" class="panel st-page hidden">
+            <h3>كشف الدرجات</h3>
+            <div id="stGradeSheetBody"></div>
+          </div>
+
+          <div id="secCourses" class="panel st-page hidden">
+            <h3>المساقات المتوفرة حالياً</h3>
+            <div id="stCoursesBody"></div>
+          </div>
         `;
+
+        const openStudentPage = (pageId) => {
+          window.QuizEngine.stopTimer(document.getElementById("stTimer"));
+          document.getElementById("studentRectMenu").classList.add("hidden");
+          document.getElementById("stBackToMenuBtn").classList.remove("hidden");
+          document.querySelectorAll(".st-page").forEach((p) => p.classList.add("hidden"));
+          const target = document.getElementById(pageId);
+          if (target) target.classList.remove("hidden");
+        };
+
+        document.querySelectorAll(".st-rect-btn").forEach((btn) => {
+          btn.onclick = () => openStudentPage(btn.dataset.target);
+        });
+
+        document.getElementById("stBackToMenuBtn").onclick = () => {
+          window.QuizEngine.stopTimer(document.getElementById("stTimer"));
+          document.querySelectorAll(".st-page").forEach((p) => p.classList.add("hidden"));
+          document.getElementById("studentRectMenu").classList.remove("hidden");
+          document.getElementById("stBackToMenuBtn").classList.add("hidden");
+        };
 
         const drawSummary = () => {
           if (perms.canViewSummaries === false) {
-            document.getElementById("stSummaryBody").innerHTML = `<div class="msg-error">تم إيقاف هذه الصلاحية من المدير.</div>`;
+            document.getElementById("stSummaryBody").innerHTML = `<div class="msg-error">تم إيقاف الملخصات من المدير.</div>`;
             return;
           }
           const id = Number(document.getElementById("stSummarySelect").value || 1);
@@ -960,7 +986,7 @@
 
         const drawLecture = () => {
           if (perms.canViewLectures === false) {
-            document.getElementById("stLectureBody").innerHTML = `<div class="msg-error">تم إيقاف هذه الصلاحية من المدير.</div>`;
+            document.getElementById("stLectureBody").innerHTML = `<div class="msg-error">تم إيقاف المحاضرات من المدير.</div>`;
             return;
           }
           const id = Number(document.getElementById("stLectureSelect").value || 1);
@@ -996,9 +1022,8 @@
               title: m.title,
               questions: m.questions || [],
               durationMinutes: m.durationMinutes || 15,
-              singleAttempt: true,
-              showScore: true,
-              showCorrection: true,
+              attemptsAllowed: Number(m.attemptsAllowed || 1),
+              gradingMode: m.gradingMode || "auto",
               checkSeq: false
             };
           }
@@ -1008,19 +1033,18 @@
             quizKey: `chapter_${chId}`,
             chapterId: chId,
             title: CHAPTER_SUMMARIES[chId].title,
-            questions: CHAPTER_QUIZZES[chId] || [],
+            questions: window.QuizEngine.CHAPTER_QUIZZES[chId] || [],
             durationMinutes: cfg.durationMinutes || 20,
             openAt: cfg.openAt || "",
             closeAt: cfg.closeAt || "",
-            singleAttempt: Boolean(cfg.singleAttempt),
-            showScore: cfg.showScore !== false,
-            showCorrection: cfg.showCorrection !== false,
+            attemptsAllowed: Number(cfg.attemptsAllowed || 1),
+            gradingMode: cfg.gradingMode || "auto",
             checkSeq: true
           };
         };
 
         const refreshLobby = () => {
-          stopQuizTimer();
+          window.QuizEngine.stopTimer(document.getElementById("stTimer"));
           const notice = document.getElementById("stQuizNotice");
           const picker = document.getElementById("stSectionPicker");
           const form = document.getElementById("stQuizForm");
@@ -1040,7 +1064,7 @@
             return;
           }
           const payload = getPayload();
-          if (!payload) {
+          if (!payload || !payload.questions.length) {
             notice.textContent = "لا يوجد اختبار متاح.";
             notice.classList.remove("hidden");
             return;
@@ -1052,76 +1076,78 @@
           }
           const now = Date.now();
           if (payload.openAt && now < new Date(payload.openAt).getTime()) {
-            notice.textContent = "الاختبار لم يفتح بعد.";
+            notice.textContent = "الاختبار لم يفتح بعد حسب الموعد المحدد.";
             notice.classList.remove("hidden");
             return;
           }
           if (payload.closeAt && now > new Date(payload.closeAt).getTime()) {
-            notice.textContent = "انتهى وقت الاختبار.";
+            notice.textContent = "انتهى وقت الاختبار المحدد.";
             notice.classList.remove("hidden");
             return;
           }
-          if (payload.singleAttempt && hasTakenQuiz(payload.quizKey)) {
-            notice.textContent = "تم أداء هذا الاختبار مسبقاً.";
+          if (payload.attemptsAllowed > 0 && countQuizAttempts(payload.quizKey) >= payload.attemptsAllowed) {
+            notice.textContent = "لقد استنفدت عدد المحاولات المسموحة لهذا الاختبار.";
             notice.classList.remove("hidden");
             return;
           }
           picker.classList.remove("hidden");
         };
 
-        const submitCurrentQuiz = async (payload) => {
-          stopQuizTimer();
+        const submitCurrentQuiz = async (payload, violationReason = "") => {
+          const badge = document.getElementById("stTimer");
+          window.QuizEngine.stopTimer(badge);
           const form = document.getElementById("stQuizForm");
-          let rightCount = 0;
-          const details = payload.questions.map((item, idx) => {
-            const picked = form.querySelector(`input[name="q_${idx}"]:checked`);
-            const val = picked ? picked.value : null;
-            let ok = false;
-            let rightLabel = "";
-            let chosenLabel = "";
-            if (item.type === "tf") {
-              ok = val !== null && String(item.answer) === val;
-              rightLabel = item.answer ? "صح" : "خطأ";
-              chosenLabel = val === null ? "بدون إجابة" : val === "true" ? "صح" : "خطأ";
-            } else {
-              ok = val !== null && Number(item.answer) === Number(val);
-              rightLabel = item.options[Number(item.answer)];
-              chosenLabel = val === null ? "بدون إجابة" : item.options[Number(val)];
-            }
-            if (ok) rightCount += 1;
-            return { q: item.q, chosenLabel, rightLabel, ok };
+          const { pct, details, hasPendingManual, autoTotal } = window.QuizEngine.gradeQuestions(payload.questions, form, {
+            forceManualGrading: payload.gradingMode === "manual"
           });
 
-          const pct = Math.round((rightCount / payload.questions.length) * 100);
-          const rating = rateScore(pct);
+          const finalPct = violationReason ? 0 : pct;
+          const rating = violationReason
+            ? "محاولة غش / تسليم تلقائي"
+            : hasPendingManual && autoTotal === 0
+              ? "بانتظار التصحيح اليدوي"
+              : rateScore(finalPct);
+
+          const notesList = [];
+          if (violationReason) notesList.push(violationReason);
+          if (hasPendingManual || payload.gradingMode === "manual") notesList.push("يحتوي على أسئلة للتصحيح اليدوي");
+
           const sectionName = document.getElementById("stSectionSelect").value;
 
           await recordResult({
             studentName: db.session.name,
-            uniId: db.session.uniId || "",
+            uniId: db.session.uniId,
             sectionName,
             quizKey: payload.quizKey,
             chapterId: payload.chapterId,
             chapterTitle: payload.title,
-            pct,
+            pct: finalPct,
             rating,
-            hasCert: perms.canViewCertificates !== false && pct >= Number(s.certPct ?? 90)
+            notes: notesList.join(" — ") || "نظام",
+            hasCert: !violationReason && perms.canViewCertificates !== false && finalPct >= Number(s.certPct ?? 90)
           });
 
           form.innerHTML = "";
-          if (payload.showScore) {
-            const sBox = document.getElementById("stQuizScore");
-            sBox.textContent = `الدرجة: ${pct}% — التقدير: ${rating}`;
-            sBox.classList.remove("hidden");
-          }
-          if (payload.showCorrection) {
-            const cBox = document.getElementById("stQuizCorr");
-            cBox.innerHTML = details
-              .map((d, i) => `<div class="corr-item"><div><strong>${i + 1}. ${d.q}</strong></div><div>إجابتك: ${d.chosenLabel}</div><div>الصحيح: <strong>${d.rightLabel}</strong></div></div>`)
-              .join("");
-            cBox.classList.remove("hidden");
-          }
+          const sBox = document.getElementById("stQuizScore");
+          sBox.textContent = violationReason
+            ? `تم تسليم الاختبار تلقائياً بسبب: ${violationReason}`
+            : `الدرجة التلقائية: ${finalPct}% — التقدير: ${rating}`;
+          sBox.classList.remove("hidden");
+
+          const cBox = document.getElementById("stQuizCorr");
+          cBox.innerHTML = details
+            .map((d, i) => `
+              <div class="corr-item">
+                <div><strong>${i + 1}. ${d.q}</strong></div>
+                <div>إجابتك: ${d.chosenLabel}</div>
+                <div>المرجع/الحالة: <strong>${d.rightLabel}</strong></div>
+              </div>
+            `)
+            .join("");
+          cBox.classList.remove("hidden");
+
           drawCerts();
+          drawGradeSheet();
         };
 
         document.getElementById("stStartQuizBtn").onclick = () => {
@@ -1129,26 +1155,17 @@
           if (!payload || !payload.questions.length) return;
           document.getElementById("stSectionPicker").classList.add("hidden");
           const form = document.getElementById("stQuizForm");
-          form.innerHTML =
-            payload.questions.map((item, idx) => {
-              if (item.type === "tf") {
-                return `
-                  <div class="q-box">
-                    <div><strong>${idx + 1}. ${item.q}</strong></div>
-                    <label class="opt-row"><input type="radio" name="q_${idx}" value="true" /> صح</label>
-                    <label class="opt-row"><input type="radio" name="q_${idx}" value="false" /> خطأ</label>
-                  </div>
-                `;
-              }
-              return `
-                <div class="q-box">
-                  <div><strong>${idx + 1}. ${item.q}</strong></div>
-                  ${item.options.map((op, oIdx) => `<label class="opt-row"><input type="radio" name="q_${idx}" value="${oIdx}" /> ${op}</label>`).join("")}
-                </div>
-              `;
-            }).join("") + `<button class="btn btn-primary full" type="submit">تسليم الاختبار</button>`;
-          form.onsubmit = (e) => { e.preventDefault(); submitCurrentQuiz(payload); };
-          startQuizTimer(payload.durationMinutes, () => submitCurrentQuiz(payload));
+          const badge = document.getElementById("stTimer");
+
+          window.QuizEngine.renderQuestions(payload.questions, form, (reason) =>
+            submitCurrentQuiz(payload, reason)
+          );
+          window.QuizEngine.startTimer(payload.durationMinutes, badge, (reason) =>
+            submitCurrentQuiz(payload, reason)
+          );
+          window.QuizEngine.enableSafeMode(Boolean(s.safeExamMode), badge, (reason) =>
+            submitCurrentQuiz(payload, reason)
+          );
         };
 
         const drawCerts = () => {
@@ -1167,6 +1184,7 @@
           wrap.innerHTML = mine.map((r, i) => `
             <div class="cert-card">
               <div><strong>${r.chapterTitle}</strong></div>
+              <div>الرقم الجامعي: ${r.uniId || db.session.uniId}</div>
               <div>الشعبة: ${r.sectionName || ""}</div>
               <div>الدرجة: <strong>${r.pct}%</strong></div>
               <div>التقدير: <strong>${r.rating}</strong></div>
@@ -1183,7 +1201,7 @@
                 <div class="certificate-box">
                   <p class="cert-verse">﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾</p>
                   <p class="cert-course-line">مساق رعاية ذوي الاحتياجات الخاصة</p>
-                  <p>تشهد منصة <strong>${pName}</strong> بأن الطالب/ة <strong>${rec.studentName}</strong> قد اجتاز اختبار <strong>${rec.chapterTitle}</strong> بدرجة <strong>${rec.pct}%</strong> بتقدير <strong>${rec.rating}</strong></p>
+                  <p>تشهد منصة <strong>${pName}</strong> بأن الطالب/ة <strong>${rec.studentName}</strong> (الرقم الجامعي: <strong>${rec.uniId || db.session.uniId}</strong>) قد اجتاز اختبار <strong>${rec.chapterTitle}</strong> بدرجة <strong>${rec.pct}%</strong> بتقدير <strong>${rec.rating}</strong></p>
                   <div class="cert-closing-block">
                     <div>نسأل الله المزيد من التفوق والنجاح</div>
                     <div>منصة مساق رعاية ذوي الاحتياجات الخاصة</div>
@@ -1196,16 +1214,85 @@
           });
         };
 
-        document.querySelectorAll(".s-tab").forEach((btn) => {
-          btn.onclick = () => {
-            document.querySelectorAll(".s-tab").forEach((b) => {
-              b.classList.toggle("btn-primary", b === btn);
-              b.classList.toggle("btn-role-light", b !== btn);
-            });
-            document.querySelectorAll(".s-box").forEach((box) => box.classList.add("hidden"));
-            document.getElementById(btn.dataset.s).classList.remove("hidden");
-          };
-        });
+        const drawSchedule = () => {
+          const el = document.getElementById("stScheduleBody");
+          if (perms.canViewSchedule === false) {
+            el.innerHTML = `<div class="msg-error">تم إغلاق الجدول الدراسي من المدير.</div>`;
+            return;
+          }
+          const rows = s.studySchedule || [];
+          el.innerHTML = rows.length
+            ? `<div class="table-wrap"><table><thead><tr><th>اليوم</th><th>الوقت</th><th>المساق</th><th>القاعة</th></tr></thead><tbody>${
+                rows.map((r) => `<tr><td>${r.day}</td><td>${r.time}</td><td>${r.subject}</td><td>${r.room}</td></tr>`).join("")
+              }</tbody></table></div>`
+            : `<p class="muted">لا توجد حصص مضافة حالياً.</p>`;
+        };
+
+        const drawExamSchedule = () => {
+          const el = document.getElementById("stExamScheduleBody");
+          if (perms.canViewExamSchedule === false) {
+            el.innerHTML = `<div class="msg-error">تم إغلاق جدول الاختبارات من المدير.</div>`;
+            return;
+          }
+          const rows = s.examSchedule || [];
+          el.innerHTML = rows.length
+            ? `<div class="table-wrap"><table><thead><tr><th>الاختبار</th><th>الموعد</th><th>ملاحظات</th></tr></thead><tbody>${
+                rows.map((r) => `<tr><td>${r.examTitle}</td><td>${r.dateTime}</td><td>${r.notes || "-"}</td></tr>`).join("")
+              }</tbody></table></div>`
+            : `<p class="muted">لا توجد مواعيد اختبارات مضافة حالياً.</p>`;
+        };
+
+        const drawGradeSheet = () => {
+          const el = document.getElementById("stGradeSheetBody");
+          if (perms.canViewGradeSheet === false) {
+            el.innerHTML = `<div class="msg-error">كشف الدرجات مغلق حالياً بقرار المدير.</div>`;
+            return;
+          }
+          const mine = db.results.filter((r) => r.studentName === db.session.name || (db.session.uniId && r.uniId === db.session.uniId));
+          const avg = mine.length ? Math.round(mine.reduce((acc, x) => acc + Number(x.pct || 0), 0) / mine.length) : 0;
+          el.innerHTML = `
+            <div class="msg-ok">المعدل التراكمي المحسوب تلقائياً: ${avg}% — التقدير العام: ${rateScore(avg)}</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>الاختبار / المادة</th><th>الرقم الجامعي</th><th>الدرجة</th><th>التقدير</th><th>ملاحظات</th></tr>
+                </thead>
+                <tbody>
+                  ${
+                    mine.length
+                      ? mine.map((r) => `
+                          <tr>
+                            <td>${r.chapterTitle}</td>
+                            <td>${r.uniId || db.session.uniId}</td>
+                            <td>${r.pct}%</td>
+                            <td>${r.rating}</td>
+                            <td>${r.notes || "-"}</td>
+                          </tr>
+                        `).join("")
+                      : `<tr><td colspan="5">لا توجد درجات مسجلة بعد</td></tr>`
+                  }
+                </tbody>
+              </table>
+            </div>
+          `;
+        };
+
+        const drawCourses = () => {
+          const el = document.getElementById("stCoursesBody");
+          if (perms.canViewCourses === false) {
+            el.innerHTML = `<div class="msg-error">تم إغلاق قسم المساقات من المدير.</div>`;
+            return;
+          }
+          const list = s.availableCourses || [];
+          el.innerHTML = list.length
+            ? list.map((c) => `
+                <div class="list-row-item">
+                  <strong>${c.title}</strong> (${c.code})
+                  <div class="muted">المدرس: ${c.instructor} — الحالة: ${c.status}</div>
+                </div>
+              `).join("")
+            : `<p class="muted">لا توجد مساقات متوفرة حالياً.</p>`;
+        };
 
         document.getElementById("stSummarySelect").onchange = drawSummary;
         document.getElementById("stLectureSelect").onchange = drawLecture;
@@ -1217,25 +1304,34 @@
         drawLecture();
         refreshLobby();
         drawCerts();
+        drawSchedule();
+        drawExamSchedule();
+        drawGradeSheet();
+        drawCourses();
       }
 
+      /* ===================== واجهة المدرس ===================== */
       function renderTeacherWorkspace() {
         const tp = db.settings.teacherPerms || {};
-        if (tp.canAccessTeacherPortal === false) {
+        if (tp.canAccessPortal === false) {
           dom.teacherWorkspace.innerHTML = `<div class="panel"><div class="msg-error">دخول المدرس متوقف بقرار المدير.</div></div>`;
           return;
         }
+
         const canRecord = tp.canRecordGrades !== false;
         const canView = tp.canViewGrades !== false;
+        const canSetAttempts = tp.canSetAttempts !== false;
+        const canSetSchedule = tp.canSetSchedule !== false;
+        const canManageQuestions = tp.canManageQuestions !== false;
 
         dom.teacherWorkspace.innerHTML = `
           <div class="panel">
             <div class="row-head">
               <div>
                 <h2>صفحة المدرس — ${db.session.name}</h2>
-                <p class="muted">الدرجات مرتبطة ومشتركة مع المدير دون إعادة تحميل تلقائية</p>
+                <p class="muted">الدرجات مرتبطة بالمدير دون إعادة تحميل تلقائية</p>
               </div>
-              <button id="trRefreshCloudBtn" class="btn btn-role-light" type="button">تحديث الدرجات من السحابة</button>
+              <button id="trSyncBtn" class="btn btn-role-light" type="button">مزامنة السحابة</button>
             </div>
           </div>
 
@@ -1243,11 +1339,15 @@
             canRecord
               ? `
           <div class="panel">
-            <h3>رصد وتعديل درجات الطلاب</h3>
+            <h3>رصد الدرجات</h3>
             <div class="grid-3">
               <div>
                 <label for="trStudentName">الاسم الرباعي للطالب</label>
                 <input id="trStudentName" type="text" />
+              </div>
+              <div>
+                <label for="trUniId">الرقم الجامعي</label>
+                <input id="trUniId" type="text" required />
               </div>
               <div>
                 <label for="trSection">الشعبة</label>
@@ -1257,31 +1357,128 @@
                   <option value="شعبة 3">شعبة 3</option>
                 </select>
               </div>
+            </div>
+            <div class="grid-2">
               <div>
                 <label for="trChapter">الفصل / الاختبار</label>
                 <input id="trChapter" type="text" placeholder="مثال: الفصل الأول" />
               </div>
+              <div>
+                <label for="trPct">الدرجة (%)</label>
+                <input id="trPct" type="number" min="0" max="100" />
+              </div>
             </div>
-            <label for="trPct">الدرجة (%)</label>
-            <input id="trPct" type="number" min="0" max="100" />
+            <label for="trNotes">ملاحظات الرصد</label>
+            <input id="trNotes" type="text" placeholder="اختياري" />
             <button id="trSaveScoreBtn" class="btn btn-primary full" type="button">رصد وحفظ الدرجة</button>
             <div id="trFeedback" class="msg-ok hidden"></div>
           </div>`
-              : `<div class="panel"><div class="msg-error">صلاحية رصد الدرجات غير مفعلة للمدرس حالياً.</div></div>`
+              : `<div class="panel"><div class="msg-error">صلاحية رصد الدرجات غير مفعلة لهذا المدرس.</div></div>`
           }
 
-          <div id="trGradesContainer">
+          ${
+            canSetAttempts || canSetSchedule
+              ? `
+          <div class="panel">
+            <h3>إعدادات محاولات ومواعيد الاختبارات</h3>
+            <label for="trChSel">اختر الفصل</label>
+            <select id="trChSel" class="select full-select">
+              ${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}">الفصل ${n}</option>`).join("")}
+            </select>
+            ${
+              canSetAttempts
+                ? `<label for="trAttempts">عدد المحاولات المسموحة (0 = غير محدود)</label>
+                   <input id="trAttempts" type="number" min="0" max="50" value="1" />`
+                : ""
+            }
+            ${
+              canSetSchedule
+                ? `<div class="grid-2">
+                     <div><label for="trOpenAt">موعد فتح الاختبار</label><input id="trOpenAt" type="datetime-local" /></div>
+                     <div><label for="trCloseAt">موعد إغلاق الاختبار</label><input id="trCloseAt" type="datetime-local" /></div>
+                   </div>`
+                : ""
+            }
+            <button id="trSaveChBtn" class="btn btn-dark full" type="button">حفظ إعدادات الفصل</button>
+            <div id="trChMsg" class="msg-ok hidden"></div>
+          </div>`
+              : ""
+          }
+
+          ${
+            canManageQuestions
+              ? `
+          <div class="panel">
+            <h3>إضافة اختبار وأسئلة متنوعة مع الحل ونوع التصحيح</h3>
+            <label for="trQuizTitle">عنوان الاختبار</label>
+            <input id="trQuizTitle" type="text" />
+            <div class="grid-2">
+              <div>
+                <label for="trQuizDur">المدة (بالدقائق)</label>
+                <input id="trQuizDur" type="number" min="1" max="300" value="20" />
+              </div>
+              <div>
+                <label for="trQuizAttempts">عدد المحاولات (0 = غير محدود)</label>
+                <input id="trQuizAttempts" type="number" min="0" max="50" value="1" />
+              </div>
+            </div>
+            <label for="trQType">نوع السؤال</label>
+            <select id="trQType" class="select full-select">
+              <option value="mcq">اختيار من متعدد</option>
+              <option value="tf">صح وخطأ</option>
+              <option value="fill">أكمل الفراغ</option>
+              <option value="essay">مقالي</option>
+            </select>
+            <label for="trQGradeMode">طريقة التصحيح</label>
+            <select id="trQGradeMode" class="select full-select">
+              <option value="auto">تصحيح تلقائي</option>
+              <option value="manual">تصحيح يدوي</option>
+            </select>
+            <label for="trQText">نص السؤال</label>
+            <input id="trQText" type="text" />
+            <div id="trMcqBox">
+              <label for="trMcqOpts">الخيارات مفصولة بـ |</label>
+              <input id="trMcqOpts" type="text" />
+              <label for="trMcqAns">رقم الإجابة الصحيحة (يبدأ من 1)</label>
+              <input id="trMcqAns" type="number" min="1" value="1" />
+            </div>
+            <div id="trTfBox" class="hidden">
+              <label for="trTfAns">الإجابة الصحيحة</label>
+              <select id="trTfAns" class="select full-select">
+                <option value="true">صح</option>
+                <option value="false">خطأ</option>
+              </select>
+            </div>
+            <div id="trFillBox" class="hidden">
+              <label for="trFillAns">الإجابة الصحيحة (أكمل)</label>
+              <input id="trFillAns" type="text" />
+            </div>
+            <button id="trAddQBtn" class="btn btn-dark full" type="button">إضافة السؤال</button>
+            <div id="trDraftQs" class="content-area"></div>
+            <button id="trSaveQuizBtn" class="btn btn-primary full" type="button">حفظ الاختبار</button>
+            <div id="trQuizMsg" class="msg-ok hidden"></div>
+          </div>`
+              : ""
+          }
+
+          <div id="trGradesSection">
             ${
               canView
-                ? buildGradesTableHTML("سجل درجات الطلاب (المدرس)", db.results)
-                : `<div class="panel"><div class="msg-error">عرض سجل الدرجات غير متاح حالياً.</div></div>`
+                ? buildGradesTableHTML("كشف رصد الدرجات (المدرس)", db.results, canRecord)
+                : `<div class="panel"><div class="msg-error">عرض كشف الدرجات غير متاح حالياً.</div></div>`
             }
           </div>
         `;
 
-        bindPdfExportButtons(dom.teacherWorkspace);
+        const refreshGradesArea = () => {
+          if (!canView) return;
+          document.getElementById("trGradesSection").innerHTML = buildGradesTableHTML("كشف رصد الدرجات (المدرس)", db.results, canRecord);
+          bindPdfAndGrading(dom.teacherWorkspace, canRecord, refreshGradesArea);
+        };
 
-        document.getElementById("trRefreshCloudBtn").onclick = async () => {
+        bindPdfAndGrading(dom.teacherWorkspace, canRecord, refreshGradesArea);
+
+        document.getElementById("trSyncBtn").onclick = async () => {
           await pullCloudOnce();
           renderTeacherWorkspace();
         };
@@ -1289,166 +1486,345 @@
         if (canRecord) {
           document.getElementById("trSaveScoreBtn").onclick = async () => {
             const studentName = document.getElementById("trStudentName").value.trim();
+            const uniId = document.getElementById("trUniId").value.trim();
             const sectionName = document.getElementById("trSection").value;
             const chapterTitle = document.getElementById("trChapter").value.trim() || "رصد مدرس";
             const pct = Math.max(0, Math.min(100, Number(document.getElementById("trPct").value)));
-            if (!studentName || Number.isNaN(pct)) return;
+            const notes = document.getElementById("trNotes").value.trim() || `رصد بواسطة ${db.session.name}`;
+            if (!studentName || !uniId || Number.isNaN(pct)) return;
 
             await recordResult({
               studentName,
-              uniId: "",
+              uniId,
               sectionName,
-              quizKey: `manual_tr_${Date.now()}`,
+              quizKey: `tr_${Date.now()}`,
               chapterId: 0,
               chapterTitle,
               pct,
               rating: rateScore(pct),
-              hasCert:
-                (db.settings.studentPerms && db.settings.studentPerms.canViewCertificates !== false) &&
-                pct >= Number(db.settings.certPct ?? 90)
+              notes,
+              hasCert: (db.settings.studentPerms && db.settings.studentPerms.canViewCertificates !== false) && pct >= Number(db.settings.certPct ?? 90)
             });
 
             const fb = document.getElementById("trFeedback");
-            fb.textContent = "تم رصد وحفظ الدرجة وظهورها لدى المدير والمدرس";
+            fb.textContent = "تم رصد الدرجة وحفظها وظهورها لدى المدير والمدرس";
             fb.classList.remove("hidden");
-            if (canView) {
-              document.getElementById("trGradesContainer").innerHTML = buildGradesTableHTML("سجل درجات الطلاب (المدرس)", db.results);
-              bindPdfExportButtons(dom.teacherWorkspace);
+            refreshGradesArea();
+          };
+        }
+
+        const chSel = document.getElementById("trChSel");
+        if (chSel) {
+          const loadTrCh = () => {
+            const c = db.settings.chapters[Number(chSel.value || 1)] || defaultChaptersCfg()[1];
+            if (document.getElementById("trAttempts")) document.getElementById("trAttempts").value = c.attemptsAllowed ?? 1;
+            if (document.getElementById("trOpenAt")) document.getElementById("trOpenAt").value = c.openAt || "";
+            if (document.getElementById("trCloseAt")) document.getElementById("trCloseAt").value = c.closeAt || "";
+          };
+          loadTrCh();
+          chSel.onchange = loadTrCh;
+
+          document.getElementById("trSaveChBtn").onclick = async () => {
+            const id = Number(chSel.value || 1);
+            const cur = db.settings.chapters[id] || defaultChaptersCfg()[id];
+            if (canSetAttempts && document.getElementById("trAttempts")) {
+              cur.attemptsAllowed = Math.max(0, Number(document.getElementById("trAttempts").value));
             }
+            if (canSetSchedule && document.getElementById("trOpenAt")) {
+              cur.openAt = document.getElementById("trOpenAt").value;
+              cur.closeAt = document.getElementById("trCloseAt").value;
+            }
+            db.settings.chapters[id] = cur;
+            await pushSettings();
+            const m = document.getElementById("trChMsg");
+            m.textContent = "تم حفظ إعدادات الفصل";
+            m.classList.remove("hidden");
+          };
+        }
+
+        if (canManageQuestions) {
+          let trDraft = [];
+          const qTypeEl = document.getElementById("trQType");
+          qTypeEl.onchange = () => {
+            const t = qTypeEl.value;
+            document.getElementById("trMcqBox").classList.toggle("hidden", t !== "mcq");
+            document.getElementById("trTfBox").classList.toggle("hidden", t !== "tf");
+            document.getElementById("trFillBox").classList.toggle("hidden", t !== "fill");
+          };
+
+          document.getElementById("trAddQBtn").onclick = () => {
+            const qText = document.getElementById("trQText").value.trim();
+            if (!qText) return;
+            const t = qTypeEl.value;
+            const manualGrade = document.getElementById("trQGradeMode").value === "manual" || t === "essay";
+
+            if (t === "mcq") {
+              const opts = document.getElementById("trMcqOpts").value.split("|").map((x) => x.trim()).filter(Boolean);
+              const ansIdx = Math.max(0, Math.min(opts.length - 1, Number(document.getElementById("trMcqAns").value || 1) - 1));
+              if (opts.length < 2) return;
+              trDraft.push({ type: "mcq", q: qText, options: opts, answer: ansIdx, manualGrade });
+            } else if (t === "tf") {
+              trDraft.push({ type: "tf", q: qText, answer: document.getElementById("trTfAns").value === "true", manualGrade });
+            } else if (t === "fill") {
+              trDraft.push({ type: "fill", q: qText, answer: document.getElementById("trFillAns").value.trim(), manualGrade });
+            } else {
+              trDraft.push({ type: "essay", q: qText, answer: "", manualGrade: true });
+            }
+
+            document.getElementById("trQText").value = "";
+            document.getElementById("trMcqOpts").value = "";
+            document.getElementById("trFillAns").value = "";
+            document.getElementById("trDraftQs").innerHTML = trDraft
+              .map((x, i) => `<div>${i + 1}. ${x.q} (${x.type} — ${x.manualGrade ? "يدوي" : "تلقائي"})</div>`)
+              .join("");
+          };
+
+          document.getElementById("trSaveQuizBtn").onclick = async () => {
+            const title = document.getElementById("trQuizTitle").value.trim();
+            if (!title || !trDraft.length) return;
+            db.settings.manualQuizzes.push({
+              title,
+              durationMinutes: Number(document.getElementById("trQuizDur").value) || 20,
+              attemptsAllowed: Math.max(0, Number(document.getElementById("trQuizAttempts").value)),
+              questions: [...trDraft]
+            });
+            trDraft = [];
+            document.getElementById("trQuizTitle").value = "";
+            document.getElementById("trDraftQs").innerHTML = "";
+            await pushSettings();
+            const m = document.getElementById("trQuizMsg");
+            m.textContent = "تم حفظ الاختبار والأسئلة";
+            m.classList.remove("hidden");
           };
         }
       }
 
+      /* ===================== لوحة المدير (نظام المربعات التفاعلية) ===================== */
       function renderAdminWorkspace() {
         const s = db.settings;
         const sp = s.studentPerms || {};
         const tp = s.teacherPerms || {};
 
+        const tiles = [
+          { key: "moodle", label: "المودل والأمان", desc: "إغلاق المودل للطالب فقط والوضع الآمن" },
+          { key: "perms", label: "صلاحيات الطالب والمدرس", desc: "التحكم الكامل بصلاحيات الأدوار" },
+          { key: "teachers", label: "إضافة المدرسين", desc: "إضافة مدرس وكلمة سر لكل مدرس" },
+          { key: "sections", label: "أقسام الطالب الجديدة", desc: "الجداول والمساقات وكشف الدرجات" },
+          { key: "theme", label: "المظهر وإعادة الضبط", desc: "الألوان والشعارات وإعادة الضبط" },
+          { key: "chapters", label: "الفصول والاختبار اليدوي", desc: "مواعيد ومحاولات وأسئلة الاختبارات" },
+          { key: "grades", label: "الدرجات والطلاب", desc: "تعديل الدرجات والطرد وتصدير PDF" }
+        ];
+
         dom.adminWorkspace.innerHTML = `
           <div class="panel">
             <div class="row-head">
-              <h2>لوحة تحكم المدير وصلاحيات المدرس والطالب</h2>
+              <h2>لوحة تحكم المدير (نظام المربعات التفاعلية)</h2>
               <button id="admSyncCloudBtn" class="btn btn-role-light" type="button">مزامنة من السحابة</button>
             </div>
+            <div class="admin-boxes-grid">
+              ${tiles.map((t) => `
+                <button class="admin-tile-btn ${activeAdminTile === t.key ? "active" : ""}" data-tile="${t.key}" type="button">
+                  <strong>${t.label}</strong>
+                  <span class="muted">${t.desc}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div id="admMsg" class="msg-ok hidden"></div>
+          </div>
 
-            <label class="check-row"><input id="admStudentMoodleClosed" type="checkbox" ${s.studentMoodleClosed ? "checked" : ""} /><span>إغلاق / فتح المودل على الطالب فقط</span></label>
+          <!-- مربع 1: المودل والأمان -->
+          <div id="tile_moodle" class="panel adm-tile-panel ${activeAdminTile === "moodle" ? "" : "hidden"}">
+            <h3>المودل والوضع الآمن</h3>
+            <label class="check-row"><input id="admStudentMoodleClosed" type="checkbox" ${s.studentMoodleClosed ? "checked" : ""} /><span>إغلاق / فتح المودل على الطالب فقط (دون إغلاق المنصة أو المدرس أو المدير)</span></label>
             <label for="admStudentMoodleText">رسالة إغلاق المودل للطالب</label>
             <input id="admStudentMoodleText" type="text" value="${s.studentMoodleText || ""}" />
 
+            <label class="check-row"><input id="admSafeMode" type="checkbox" ${s.safeExamMode !== false ? "checked" : ""} /><span>تفعيل الوضع الآمن أثناء الاختبار (تسليم تلقائي وتسجيل ملاحظة غش عند محاولة لقط شاشة أو خروج)</span></label>
             <label class="check-row"><input id="admSeq" type="checkbox" ${s.sequentialLock ? "checked" : ""} /><span>قفل الانتقال للفصل التالي إلا بعد إنجاز الفصل السابق</span></label>
 
-            <h4>صلاحيات الطالب (بيد المدير)</h4>
+            <button class="btn btn-primary full adm-save-general" type="button">حفظ الإعدادات</button>
+          </div>
+
+          <!-- مربع 2: صلاحيات الطالب والمدرس -->
+          <div id="tile_perms" class="panel adm-tile-panel ${activeAdminTile === "perms" ? "" : "hidden"}">
+            <h3>صلاحيات الطالب والمدرس</h3>
+            <h4>صلاحيات الطالب</h4>
             <label class="check-row"><input id="spLogin" type="checkbox" ${sp.canLogin !== false ? "checked" : ""} /><span>السماح بدخول الطالب</span></label>
             <label class="check-row"><input id="spSum" type="checkbox" ${sp.canViewSummaries !== false ? "checked" : ""} /><span>إتاحة الملخصات</span></label>
             <label class="check-row"><input id="spLec" type="checkbox" ${sp.canViewLectures !== false ? "checked" : ""} /><span>إتاحة المحاضرات</span></label>
             <label class="check-row"><input id="spQuiz" type="checkbox" ${sp.canTakeQuizzes !== false ? "checked" : ""} /><span>إتاحة الاختبارات</span></label>
             <label class="check-row"><input id="spCert" type="checkbox" ${sp.canViewCertificates !== false ? "checked" : ""} /><span>إتاحة الشهادات</span></label>
+            <label class="check-row"><input id="spSched" type="checkbox" ${sp.canViewSchedule !== false ? "checked" : ""} /><span>إتاحة الجدول الدراسي</span></label>
+            <label class="check-row"><input id="spExamSched" type="checkbox" ${sp.canViewExamSchedule !== false ? "checked" : ""} /><span>إتاحة جدول الاختبارات</span></label>
+            <label class="check-row"><input id="spGradeSheet" type="checkbox" ${sp.canViewGradeSheet !== false ? "checked" : ""} /><span>إتاحة كشف الدرجات للطالب</span></label>
+            <label class="check-row"><input id="spCourses" type="checkbox" ${sp.canViewCourses !== false ? "checked" : ""} /><span>إتاحة المساقات المتوفرة حالياً</span></label>
 
-            <h4>صلاحيات المدرس (بيد المدير)</h4>
-            <label class="check-row"><input id="tpPortal" type="checkbox" ${tp.canAccessTeacherPortal !== false ? "checked" : ""} /><span>السماح بدخول المدرس</span></label>
-            <label class="check-row"><input id="tpRecord" type="checkbox" ${tp.canRecordGrades !== false ? "checked" : ""} /><span>السماح للمدرس برصد الدرجات</span></label>
-            <label class="check-row"><input id="tpView" type="checkbox" ${tp.canViewGrades !== false ? "checked" : ""} /><span>السماح للمدرس بعرض النتائج</span></label>
+            <h4>صلاحيات المدرس</h4>
+            <label class="check-row"><input id="tpPortal" type="checkbox" ${tp.canAccessPortal !== false ? "checked" : ""} /><span>السماح بدخول المدرس</span></label>
+            <label class="check-row"><input id="tpRecord" type="checkbox" ${tp.canRecordGrades !== false ? "checked" : ""} /><span>السماح برصد الدرجات</span></label>
+            <label class="check-row"><input id="tpView" type="checkbox" ${tp.canViewGrades !== false ? "checked" : ""} /><span>السماح بعرض كشف الدرجات</span></label>
+            <label class="check-row"><input id="tpAttempts" type="checkbox" ${tp.canSetAttempts !== false ? "checked" : ""} /><span>السماح بفتح الاختبار لمرة واحدة أو عدة مرات</span></label>
+            <label class="check-row"><input id="tpSchedule" type="checkbox" ${tp.canSetSchedule !== false ? "checked" : ""} /><span>السماح بتحديد مواعيد الاختبارات</span></label>
+            <label class="check-row"><input id="tpQuestions" type="checkbox" ${tp.canManageQuestions !== false ? "checked" : ""} /><span>السماح بإضافة الأسئلة وتحديد نوع التصحيح</span></label>
 
-            <div class="grid-2">
-              <div>
-                <label for="admStudentPass">كلمة مرور الطلاب</label>
-                <input id="admStudentPass" type="text" value="${s.studentPass || ""}" />
-              </div>
-              <div>
-                <label for="admTeacherPass">كلمة مرور المدرس</label>
-                <input id="admTeacherPass" type="text" value="${s.teacherPass || ""}" />
-              </div>
-            </div>
-
+            <label for="admStudentPass">كلمة مرور الطلاب</label>
+            <input id="admStudentPass" type="text" value="${s.studentPass || ""}" />
             <div class="grid-3">
               <div><label for="admFail">نسبة الرسوب (%)</label><input id="admFail" type="number" min="0" max="100" value="${s.failPct ?? 60}" /></div>
               <div><label for="admPass">نسبة النجاح (%)</label><input id="admPass" type="number" min="0" max="100" value="${s.passPct ?? 60}" /></div>
               <div><label for="admCert">علامة الشهادة (%)</label><input id="admCert" type="number" min="0" max="100" value="${s.certPct ?? 90}" /></div>
             </div>
 
-            <h4>مظهر البوابة والشعارات</h4>
+            <button class="btn btn-primary full adm-save-general" type="button">حفظ الصلاحيات</button>
+          </div>
+
+          <!-- مربع 3: إضافة المدرسين وكلمة السر لكل مدرس -->
+          <div id="tile_teachers" class="panel adm-tile-panel ${activeAdminTile === "teachers" ? "" : "hidden"}">
+            <h3>إضافة وإدارة المدرسين (ممنوع دخول غير المضافين)</h3>
+            <div class="grid-2">
+              <div><label for="newTeacherName">اسم المدرس</label><input id="newTeacherName" type="text" placeholder="مثال: أ. أحمد محمود" /></div>
+              <div><label for="newTeacherPass">كلمة سر خاصة بالمدرس</label><input id="newTeacherPass" type="text" placeholder="كلمة السر" /></div>
+            </div>
+            <button id="addTeacherBtn" class="btn btn-primary full" type="button">إضافة المدرس</button>
+            <div id="teachersListArea" class="content-area"></div>
+          </div>
+
+          <!-- مربع 4: إدارة أقسام الطالب الجديدة -->
+          <div id="tile_sections" class="panel adm-tile-panel ${activeAdminTile === "sections" ? "" : "hidden"}">
+            <h3>إدارة الجدول الدراسي وجدول الاختبارات والمساقات</h3>
+            <h4>إضافة بند للجدول الدراسي</h4>
+            <div class="grid-2">
+              <div><label for="scDay">اليوم</label><input id="scDay" type="text" placeholder="السبت" /></div>
+              <div><label for="scTime">الوقت</label><input id="scTime" type="text" placeholder="10:00 - 11:30" /></div>
+              <div><label for="scSub">المساق</label><input id="scSub" type="text" placeholder="التربية الخاصة" /></div>
+              <div><label for="scRoom">القاعة</label><input id="scRoom" type="text" placeholder="قاعة 102" /></div>
+            </div>
+            <button id="addStudyRowBtn" class="btn btn-dark full" type="button">إضافة للجدول الدراسي</button>
+            <div id="studyRowsPreview" class="content-area"></div>
+
+            <h4>إضافة موعد لجدول الاختبارات</h4>
+            <div class="grid-3">
+              <div><label for="exTitle">عنوان الاختبار</label><input id="exTitle" type="text" /></div>
+              <div><label for="exDate">الموعد</label><input id="exDate" type="text" /></div>
+              <div><label for="exNote">ملاحظة</label><input id="exNote" type="text" /></div>
+            </div>
+            <button id="addExamRowBtn" class="btn btn-dark full" type="button">إضافة لجدول الاختبارات</button>
+            <div id="examRowsPreview" class="content-area"></div>
+
+            <h4>إضافة مساق متوفر حالياً</h4>
+            <div class="grid-3">
+              <div><label for="coCode">رمز المساق</label><input id="coCode" type="text" /></div>
+              <div><label for="coTitle">اسم المساق</label><input id="coTitle" type="text" /></div>
+              <div><label for="coInst">المدرس</label><input id="coInst" type="text" /></div>
+            </div>
+            <button id="addCourseBtn" class="btn btn-primary full" type="button">إضافة المساق</button>
+            <div id="coursesPreview" class="content-area"></div>
+          </div>
+
+          <!-- مربع 5: المظهر وإعادة الضبط -->
+          <div id="tile_theme" class="panel adm-tile-panel ${activeAdminTile === "theme" ? "" : "hidden"}">
+            <h3>المظهر والألوان وإعادة الضبط</h3>
             <label for="admTitle">اسم المنصة</label>
             <input id="admTitle" type="text" value="${s.siteTitle || ""}" />
             <label for="admAnn">الإعلان</label>
             <input id="admAnn" type="text" value="${s.announcement || ""}" />
-
             <div class="grid-2">
               <div><label for="admPCol">اللون الرئيسي</label><input id="admPCol" type="color" value="${s.primaryColor || "#0f4c81"}" /></div>
               <div><label for="admSCol">اللون الثانوي</label><input id="admSCol" type="color" value="${s.secondaryColor || "#0f766e"}" /></div>
             </div>
-
             <label for="admBg">رابط صورة الخلفية</label>
             <input id="admBg" type="text" value="${s.bgUrl || ""}" />
             <label for="admLogoR">رابط الشعار الأيمن</label>
             <input id="admLogoR" type="text" value="${s.logoRightUrl || ""}" />
             <label for="admLogoL">رابط الشعار الأيسر</label>
             <input id="admLogoL" type="text" value="${s.logoLeftUrl || ""}" />
-
             <div class="row-head" style="margin-top: 14px;">
-              <button id="admSaveMainBtn" class="btn btn-primary" type="button">حفظ إعدادات وصلاحيات المدير</button>
-              <button id="admResetDefaultsBtn" class="btn btn-dark" type="button">إعادة ضبط الإعدادات والألوان الرئيسية</button>
+              <button class="btn btn-primary adm-save-general" type="button">حفظ المظهر</button>
+              <button id="admResetDefaultsBtn" class="btn btn-danger" type="button">إعادة ضبط الإعدادات والألوان الرئيسية</button>
             </div>
-            <div id="admMsg" class="msg-ok hidden"></div>
           </div>
 
-          <div class="panel">
-            <h3>إعدادات الفصل والمحاضرة والاختبار اليدوي والطرد والدرجات</h3>
+          <!-- مربع 6: إعدادات الفصول والاختبار اليدوي -->
+          <div id="tile_chapters" class="panel adm-tile-panel ${activeAdminTile === "chapters" ? "" : "hidden"}">
+            <h3>إعدادات الفصول والمحاضرات والاختبار اليدوي</h3>
             <label for="admChSel">اختر الفصل</label>
             <select id="admChSel" class="select full-select">
               ${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}">الفصل ${n}</option>`).join("")}
             </select>
-
-            <label for="admOpen">وقت فتح الاختبار</label>
-            <input id="admOpen" type="datetime-local" />
-            <label for="admClose">وقت إغلاق الاختبار</label>
-            <input id="admClose" type="datetime-local" />
-            <label for="admDur">المدة (بالدقائق)</label>
-            <input id="admDur" type="number" min="1" max="300" value="20" />
-
-            <label class="check-row"><input id="admOnce" type="checkbox" /><span>فتح الاختبار لمرة واحدة فقط</span></label>
-            <label class="check-row"><input id="admShowSc" type="checkbox" /><span>إظهار النتيجة للطالب</span></label>
-            <label class="check-row"><input id="admShowCo" type="checkbox" /><span>إظهار التصحيح للطالب</span></label>
-
+            <div class="grid-2">
+              <div><label for="admOpen">وقت فتح الاختبار</label><input id="admOpen" type="datetime-local" /></div>
+              <div><label for="admClose">وقت إغلاق الاختبار</label><input id="admClose" type="datetime-local" /></div>
+            </div>
+            <div class="grid-3">
+              <div><label for="admDur">المدة (دقائق)</label><input id="admDur" type="number" min="1" max="300" value="20" /></div>
+              <div><label for="admAttempts">عدد المحاولات (0=غير محدود)</label><input id="admAttempts" type="number" min="0" max="50" value="1" /></div>
+              <div>
+                <label for="admGradeMode">نوع التصحيح</label>
+                <select id="admGradeMode" class="select full-select">
+                  <option value="auto">تلقائي</option>
+                  <option value="manual">يدوي</option>
+                </select>
+              </div>
+            </div>
             <label for="admLecTitle">عنوان المحاضرة</label>
             <input id="admLecTitle" type="text" />
             <label for="admLecLink">رابط المحاضرة</label>
             <input id="admLecLink" type="text" />
             <label for="admLecBody">شرح المحاضرة</label>
             <input id="admLecBody" type="text" />
-
-            <button id="admToggleLecBtn" class="btn btn-dark full" type="button">إخفاء / إظهار المحاضرة لدى الطلاب</button>
-            <button id="admSaveChBtn" class="btn btn-primary full" type="button">حفظ إعدادات الفصل</button>
+            <div class="row-head" style="margin-top: 12px;">
+              <button id="admToggleLecBtn" class="btn btn-dark" type="button">إخفاء / إظهار المحاضرة</button>
+              <button id="admSaveChBtn" class="btn btn-primary" type="button">حفظ إعدادات الفصل</button>
+            </div>
 
             <h4>إضافة اختبار يدوي</h4>
             <label for="mQuizTitle">عنوان الاختبار اليدوي</label>
             <input id="mQuizTitle" type="text" />
-            <label for="mQuizDur">مدة الاختبار اليدوي (دقائق)</label>
-            <input id="mQuizDur" type="number" min="1" max="300" value="15" />
+            <div class="grid-3">
+              <div><label for="mQuizDur">المدة (دقائق)</label><input id="mQuizDur" type="number" min="1" max="300" value="15" /></div>
+              <div><label for="mQuizAtt">المحاولات (0=غير محدود)</label><input id="mQuizAtt" type="number" min="0" max="50" value="1" /></div>
+              <div>
+                <label for="mQuizGrade">تصحيح الاختبار</label>
+                <select id="mQuizGrade" class="select full-select">
+                  <option value="auto">تلقائي</option>
+                  <option value="manual">يدوي</option>
+                </select>
+              </div>
+            </div>
             <label for="mQText">نص السؤال</label>
             <input id="mQText" type="text" />
             <label for="mQType">نوع السؤال</label>
             <select id="mQType" class="select full-select">
-              <option value="tf">صح وخطأ</option>
               <option value="mcq">اختيار من متعدد</option>
+              <option value="tf">صح وخطأ</option>
+              <option value="fill">أكمل</option>
+              <option value="essay">مقالي</option>
             </select>
-            <div id="mTfBox">
+            <div id="mMcqBox">
+              <label for="mMcqOpts">الخيارات مفصولة بـ |</label>
+              <input id="mMcqOpts" type="text" />
+              <label for="mMcqIdx">رقم الخيار الصحيح (يبدأ من 1)</label>
+              <input id="mMcqIdx" type="number" min="1" value="1" />
+            </div>
+            <div id="mTfBox" class="hidden">
               <label for="mTfAns">الإجابة الصحيحة</label>
               <select id="mTfAns" class="select full-select">
                 <option value="true">صح</option>
                 <option value="false">خطأ</option>
               </select>
             </div>
-            <div id="mMcqBox" class="hidden">
-              <label for="mMcqOpts">الخيارات مفصولة بـ |</label>
-              <input id="mMcqOpts" type="text" />
-              <label for="mMcqIdx">رقم الخيار الصحيح (يبدأ من 1)</label>
-              <input id="mMcqIdx" type="number" min="1" value="1" />
+            <div id="mFillBox" class="hidden">
+              <label for="mFillAns">الإجابة الصحيحة (أكمل)</label>
+              <input id="mFillAns" type="text" />
             </div>
             <button id="mAddQBtn" class="btn btn-dark full" type="button">إضافة سؤال</button>
             <div id="mDraftList" class="content-area"></div>
             <button id="mSaveQuizBtn" class="btn btn-primary full" type="button">حفظ الاختبار اليدوي</button>
+          </div>
 
-            <h4>إدارة الطلاب وتعديل الدرجات ومحو السجل</h4>
+          <!-- مربع 7: الدرجات والطلاب -->
+          <div id="tile_grades" class="panel adm-tile-panel ${activeAdminTile === "grades" ? "" : "hidden"}">
+            <h3>إدارة الطلاب والدرجات</h3>
             <label for="admTargetStudent">اختر الطالب</label>
             <select id="admTargetStudent" class="select full-select">
               ${[...new Set(db.results.map((r) => r.studentName).filter(Boolean))]
@@ -1457,39 +1833,17 @@
             </select>
             <label for="admNewPct">الدرجة الجديدة لآخر نتيجة للطالب (%)</label>
             <input id="admNewPct" type="number" min="0" max="100" />
-            <div class="row-head">
+            <div class="row-head" style="margin-top: 10px;">
               <button id="admEditPctBtn" class="btn btn-primary" type="button">تعديل الدرجة</button>
               <button id="admKickBtn" class="btn btn-danger" type="button">طرد الطالب</button>
               <button id="admWipeBtn" class="btn btn-dark" type="button">محو سجل الدرجات</button>
             </div>
           </div>
 
-          ${buildGradesTableHTML("سجل درجات الطلاب (المدير)", db.results)}
+          <div id="admGradesSection">
+            ${buildGradesTableHTML("كشف درجات الطلاب الموحد (المدير)", db.results, true)}
+          </div>
         `;
-
-        bindPdfExportButtons(dom.adminWorkspace);
-
-        document.getElementById("admSyncCloudBtn").onclick = async () => {
-          await pullCloudOnce();
-          renderAdminWorkspace();
-        };
-
-        const loadCh = () => {
-          const chId = Number(document.getElementById("admChSel").value || 1);
-          const c = db.settings.chapters[chId] || defaultChaptersCfg()[chId];
-          document.getElementById("admOpen").value = c.openAt || "";
-          document.getElementById("admClose").value = c.closeAt || "";
-          document.getElementById("admDur").value = c.durationMinutes || 20;
-          document.getElementById("admOnce").checked = Boolean(c.singleAttempt);
-          document.getElementById("admShowSc").checked = c.showScore !== false;
-          document.getElementById("admShowCo").checked = c.showCorrection !== false;
-          document.getElementById("admLecTitle").value = c.lectureTitle || "";
-          document.getElementById("admLecLink").value = c.lectureLink || "";
-          document.getElementById("admLecBody").value = c.lectureBody || "";
-        };
-
-        loadCh();
-        document.getElementById("admChSel").onchange = loadCh;
 
         const notify = (txt) => {
           const el = document.getElementById("admMsg");
@@ -1497,152 +1851,325 @@
           el.classList.remove("hidden");
         };
 
-        document.getElementById("admSaveMainBtn").onclick = async () => {
-          db.settings.studentMoodleClosed = document.getElementById("admStudentMoodleClosed").checked;
-          db.settings.studentMoodleText =
-            document.getElementById("admStudentMoodleText").value.trim() || DEFAULT_DB.settings.studentMoodleText;
-          db.settings.sequentialLock = document.getElementById("admSeq").checked;
-          db.settings.studentPerms = {
-            canLogin: document.getElementById("spLogin").checked,
-            canViewSummaries: document.getElementById("spSum").checked,
-            canViewLectures: document.getElementById("spLec").checked,
-            canTakeQuizzes: document.getElementById("spQuiz").checked,
-            canViewCertificates: document.getElementById("spCert").checked
-          };
-          db.settings.teacherPerms = {
-            canAccessTeacherPortal: document.getElementById("tpPortal").checked,
-            canRecordGrades: document.getElementById("tpRecord").checked,
-            canViewGrades: document.getElementById("tpView").checked
-          };
-          db.settings.studentPass = document.getElementById("admStudentPass").value;
-          db.settings.teacherPass = document.getElementById("admTeacherPass").value;
-          db.settings.failPct = Number(document.getElementById("admFail").value);
-          db.settings.passPct = Number(document.getElementById("admPass").value);
-          db.settings.certPct = Number(document.getElementById("admCert").value);
-          db.settings.siteTitle = document.getElementById("admTitle").value.trim() || DEFAULT_DB.settings.siteTitle;
-          db.settings.announcement = document.getElementById("admAnn").value.trim() || DEFAULT_DB.settings.announcement;
-          db.settings.primaryColor = document.getElementById("admPCol").value;
-          db.settings.secondaryColor = document.getElementById("admSCol").value;
-          db.settings.bgUrl = document.getElementById("admBg").value.trim();
-          db.settings.logoRightUrl = document.getElementById("admLogoR").value.trim();
-          db.settings.logoLeftUrl = document.getElementById("admLogoL").value.trim();
-          await pushSettings();
-          applyTheme();
-          notify("تم الحفظ");
+        const refreshAdminGrades = () => {
+          document.getElementById("admGradesSection").innerHTML = buildGradesTableHTML("كشف درجات الطلاب الموحد (المدير)", db.results, true);
+          bindPdfAndGrading(dom.adminWorkspace, true, refreshAdminGrades);
         };
 
-        document.getElementById("admResetDefaultsBtn").onclick = async () => {
-          db.settings = {
-            ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
-            chapters: db.settings.chapters || defaultChaptersCfg(),
-            manualQuizzes: db.settings.manualQuizzes || [],
-            kickedStudents: db.settings.kickedStudents || [],
-            lastStudentEntry: db.settings.lastStudentEntry || null
+        bindPdfAndGrading(dom.adminWorkspace, true, refreshAdminGrades);
+
+        dom.adminWorkspace.querySelectorAll(".admin-tile-btn").forEach((btn) => {
+          btn.onclick = () => {
+            activeAdminTile = btn.dataset.tile;
+            renderAdminWorkspace();
           };
-          await pushSettings();
-          applyTheme();
+        });
+
+        document.getElementById("admSyncCloudBtn").onclick = async () => {
+          await pullCloudOnce();
           renderAdminWorkspace();
-          notify("تمت إعادة ضبط الإعدادات والألوان الرئيسية");
+          notify("تمت المزامنة من السحابة");
         };
 
-        document.getElementById("admToggleLecBtn").onclick = async () => {
-          const chId = Number(document.getElementById("admChSel").value || 1);
-          const c = db.settings.chapters[chId] || defaultChaptersCfg()[chId];
-          c.lectureVisible = !c.lectureVisible;
-          db.settings.chapters[chId] = c;
-          await pushSettings();
-          notify(c.lectureVisible ? "المحاضرة ظاهرة للطلاب" : "المحاضرة مخفية لدى الطلاب");
-        };
-
-        document.getElementById("admSaveChBtn").onclick = async () => {
-          const chId = Number(document.getElementById("admChSel").value || 1);
-          const prev = db.settings.chapters[chId] || defaultChaptersCfg()[chId];
-          db.settings.chapters[chId] = {
-            ...prev,
-            openAt: document.getElementById("admOpen").value,
-            closeAt: document.getElementById("admClose").value,
-            durationMinutes: Number(document.getElementById("admDur").value) || 20,
-            singleAttempt: document.getElementById("admOnce").checked,
-            showScore: document.getElementById("admShowSc").checked,
-            showCorrection: document.getElementById("admShowCo").checked,
-            lectureTitle: document.getElementById("admLecTitle").value.trim(),
-            lectureLink: document.getElementById("admLecLink").value.trim(),
-            lectureBody: document.getElementById("admLecBody").value.trim()
-          };
-          await pushSettings();
-          notify("تم حفظ إعدادات الفصل");
-        };
-
-        document.getElementById("mQType").onchange = () => {
-          const isMcq = document.getElementById("mQType").value === "mcq";
-          document.getElementById("mTfBox").classList.toggle("hidden", isMcq);
-          document.getElementById("mMcqBox").classList.toggle("hidden", !isMcq);
-        };
-
-        document.getElementById("mAddQBtn").onclick = () => {
-          const qText = document.getElementById("mQText").value.trim();
-          if (!qText) return;
-          if (document.getElementById("mQType").value === "tf") {
-            draftQs.push({ type: "tf", q: qText, answer: document.getElementById("mTfAns").value === "true" });
-          } else {
-            const opts = document.getElementById("mMcqOpts").value.split("|").map((x) => x.trim()).filter(Boolean);
-            const ans = Math.max(0, Number(document.getElementById("mMcqIdx").value || 1) - 1);
-            if (opts.length < 2) return;
-            draftQs.push({ type: "mcq", q: qText, options: opts, answer: Math.min(ans, opts.length - 1) });
+        const collectGeneralSettings = () => {
+          if (document.getElementById("admStudentMoodleClosed")) {
+            s.studentMoodleClosed = document.getElementById("admStudentMoodleClosed").checked;
+            s.studentMoodleText = document.getElementById("admStudentMoodleText").value.trim() || DEFAULT_DB.settings.studentMoodleText;
+            s.safeExamMode = document.getElementById("admSafeMode").checked;
+            s.sequentialLock = document.getElementById("admSeq").checked;
           }
-          document.getElementById("mQText").value = "";
-          document.getElementById("mMcqOpts").value = "";
-          document.getElementById("mDraftList").innerHTML = draftQs.map((x, i) => `<div>${i + 1}. ${x.q}</div>`).join("");
+          if (document.getElementById("spLogin")) {
+            s.studentPerms = {
+              canLogin: document.getElementById("spLogin").checked,
+              canViewSummaries: document.getElementById("spSum").checked,
+              canViewLectures: document.getElementById("spLec").checked,
+              canTakeQuizzes: document.getElementById("spQuiz").checked,
+              canViewCertificates: document.getElementById("spCert").checked,
+              canViewSchedule: document.getElementById("spSched").checked,
+              canViewExamSchedule: document.getElementById("spExamSched").checked,
+              canViewGradeSheet: document.getElementById("spGradeSheet").checked,
+              canViewCourses: document.getElementById("spCourses").checked
+            };
+            s.teacherPerms = {
+              canAccessPortal: document.getElementById("tpPortal").checked,
+              canRecordGrades: document.getElementById("tpRecord").checked,
+              canViewGrades: document.getElementById("tpView").checked,
+              canSetAttempts: document.getElementById("tpAttempts").checked,
+              canSetSchedule: document.getElementById("tpSchedule").checked,
+              canManageQuestions: document.getElementById("tpQuestions").checked
+            };
+            s.studentPass = document.getElementById("admStudentPass").value;
+            s.failPct = Number(document.getElementById("admFail").value);
+            s.passPct = Number(document.getElementById("admPass").value);
+            s.certPct = Number(document.getElementById("admCert").value);
+          }
+          if (document.getElementById("admTitle")) {
+            s.siteTitle = document.getElementById("admTitle").value.trim() || DEFAULT_DB.settings.siteTitle;
+            s.announcement = document.getElementById("admAnn").value.trim() || DEFAULT_DB.settings.announcement;
+            s.primaryColor = document.getElementById("admPCol").value;
+            s.secondaryColor = document.getElementById("admSCol").value;
+            s.bgUrl = document.getElementById("admBg").value.trim();
+            s.logoRightUrl = document.getElementById("admLogoR").value.trim();
+            s.logoLeftUrl = document.getElementById("admLogoL").value.trim();
+          }
         };
 
-        document.getElementById("mSaveQuizBtn").onclick = async () => {
-          const title = document.getElementById("mQuizTitle").value.trim();
-          if (!title || !draftQs.length) return;
-          db.settings.manualQuizzes.push({
-            title,
-            durationMinutes: Number(document.getElementById("mQuizDur").value) || 15,
-            questions: [...draftQs]
+        dom.adminWorkspace.querySelectorAll(".adm-save-general").forEach((btn) => {
+          btn.onclick = async () => {
+            collectGeneralSettings();
+            await pushSettings();
+            applyTheme();
+            notify("تم حفظ الإعدادات بنجاح");
+          };
+        });
+
+        const resetBtn = document.getElementById("admResetDefaultsBtn");
+        if (resetBtn) {
+          resetBtn.onclick = async () => {
+            const keepTeachers = s.teachers;
+            const keepChapters = s.chapters;
+            const keepManual = s.manualQuizzes;
+            const keepKicked = s.kickedStudents;
+            db.settings = {
+              ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
+              teachers: keepTeachers,
+              chapters: keepChapters,
+              manualQuizzes: keepManual,
+              kickedStudents: keepKicked
+            };
+            await pushSettings();
+            applyTheme();
+            renderAdminWorkspace();
+            notify("تمت إعادة ضبط الإعدادات والألوان الرئيسية");
+          };
+        }
+
+        const renderTeachersList = () => {
+          const area = document.getElementById("teachersListArea");
+          if (!area) return;
+          const list = s.teachers || [];
+          area.innerHTML = list.length
+            ? list.map((t, idx) => `
+                <div class="row-head list-row-item">
+                  <div><strong>${t.name}</strong> — <span class="muted">كلمة السر: ${t.pass}</span></div>
+                  <button class="btn btn-danger del-teacher-btn" data-idx="${idx}" type="button">حذف</button>
+                </div>
+              `).join("")
+            : `<p class="muted">لا يوجد مدرسون</p>`;
+
+          area.querySelectorAll(".del-teacher-btn").forEach((b) => {
+            b.onclick = async () => {
+              s.teachers.splice(Number(b.dataset.idx), 1);
+              await pushSettings();
+              populateTeacherSelect();
+              renderTeachersList();
+              notify("تم حذف المدرس");
+            };
           });
-          draftQs = [];
-          document.getElementById("mQuizTitle").value = "";
-          document.getElementById("mDraftList").innerHTML = "";
-          await pushSettings();
-          notify("تم حفظ الاختبار اليدوي");
         };
 
-        document.getElementById("admEditPctBtn").onclick = async () => {
-          const stName = document.getElementById("admTargetStudent").value;
-          const pct = Math.max(0, Math.min(100, Number(document.getElementById("admNewPct").value)));
-          const idx = db.results.findIndex((r) => r.studentName === stName);
-          if (idx === -1 || Number.isNaN(pct)) return;
-          db.results[idx].pct = pct;
-          db.results[idx].rating = rateScore(pct);
-          db.results[idx].hasCert =
-            (db.settings.studentPerms && db.settings.studentPerms.canViewCertificates !== false) &&
-            pct >= Number(db.settings.certPct ?? 90);
-          await pushResults();
-          renderAdminWorkspace();
-          notify("تم تعديل الدرجة");
-        };
+        const addTeacherBtn = document.getElementById("addTeacherBtn");
+        if (addTeacherBtn) {
+          renderTeachersList();
+          addTeacherBtn.onclick = async () => {
+            const name = document.getElementById("newTeacherName").value.trim();
+            const pass = document.getElementById("newTeacherPass").value.trim();
+            if (!name || !pass) return;
+            s.teachers.push({ name, pass });
+            document.getElementById("newTeacherName").value = "";
+            document.getElementById("newTeacherPass").value = "";
+            await pushSettings();
+            populateTeacherSelect();
+            renderTeachersList();
+            notify("تمت إضافة المدرس وكلمة السر الخاصة به");
+          };
+        }
 
-        document.getElementById("admKickBtn").onclick = async () => {
-          const stName = document.getElementById("admTargetStudent").value;
-          if (!stName) return;
-          if (!db.settings.kickedStudents.includes(stName)) db.settings.kickedStudents.push(stName);
-          await pushSettings();
-          notify(`تم طرد ${stName}`);
-        };
+        if (document.getElementById("addStudyRowBtn")) {
+          const drawLists = () => {
+            document.getElementById("studyRowsPreview").innerHTML = (s.studySchedule || [])
+              .map((r, i) => `<div class="row-head list-row-item"><span>${r.day} | ${r.time} | ${r.subject} | ${r.room}</span><button class="btn btn-danger del-sc" data-i="${i}" type="button">حذف</button></div>`)
+              .join("");
+            document.getElementById("examRowsPreview").innerHTML = (s.examSchedule || [])
+              .map((r, i) => `<div class="row-head list-row-item"><span>${r.examTitle} | ${r.dateTime} | ${r.notes || ""}</span><button class="btn btn-danger del-ex" data-i="${i}" type="button">حذف</button></div>`)
+              .join("");
+            document.getElementById("coursesPreview").innerHTML = (s.availableCourses || [])
+              .map((r, i) => `<div class="row-head list-row-item"><span>${r.code} | ${r.title} | ${r.instructor}</span><button class="btn btn-danger del-co" data-i="${i}" type="button">حذف</button></div>`)
+              .join("");
 
-        document.getElementById("admWipeBtn").onclick = async () => {
-          db.results = [];
-          await pushResults();
-          renderAdminWorkspace();
-          notify("تم محو سجل الدرجات");
-        };
+            document.querySelectorAll(".del-sc").forEach((b) => {
+              b.onclick = async () => { s.studySchedule.splice(Number(b.dataset.i), 1); await pushSettings(); drawLists(); };
+            });
+            document.querySelectorAll(".del-ex").forEach((b) => {
+              b.onclick = async () => { s.examSchedule.splice(Number(b.dataset.i), 1); await pushSettings(); drawLists(); };
+            });
+            document.querySelectorAll(".del-co").forEach((b) => {
+              b.onclick = async () => { s.availableCourses.splice(Number(b.dataset.i), 1); await pushSettings(); drawLists(); };
+            });
+          };
+          drawLists();
+
+          document.getElementById("addStudyRowBtn").onclick = async () => {
+            const day = document.getElementById("scDay").value.trim();
+            const time = document.getElementById("scTime").value.trim();
+            const subject = document.getElementById("scSub").value.trim();
+            const room = document.getElementById("scRoom").value.trim();
+            if (!day || !subject) return;
+            s.studySchedule.push({ day, time, subject, room });
+            await pushSettings();
+            drawLists();
+            notify("تمت الإضافة للجدول الدراسي");
+          };
+
+          document.getElementById("addExamRowBtn").onclick = async () => {
+            const examTitle = document.getElementById("exTitle").value.trim();
+            const dateTime = document.getElementById("exDate").value.trim();
+            const notes = document.getElementById("exNote").value.trim();
+            if (!examTitle || !dateTime) return;
+            s.examSchedule.push({ examTitle, dateTime, notes });
+            await pushSettings();
+            drawLists();
+            notify("تمت الإضافة لجدول الاختبارات");
+          };
+
+          document.getElementById("addCourseBtn").onclick = async () => {
+            const code = document.getElementById("coCode").value.trim();
+            const title = document.getElementById("coTitle").value.trim();
+            const instructor = document.getElementById("coInst").value.trim() || "أ. محمد حمد";
+            if (!code || !title) return;
+            s.availableCourses.push({ code, title, instructor, status: "متاح حالياً" });
+            await pushSettings();
+            drawLists();
+            notify("تمت إضافة المساق");
+          };
+        }
+
+        if (document.getElementById("admChSel")) {
+          const loadCh = () => {
+            const chId = Number(document.getElementById("admChSel").value || 1);
+            const c = s.chapters[chId] || defaultChaptersCfg()[chId];
+            document.getElementById("admOpen").value = c.openAt || "";
+            document.getElementById("admClose").value = c.closeAt || "";
+            document.getElementById("admDur").value = c.durationMinutes || 20;
+            document.getElementById("admAttempts").value = c.attemptsAllowed ?? 1;
+            document.getElementById("admGradeMode").value = c.gradingMode || "auto";
+            document.getElementById("admLecTitle").value = c.lectureTitle || "";
+            document.getElementById("admLecLink").value = c.lectureLink || "";
+            document.getElementById("admLecBody").value = c.lectureBody || "";
+          };
+          loadCh();
+          document.getElementById("admChSel").onchange = loadCh;
+
+          document.getElementById("admToggleLecBtn").onclick = async () => {
+            const chId = Number(document.getElementById("admChSel").value || 1);
+            const c = s.chapters[chId] || defaultChaptersCfg()[chId];
+            c.lectureVisible = !c.lectureVisible;
+            s.chapters[chId] = c;
+            await pushSettings();
+            notify(c.lectureVisible ? "المحاضرة ظاهرة للطلاب" : "المحاضرة مخفية لدى الطلاب");
+          };
+
+          document.getElementById("admSaveChBtn").onclick = async () => {
+            const chId = Number(document.getElementById("admChSel").value || 1);
+            const prev = s.chapters[chId] || defaultChaptersCfg()[chId];
+            s.chapters[chId] = {
+              ...prev,
+              openAt: document.getElementById("admOpen").value,
+              closeAt: document.getElementById("admClose").value,
+              durationMinutes: Number(document.getElementById("admDur").value) || 20,
+              attemptsAllowed: Math.max(0, Number(document.getElementById("admAttempts").value)),
+              gradingMode: document.getElementById("admGradeMode").value,
+              lectureTitle: document.getElementById("admLecTitle").value.trim(),
+              lectureLink: document.getElementById("admLecLink").value.trim(),
+              lectureBody: document.getElementById("admLecBody").value.trim()
+            };
+            await pushSettings();
+            notify("تم حفظ إعدادات الفصل");
+          };
+
+          const mQType = document.getElementById("mQType");
+          mQType.onchange = () => {
+            const t = mQType.value;
+            document.getElementById("mMcqBox").classList.toggle("hidden", t !== "mcq");
+            document.getElementById("mTfBox").classList.toggle("hidden", t !== "tf");
+            document.getElementById("mFillBox").classList.toggle("hidden", t !== "fill");
+          };
+
+          document.getElementById("mAddQBtn").onclick = () => {
+            const qText = document.getElementById("mQText").value.trim();
+            if (!qText) return;
+            const t = mQType.value;
+            const manualGrade = document.getElementById("mQuizGrade").value === "manual" || t === "essay";
+            if (t === "mcq") {
+              const opts = document.getElementById("mMcqOpts").value.split("|").map((x) => x.trim()).filter(Boolean);
+              const ans = Math.max(0, Math.min(opts.length - 1, Number(document.getElementById("mMcqIdx").value || 1) - 1));
+              if (opts.length < 2) return;
+              draftQs.push({ type: "mcq", q: qText, options: opts, answer: ans, manualGrade });
+            } else if (t === "tf") {
+              draftQs.push({ type: "tf", q: qText, answer: document.getElementById("mTfAns").value === "true", manualGrade });
+            } else if (t === "fill") {
+              draftQs.push({ type: "fill", q: qText, answer: document.getElementById("mFillAns").value.trim(), manualGrade });
+            } else {
+              draftQs.push({ type: "essay", q: qText, answer: "", manualGrade: true });
+            }
+            document.getElementById("mQText").value = "";
+            document.getElementById("mMcqOpts").value = "";
+            document.getElementById("mFillAns").value = "";
+            document.getElementById("mDraftList").innerHTML = draftQs.map((x, i) => `<div>${i + 1}. ${x.q} (${x.type})</div>`).join("");
+          };
+
+          document.getElementById("mSaveQuizBtn").onclick = async () => {
+            const title = document.getElementById("mQuizTitle").value.trim();
+            if (!title || !draftQs.length) return;
+            s.manualQuizzes.push({
+              title,
+              durationMinutes: Number(document.getElementById("mQuizDur").value) || 15,
+              attemptsAllowed: Math.max(0, Number(document.getElementById("mQuizAtt").value)),
+              gradingMode: document.getElementById("mQuizGrade").value,
+              questions: [...draftQs]
+            });
+            draftQs = [];
+            document.getElementById("mQuizTitle").value = "";
+            document.getElementById("mDraftList").innerHTML = "";
+            await pushSettings();
+            notify("تم حفظ الاختبار اليدوي");
+          };
+        }
+
+        if (document.getElementById("admEditPctBtn")) {
+          document.getElementById("admEditPctBtn").onclick = async () => {
+            const stName = document.getElementById("admTargetStudent").value;
+            const pct = Math.max(0, Math.min(100, Number(document.getElementById("admNewPct").value)));
+            const idx = db.results.findIndex((r) => r.studentName === stName);
+            if (idx === -1 || Number.isNaN(pct)) return;
+            db.results[idx].pct = pct;
+            db.results[idx].rating = rateScore(pct);
+            db.results[idx].hasCert = (s.studentPerms && s.studentPerms.canViewCertificates !== false) && pct >= Number(s.certPct ?? 90);
+            await pushResults();
+            refreshAdminGrades();
+            notify("تم تعديل الدرجة");
+          };
+
+          document.getElementById("admKickBtn").onclick = async () => {
+            const stName = document.getElementById("admTargetStudent").value;
+            if (!stName) return;
+            if (!s.kickedStudents.includes(stName)) s.kickedStudents.push(stName);
+            await pushSettings();
+            notify(`تم طرد ${stName}`);
+          };
+
+          document.getElementById("admWipeBtn").onclick = async () => {
+            db.results = [];
+            await pushResults();
+            refreshAdminGrades();
+            notify("تم محو سجل الدرجات");
+          };
+        }
       }
 
       function renderAll() {
         applyTheme();
+        populateTeacherSelect();
         dom.portalGateSection.classList.add("hidden");
         dom.studentWorkspace.classList.add("hidden");
         dom.teacherWorkspace.classList.add("hidden");
@@ -1670,31 +2197,41 @@
       document.addEventListener("DOMContentLoaded", async () => {
         document.querySelectorAll("[id]").forEach((node) => { dom[node.id] = node; });
         loadLocal();
+        populateTeacherSelect();
 
         dom.chooseAdminBtn.onclick = () => switchGateRole("admin");
-        dom.chooseTeacherBtn.onclick = () => switchGateRole("teacher");
+        dom.chooseTeacherBtn.onclick = () => {
+          populateTeacherSelect();
+          switchGateRole("teacher");
+        };
         dom.chooseStudentBtn.onclick = () => switchGateRole("student");
 
         dom.studentLoginForm.onsubmit = async (e) => {
           e.preventDefault();
           await pullCloudOnce();
           if (db.settings.studentPerms && db.settings.studentPerms.canLogin === false) {
-            dom.gateError.textContent = "دخول الطلاب متوقف حالياً.";
+            dom.gateError.textContent = "دخول الطلاب متوقف حالياً من المدير.";
             dom.gateError.classList.remove("hidden");
             return;
           }
           const name = dom.studentQuadName.value.trim();
+          const uniId = dom.studentUniId.value.trim();
+          if (!uniId) {
+            dom.gateError.textContent = "الرقم الجامعي إجباري للدخول.";
+            dom.gateError.classList.remove("hidden");
+            return;
+          }
           if (db.settings.kickedStudents.includes(name)) {
             dom.gateError.textContent = "تم استبعاد الحساب.";
             dom.gateError.classList.remove("hidden");
             return;
           }
           if (dom.studentPassword.value !== String(db.settings.studentPass)) {
-            dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
+            dom.gateError.textContent = "كلمة المرور غير صحيحة.";
             dom.gateError.classList.remove("hidden");
             return;
           }
-          db.session = { role: "student", name, uniId: dom.studentUniId.value.trim() };
+          db.session = { role: "student", name, uniId };
           saveLocal();
           renderAll();
         };
@@ -1702,17 +2239,26 @@
         dom.teacherLoginForm.onsubmit = async (e) => {
           e.preventDefault();
           await pullCloudOnce();
-          if (db.settings.teacherPerms && db.settings.teacherPerms.canAccessTeacherPortal === false) {
-            dom.gateError.textContent = "دخول المدرس متوقف حالياً.";
+          populateTeacherSelect();
+          if (db.settings.teacherPerms && db.settings.teacherPerms.canAccessPortal === false) {
+            dom.gateError.textContent = "دخول المدرس متوقف بقرار المدير.";
             dom.gateError.classList.remove("hidden");
             return;
           }
-          if (dom.teacherPassword.value !== String(db.settings.teacherPass)) {
-            dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
+          const idx = Number(dom.teacherSelect.value);
+          const list = db.settings.teachers || [];
+          const chosenTeacher = list[idx];
+          if (!chosenTeacher) {
+            dom.gateError.textContent = "لا يوجد مدرس مضاف بهذا الاسم.";
             dom.gateError.classList.remove("hidden");
             return;
           }
-          db.session = { role: "teacher", name: dom.teacherNameInput.value.trim() || "المدرس" };
+          if (dom.teacherPassword.value !== String(chosenTeacher.pass)) {
+            dom.gateError.textContent = "كلمة السر الخاصة بالمدرس غير صحيحة.";
+            dom.gateError.classList.remove("hidden");
+            return;
+          }
+          db.session = { role: "teacher", name: chosenTeacher.name };
           saveLocal();
           renderAll();
         };
@@ -1721,7 +2267,7 @@
           e.preventDefault();
           await pullCloudOnce();
           if (dom.adminPassword.value !== ADMIN_PASSCODE) {
-            dom.gateError.textContent = "بيانات الدخول غير صحيحة.";
+            dom.gateError.textContent = "كلمة مرور المدير غير صحيحة.";
             dom.gateError.classList.remove("hidden");
             return;
           }
@@ -1731,7 +2277,7 @@
         };
 
         dom.logoutBtn.onclick = () => {
-          stopQuizTimer();
+          window.QuizEngine.stopTimer(document.getElementById("stTimer"));
           db.session = null;
           saveLocal();
           renderAll();
