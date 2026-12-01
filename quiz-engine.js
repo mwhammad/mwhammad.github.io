@@ -6,6 +6,7 @@ window.QuizEngine = (function () {
   let currentSubmitCallback = null;
   let currentBadgeEl = null;
   let currentSafeEnabled = true;
+  let isHandlingCheatOrExit = false;
 
   const CHAPTER_QUIZZES = {
     1: [
@@ -30,7 +31,7 @@ window.QuizEngine = (function () {
       { type: "mcq", q: "من خصائص الموهوبين:", options: ["سرعة التعلم وحب الاستطلاع والابتكار", "الجمود الفكري", "تجنب التفكير"], answer: 0, manualGrade: false },
       { type: "mcq", q: "من أساليب اكتشاف الموهوبين:", options: ["المقاييس المقننة والملاحظة والترشيحات", "القرعة", "الصدفة فقط"], answer: 0, manualGrade: false },
       { type: "mcq", q: "يهدف الإثراء التربوي إلى:", options: ["تعميق المعرفة والمهارات البحثية والإبداعية", "تقليل التعلم", "الحفظ فقط"], answer: 0, manualGrade: false },
-      { type: "mcq", q: "يتسم معلم الموهوبين بـ:", options: ["المرونة وتشجيع التفكير الإبداعي والناقد", "التلقين الجامد", "إحباط المبادرات"], answer: 0, manualGrade: false }
+      { type: "mcq", q: "يتسم معلم الموهوبين بـ:", options: ["المرونة وتشجيع التفكير الإبداعي والناقد", "التلقين الجامد", "إحباط المبادرات"], answer: 0 }
     ],
     3: [
       { type: "tf", q: "نهى الإسلام عن السخرية واللمز والتنابز بالألقاب.", answer: true, manualGrade: false },
@@ -114,7 +115,6 @@ window.QuizEngine = (function () {
     if (!safeGuardHandlers) return;
     document.removeEventListener("visibilitychange", safeGuardHandlers.onVis);
     window.removeEventListener("pagehide", safeGuardHandlers.onPageHide);
-    window.removeEventListener("beforeunload", safeGuardHandlers.onBeforeUnload);
     window.removeEventListener("popstate", safeGuardHandlers.onPopState);
     window.removeEventListener("keydown", safeGuardHandlers.onKey);
     safeGuardHandlers = null;
@@ -126,6 +126,7 @@ window.QuizEngine = (function () {
       activeTimer = null;
     }
     quizInProgress = false;
+    isHandlingCheatOrExit = false;
     currentSubmitCallback = null;
     currentBadgeEl = null;
     detachSafeGuard();
@@ -135,6 +136,7 @@ window.QuizEngine = (function () {
   function startTimer(minutes, badgeEl, onExpire) {
     stopTimer(badgeEl);
     quizInProgress = true;
+    isHandlingCheatOrExit = false;
     quizStartTimestamp = Date.now();
     currentSubmitCallback = onExpire;
     currentBadgeEl = badgeEl;
@@ -157,9 +159,10 @@ window.QuizEngine = (function () {
     activeTimer = setInterval(tick, 1000);
   }
 
-  function triggerCheatViolation(reason) {
-    if (!quizInProgress) return;
-    if (Date.now() - quizStartTimestamp < 1200) return;
+  function executeViolationSubmit(reason) {
+    if (!quizInProgress || isHandlingCheatOrExit) return;
+    if (Date.now() - quizStartTimestamp < 1000) return;
+    isHandlingCheatOrExit = true;
     const cb = currentSubmitCallback;
     const badge = currentBadgeEl;
     stopTimer(badge);
@@ -168,10 +171,15 @@ window.QuizEngine = (function () {
 
   function confirmAndLeaveQuiz(customReason) {
     if (!quizInProgress) return true;
-    const ok = window.confirm(
+    const agreed = window.confirm(
       "هل توافق على الخروج من الاختبار علماً سيتم تسليم الاختبار مباشرة؟"
     );
-    if (!ok) return false;
+    if (!agreed) {
+      try {
+        window.history.pushState({ quizGuard: true, ts: Date.now() }, "", window.location.href);
+      } catch (_) {}
+      return false;
+    }
     const cb = currentSubmitCallback;
     const badge = currentBadgeEl;
     stopTimer(badge);
@@ -186,30 +194,27 @@ window.QuizEngine = (function () {
     currentBadgeEl = badgeEl;
 
     try {
-      window.history.pushState({ quizGuard: true }, "", window.location.href);
+      window.history.pushState({ quizGuard: true, ts: Date.now() }, "", window.location.href);
     } catch (_) {}
 
     const onVis = () => {
-      if (currentSafeEnabled && document.hidden) {
-        triggerCheatViolation("محاولة لقط شاشة / خروج من صفحة الاختبار");
+      if (!quizInProgress || isHandlingCheatOrExit) return;
+      if (document.hidden) {
+        executeViolationSubmit(
+          currentSafeEnabled
+            ? "محاولة لقط شاشة / خروج من صفحة الاختبار"
+            : "خروج من تبويب الاختبار"
+        );
       }
     };
 
     const onPageHide = () => {
-      if (currentSafeEnabled) {
-        triggerCheatViolation("خروج من صفحة الاختبار");
-      }
-    };
-
-    const onBeforeUnload = (e) => {
-      if (!quizInProgress) return;
-      e.preventDefault();
-      e.returnValue = "هل توافق على الخروج من الاختبار علماً سيتم تسليم الاختبار مباشرة؟";
-      return e.returnValue;
+      if (!quizInProgress || isHandlingCheatOrExit) return;
+      executeViolationSubmit("خروج من صفحة الاختبار");
     };
 
     const onPopState = () => {
-      if (!quizInProgress) return;
+      if (!quizInProgress || isHandlingCheatOrExit) return;
       const agreed = window.confirm(
         "هل توافق على الخروج من الاختبار علماً سيتم تسليم الاختبار مباشرة؟"
       );
@@ -220,23 +225,24 @@ window.QuizEngine = (function () {
         if (cb) cb("رجوع للخلف / خروج من صفحة الاختبار");
       } else {
         try {
-          window.history.pushState({ quizGuard: true }, "", window.location.href);
+          window.history.pushState({ quizGuard: true, ts: Date.now() }, "", window.location.href);
         } catch (_) {}
       }
     };
 
     const onKey = (e) => {
-      if (!currentSafeEnabled || !quizInProgress) return;
-      if (e.key === "PrintScreen" || (e.metaKey && e.shiftKey) || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "s")) {
+      if (!quizInProgress || isHandlingCheatOrExit) return;
+      const isPrintScreen = e.key === "PrintScreen" || e.code === "PrintScreen";
+      const isWinShiftS = (e.metaKey || e.ctrlKey) && e.shiftKey && String(e.key || "").toLowerCase() === "s";
+      if (isPrintScreen || isWinShiftS) {
         e.preventDefault();
-        triggerCheatViolation("محاولة لقط شاشة أثناء الاختبار");
+        executeViolationSubmit("محاولة لقط شاشة أثناء الاختبار");
       }
     };
 
-    safeGuardHandlers = { onVis, onPageHide, onBeforeUnload, onPopState, onKey };
+    safeGuardHandlers = { onVis, onPageHide, onPopState, onKey };
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pagehide", onPageHide);
-    window.addEventListener("beforeunload", onBeforeUnload);
     window.addEventListener("popstate", onPopState);
     window.addEventListener("keydown", onKey);
   }
@@ -282,7 +288,9 @@ window.QuizEngine = (function () {
 
     formEl.onsubmit = (e) => {
       e.preventDefault();
-      onSubmitCallback("");
+      const cb = currentSubmitCallback;
+      stopTimer(currentBadgeEl);
+      if (cb) cb("");
     };
   }
 
@@ -300,7 +308,7 @@ window.QuizEngine = (function () {
       const isManual = forceManual || Boolean(item.manualGrade) || item.type === "essay";
 
       if (item.type === "tf") {
-        const picked = formEl.querySelector(`input[name="q_${idx}"]:checked`);
+        const picked = formEl ? formEl.querySelector(`input[name="q_${idx}"]:checked`) : null;
         const val = picked ? picked.value : null;
         const chosenLabel = val === null ? "بدون إجابة" : val === "true" ? "صح" : "خطأ";
         const rightLabel = item.answer ? "صح" : "خطأ";
@@ -317,7 +325,7 @@ window.QuizEngine = (function () {
 
       if (item.type === "mcq") {
         const opts = Array.isArray(item.options) ? item.options : [];
-        const picked = formEl.querySelector(`input[name="q_${idx}"]:checked`);
+        const picked = formEl ? formEl.querySelector(`input[name="q_${idx}"]:checked`) : null;
         const val = picked ? picked.value : null;
         const chosenLabel = val === null ? "بدون إجابة" : (opts[Number(val)] ?? "");
         const rightLabel = opts[Number(item.answer)] ?? "";
@@ -333,7 +341,7 @@ window.QuizEngine = (function () {
       }
 
       if (item.type === "fill") {
-        const inp = formEl.querySelector(`[name="q_${idx}"]`);
+        const inp = formEl ? formEl.querySelector(`[name="q_${idx}"]`) : null;
         const rawVal = inp ? inp.value.trim() : "";
         const chosenLabel = rawVal || "بدون إجابة";
         const rightLabel = item.answer || "";
@@ -348,7 +356,7 @@ window.QuizEngine = (function () {
         return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false };
       }
 
-      const ta = formEl.querySelector(`[name="q_${idx}"]`);
+      const ta = formEl ? formEl.querySelector(`[name="q_${idx}"]`) : null;
       const essayAns = ta ? ta.value.trim() : "";
       hasPendingManual = true;
       return {
