@@ -63,12 +63,13 @@
     .announcement { margin: 0; opacity: 0.95; font-size: 0.95rem; }
 
     .site-logo {
-      width: 60px;
-      height: 60px;
-      object-fit: contain;
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
       background: #fff;
-      border-radius: 10px;
-      padding: 4px;
+      border-radius: 12px;
+      padding: 3px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
     }
 
     .main-wrap { padding: 24px 0 48px; }
@@ -82,9 +83,21 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
 
-    .gate-card { max-width: 560px; margin: 0 auto; }
+    .gate-card { max-width: 580px; margin: 0 auto; }
     .gate-top { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
     .gate-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .portal-banner-box {
+      margin: 14px 0 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-right: 5px solid var(--primary);
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
 
     .chip { padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
     .chip-ok { background: #dcfce7; color: #166534; }
@@ -105,6 +118,7 @@
     input[type="password"],
     input[type="number"],
     input[type="datetime-local"],
+    input[type="file"],
     select.select,
     textarea {
       width: 100%;
@@ -143,6 +157,7 @@
     .btn-dark { background: #0f172a; color: #fff; }
     .btn-light { background: #fff; color: var(--primary); }
     .btn-danger { background: #b91c1c; color: #fff; }
+    .btn-ai { background: linear-gradient(135deg, #4f46e5, #0f766e); color: #fff; }
 
     .btn-role-gold {
       background: #fef3c7;
@@ -205,21 +220,13 @@
       border-color: var(--secondary);
     }
 
-    .rect-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .rect-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .rect-title { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+    .rect-sub { font-size: 0.85rem; color: var(--muted); }
 
     /* نظام مربعات المدير التفاعلية */
     .admin-boxes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -261,6 +268,15 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       background: #f8fafc;
+    }
+
+    .exam-notice-modal {
+      margin-top: 14px;
+      padding: 18px;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      background: #fffbeb;
+      color: #78350f;
     }
 
     .opt-row {
@@ -333,6 +349,14 @@
     th, td { border: 1px solid var(--border); padding: 10px; text-align: right; }
     th { background: #f8fafc; }
 
+    .upload-box {
+      padding: 12px;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #printableGradesArea, #printableGradesArea * { visibility: visible; }
@@ -367,13 +391,17 @@
       <div class="gate-card">
         <div class="gate-top">
           <div>
-            <h2 id="gateHeading">صفحة خاصة أ. محمد حمد</h2>
-            <p class="muted">البوابة التعليمية الإلكترونية للطلاب والمدرسين</p>
+            <h2 id="gateHeading">البوابة التعليمية الإلكترونية</h2>
+            <p class="muted">بوابة دخول الطلبة والمدرسين والإدارة</p>
           </div>
           <div class="gate-badges">
             <span id="cloudStatusChip" class="chip chip-ok">تخزين سحابي نشط</span>
             <span id="activeRoleChip" class="chip chip-soft">بوابة دخول الطالب</span>
           </div>
+        </div>
+
+        <div id="portalBannerBox" class="portal-banner-box">
+          مرحباً بكم في البوابة التعليمية الإلكترونية — يرجى الالتزام بالتعليمات ومواعيد الاختبارات.
         </div>
 
         <div id="studentLoginBox" class="login-panel">
@@ -435,7 +463,7 @@
     (function () {
       const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
       const ADMIN_PASSCODE = "admin2026";
-      const STORAGE_KEY = "special_ed_platform_v6";
+      const STORAGE_KEY = "special_ed_platform_v7";
 
       const CHAPTER_SUMMARIES = {
         1: {
@@ -526,6 +554,8 @@
         settings: {
           siteTitle: "منصة رعاية ذوي الاحتياجات الخاصة",
           announcement: "البوابة التعليمية الإلكترونية — إعداد أ. محمد حمد",
+          portalBannerText: "مرحباً بكم في البوابة التعليمية الإلكترونية — يرجى إدخال البيانات بدقة والالتزام بمواعيد الاختبارات.",
+          examStartNotice: "تنبيه هام قبل بدء الاختبار: يُمنع مغادرة صفحة الاختبار أو التقاط الشاشة، وأي محاولة خروج ستؤدي لتسليم الاختبار تلقائياً وتسجيل ملاحظة.",
           studentPass: "2026",
           studentMoodleClosed: false,
           studentMoodleText: "المودل متوقف مؤقتاً للطلاب حالياً، يرجى المحاولة لاحقاً.",
@@ -560,7 +590,8 @@
             canViewStudentEntries: true,
             canSetAttempts: true,
             canSetSchedule: true,
-            canManageQuestions: true
+            canManageQuestions: true,
+            canUseAiBuilder: true
           },
           chapters: defaultChaptersCfg(),
           manualQuizzes: [],
@@ -583,7 +614,7 @@
 
       let db = JSON.parse(JSON.stringify(DEFAULT_DB));
       let draftQs = [];
-      let activeAdminTile = "moodle";
+      let activeAdminTile = "ai";
       const dom = {};
 
       function saveLocal() {
@@ -688,6 +719,114 @@
         } catch (_) {}
       }
 
+      /* ضغط وتحويل الصور المرفوعة من الجهاز إلى Data URL جاهز للتخزين */
+      function compressImageFile(file, maxSide = 320, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* معالج أوامر الذكاء الاصطناعي لتعديل إعدادات الصفحة */
+      function applyAiPageCommand(cmdText) {
+        const txt = String(cmdText || "").trim();
+        if (!txt) return "يرجى كتابة أمر التعديل أولاً.";
+        const s = db.settings;
+        const changes = [];
+
+        const titleMatch = txt.match(/(?:اسم المنصة|عنوان المنصة|العنوان)\s*(?:إلى|الى|:|=)\s*([^\n،.]+)/);
+        if (titleMatch) {
+          s.siteTitle = titleMatch[1].trim();
+          changes.push(`تحديث اسم المنصة إلى "${s.siteTitle}"`);
+        }
+
+        const bannerMatch = txt.match(/(?:إعلان البوابة|اعلان البوابة|رسالة البوابة)\s*(?:إلى|الى|:|=)\s*([^\n]+)/);
+        if (bannerMatch) {
+          s.portalBannerText = bannerMatch[1].trim();
+          changes.push("تحديث إعلان البوابة قبل الدخول");
+        }
+
+        const examNoticeMatch = txt.match(/(?:تنبيه الاختبار|ملاحظة الاختبار)\s*(?:إلى|الى|:|=)\s*([^\n]+)/);
+        if (examNoticeMatch) {
+          s.examStartNotice = examNoticeMatch[1].trim();
+          changes.push("تحديث تنبيه بدء الاختبار للطلاب");
+        }
+
+        const passMatch = txt.match(/(?:كلمة مرور الطلاب|باسورد الطلاب)\s*(?:إلى|الى|:|=)\s*([^\s\n،]+)/);
+        if (passMatch) {
+          s.studentPass = passMatch[1].trim();
+          changes.push(`تغيير كلمة مرور الطلاب إلى "${s.studentPass}"`);
+        }
+
+        const certMatch = txt.match(/(?:علامة الشهادة|نسبة الشهادة)\s*(?:إلى|الى|:|=)?\s*(\d{1,3})/);
+        if (certMatch) {
+          s.certPct = Math.max(0, Math.min(100, Number(certMatch[1])));
+          changes.push(`ضبط علامة الشهادة إلى ${s.certPct}%`);
+        }
+
+        if (/إغلاق المودل|اغلاق المودل|أغلق المودل|اقفل المودل/.test(txt)) {
+          s.studentMoodleClosed = true;
+          changes.push("إغلاق المودل على الطلاب فقط");
+        } else if (/فتح المودل|افتح المودل/.test(txt)) {
+          s.studentMoodleClosed = false;
+          changes.push("فتح المودل للطلاب");
+        }
+
+        if (/تفعيل الوضع الآمن|شغل الوضع الآمن/.test(txt)) {
+          s.safeExamMode = true;
+          changes.push("تفعيل الوضع الآمن للاختبارات");
+        } else if (/إيقاف الوضع الآمن|ايقاف الوضع الآمن/.test(txt)) {
+          s.safeExamMode = false;
+          changes.push("إيقاف الوضع الآمن");
+        }
+
+        const colorMap = [
+          { regex: /أزرق|ازرق/, primary: "#0f4c81", secondary: "#0284c7", label: "الأزرق" },
+          { regex: /أخضر|اخضر/, primary: "#065f46", secondary: "#0f766e", label: "الأخضر" },
+          { regex: /أحمر|احمر|عنابي/, primary: "#991b1b", secondary: "#b45309", label: "الأحمر" },
+          { regex: /بنفسجي/, primary: "#4c1d95", secondary: "#6d28d9", label: "البنفسجي" },
+          { regex: /داكن|أسود|اسود/, primary: "#0f172a", secondary: "#334155", label: "الداكن" }
+        ];
+        for (const c of colorMap) {
+          if (c.regex.test(txt)) {
+            s.primaryColor = c.primary;
+            s.secondaryColor = c.secondary;
+            changes.push(`تغيير ألوان المنصة إلى الطابع ${c.label}`);
+            break;
+          }
+        }
+
+        if (!changes.length) {
+          return "لم أتعرف على أمر محدد؛ جرب مثلاً: «غيّر اسم المنصة إلى ...» أو «اجعل اللون أزرق» أو «أغلق المودل» أو «علامة الشهادة 85».";
+        }
+        return "تم تنفيذ التعديلات بنجاح: " + changes.join(" ، ");
+      }
+
       function formatEntryTime() {
         try {
           return new Date().toLocaleString("ar-EG", {
@@ -703,10 +842,13 @@
         }
       }
 
-      function buildStudentEntriesTableHTML(titleText, entries) {
+      function buildStudentEntriesTableHTML(titleText, entries, allowClearEntries = false) {
         return `
           <div class="panel">
-            <h3>${titleText}</h3>
+            <div class="row-head">
+              <h3>${titleText}</h3>
+              ${allowClearEntries ? `<button class="btn btn-danger clear-entries-btn" type="button">مسح سجل الدخول</button>` : ""}
+            </div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -735,6 +877,18 @@
             </div>
           </div>
         `;
+      }
+
+      function bindClearEntries(containerEl, onRefreshView) {
+        containerEl.querySelectorAll(".clear-entries-btn").forEach((btn) => {
+          btn.onclick = async () => {
+            const ok = window.confirm("هل أنت متأكد من مسح سجل دخول الطلبة بالكامل؟");
+            if (!ok) return;
+            db.settings.studentEntries = [];
+            await pushSettings();
+            if (onRefreshView) onRefreshView();
+          };
+        });
       }
 
       function rateScore(pct) {
@@ -766,29 +920,37 @@
           : `<option value="">لا يوجد مدرسون مضافون</option>`;
       }
 
+      function bindSafeImg(imgEl, srcVal) {
+        if (!imgEl) return;
+        const clean = String(srcVal || "").trim();
+        if (!clean) {
+          imgEl.classList.add("hidden");
+          imgEl.removeAttribute("src");
+          return;
+        }
+        imgEl.onerror = () => {
+          imgEl.classList.add("hidden");
+        };
+        imgEl.onload = () => {
+          imgEl.classList.remove("hidden");
+        };
+        imgEl.src = clean;
+      }
+
       function applyTheme() {
         const s = db.settings;
         document.documentElement.style.setProperty("--primary", s.primaryColor || "#0f4c81");
         document.documentElement.style.setProperty("--secondary", s.secondaryColor || "#0f766e");
         if (dom.siteTitle) dom.siteTitle.textContent = s.siteTitle || DEFAULT_DB.settings.siteTitle;
         if (dom.announcementText) dom.announcementText.textContent = s.announcement || DEFAULT_DB.settings.announcement;
+        if (dom.portalBannerBox) {
+          const bText = String(s.portalBannerText || "").trim();
+          dom.portalBannerBox.textContent = bText;
+          dom.portalBannerBox.classList.toggle("hidden", !bText);
+        }
         if (dom.bgLayer) dom.bgLayer.style.backgroundImage = s.bgUrl && s.bgUrl.trim() ? `url("${s.bgUrl.trim()}")` : "none";
-        if (dom.logoRight) {
-          if (s.logoRightUrl && s.logoRightUrl.trim()) {
-            dom.logoRight.src = s.logoRightUrl.trim();
-            dom.logoRight.classList.remove("hidden");
-          } else {
-            dom.logoRight.classList.add("hidden");
-          }
-        }
-        if (dom.logoLeft) {
-          if (s.logoLeftUrl && s.logoLeftUrl.trim()) {
-            dom.logoLeft.src = s.logoLeftUrl.trim();
-            dom.logoLeft.classList.remove("hidden");
-          } else {
-            dom.logoLeft.classList.add("hidden");
-          }
-        }
+        bindSafeImg(dom.logoRight, s.logoRightUrl);
+        bindSafeImg(dom.logoLeft, s.logoLeftUrl);
       }
 
       function switchGateRole(mode) {
@@ -891,7 +1053,7 @@
         });
       }
 
-      /* ===================== واجهة الطالب (نظام المستطيلات) ===================== */
+      /* ===================== واجهة الطالب (نظام المستطيلات + تنبيه بدء الاختبار) ===================== */
       function renderStudentWorkspace() {
         const s = db.settings;
         if (s.studentMoodleClosed) {
@@ -980,6 +1142,16 @@
                 <option value="شعبة 3">شعبة 3</option>
               </select>
               <button id="stStartQuizBtn" class="btn btn-teal full" type="button">بدء الاختبار</button>
+            </div>
+
+            <!-- إعلان تنبيه المدير قبل دخول الاختبار -->
+            <div id="stExamNoticeGate" class="exam-notice-modal hidden">
+              <h4>تنبيه وتعليمات إدارة المنصة قبل بدء الاختبار</h4>
+              <p id="stExamNoticeText"></p>
+              <div class="row-head">
+                <button id="stAgreeStartBtn" class="btn btn-primary" type="button">موافق وبدء الاختبار</button>
+                <button id="stCancelStartBtn" class="btn btn-role-light" type="button">إلغاء</button>
+              </div>
             </div>
 
             <div id="stQuizNotice" class="msg-error hidden"></div>
@@ -1122,9 +1294,11 @@
           window.QuizEngine.stopTimer(document.getElementById("stTimer"));
           const notice = document.getElementById("stQuizNotice");
           const picker = document.getElementById("stSectionPicker");
+          const gateModal = document.getElementById("stExamNoticeGate");
           const form = document.getElementById("stQuizForm");
           notice.classList.add("hidden");
           picker.classList.add("hidden");
+          gateModal.classList.add("hidden");
           form.innerHTML = "";
           document.getElementById("stQuizScore").classList.add("hidden");
           document.getElementById("stQuizCorr").classList.add("hidden");
@@ -1225,10 +1399,11 @@
           drawGradeSheet();
         };
 
-        document.getElementById("stStartQuizBtn").onclick = () => {
+        const launchExamNow = () => {
           const payload = getPayload();
           if (!payload || !payload.questions.length) return;
           document.getElementById("stSectionPicker").classList.add("hidden");
+          document.getElementById("stExamNoticeGate").classList.add("hidden");
           const form = document.getElementById("stQuizForm");
           const badge = document.getElementById("stTimer");
 
@@ -1241,6 +1416,28 @@
           window.QuizEngine.enableSafeMode(Boolean(s.safeExamMode), badge, (reason) =>
             submitCurrentQuiz(payload, reason)
           );
+        };
+
+        document.getElementById("stStartQuizBtn").onclick = () => {
+          const payload = getPayload();
+          if (!payload || !payload.questions.length) return;
+          const noticeText = String(s.examStartNotice || "").trim();
+          if (noticeText) {
+            document.getElementById("stSectionPicker").classList.add("hidden");
+            document.getElementById("stExamNoticeText").textContent = noticeText;
+            document.getElementById("stExamNoticeGate").classList.remove("hidden");
+          } else {
+            launchExamNow();
+          }
+        };
+
+        document.getElementById("stAgreeStartBtn").onclick = () => {
+          launchExamNow();
+        };
+
+        document.getElementById("stCancelStartBtn").onclick = () => {
+          document.getElementById("stExamNoticeGate").classList.add("hidden");
+          document.getElementById("stSectionPicker").classList.remove("hidden");
         };
 
         const drawCerts = () => {
@@ -1399,6 +1596,7 @@
         const canSetAttempts = tp.canSetAttempts !== false;
         const canSetSchedule = tp.canSetSchedule !== false;
         const canManageQuestions = tp.canManageQuestions !== false;
+        const canUseAi = tp.canUseAiBuilder !== false;
 
         dom.teacherWorkspace.innerHTML = `
           <div class="panel">
@@ -1411,10 +1609,39 @@
             </div>
           </div>
 
+          <div id="trEntriesSection">
+            ${
+              canViewEntries
+                ? buildStudentEntriesTableHTML("سجل دخول الطلبة (الاسم الرباعي والرقم الجامعي ووقت الدخول)", db.settings.studentEntries || [], true)
+                : `<div class="panel"><div class="msg-error">عرض سجل دخول الطلبة متوقف حالياً بقرار المدير.</div></div>`
+            }
+          </div>
+
           ${
-            canViewEntries
-              ? buildStudentEntriesTableHTML("سجل دخول الطلبة (الاسم الرباعي والرقم الجامعي ووقت الدخول)", db.settings.studentEntries || [])
-              : `<div class="panel"><div class="msg-error">عرض سجل دخول الطلبة متوقف حالياً بقرار المدير.</div></div>`
+            canUseAi
+              ? `
+          <div class="panel">
+            <h3>مساعد الذكاء الاصطناعي لتصميم الاختبارات</h3>
+            <p class="muted">اكتب موضوع الاختبار أو الصق أسئلة خام (مثال: السؤال | خيار1 | خيار2 | 1 أو سؤال ينتهي بـ (صح)) وسيقوم المساعد بتصميم الاختبار وحفظه فوراً.</p>
+            <label for="trAiQuizTitle">عنوان الاختبار</label>
+            <input id="trAiQuizTitle" type="text" placeholder="مثال: اختبار ذكي في التربية الخاصة" />
+            <div class="grid-3">
+              <div><label for="trAiCount">عدد الأسئلة المطلوب</label><input id="trAiCount" type="number" min="1" max="30" value="5" /></div>
+              <div><label for="trAiDur">مدة الاختبار (دقائق)</label><input id="trAiDur" type="number" min="1" max="180" value="15" /></div>
+              <div>
+                <label for="trAiGradeMode">نوع التصحيح</label>
+                <select id="trAiGradeMode" class="select full-select">
+                  <option value="auto">تلقائي</option>
+                  <option value="manual">يدوي</option>
+                </select>
+              </div>
+            </div>
+            <label for="trAiPrompt">الموضوع أو الأسئلة المرسلة للذكاء الاصطناعي</label>
+            <textarea id="trAiPrompt" rows="4" placeholder="اكتب هنا الموضوع أو ألصق الأسئلة..."></textarea>
+            <button id="trAiBuildBtn" class="btn btn-ai full" type="button">تصميم وحفظ الاختبار بالذكاء الاصطناعي</button>
+            <div id="trAiMsg" class="msg-ok hidden"></div>
+          </div>`
+              : ""
           }
 
           ${
@@ -1491,7 +1718,7 @@
             canManageQuestions
               ? `
           <div class="panel">
-            <h3>إضافة اختبار وأسئلة متنوعة مع الحل ونوع التصحيح</h3>
+            <h3>إضافة اختبار وأسئلة متنوعة يدوياً مع الحل ونوع التصحيح</h3>
             <label for="trQuizTitle">عنوان الاختبار</label>
             <input id="trQuizTitle" type="text" />
             <div class="grid-2">
@@ -1552,18 +1779,52 @@
           </div>
         `;
 
+        const refreshEntriesArea = () => {
+          if (!canViewEntries) return;
+          document.getElementById("trEntriesSection").innerHTML = buildStudentEntriesTableHTML(
+            "سجل دخول الطلبة (الاسم الرباعي والرقم الجامعي ووقت الدخول)",
+            db.settings.studentEntries || [],
+            true
+          );
+          bindClearEntries(dom.teacherWorkspace, refreshEntriesArea);
+        };
+
         const refreshGradesArea = () => {
           if (!canView) return;
           document.getElementById("trGradesSection").innerHTML = buildGradesTableHTML("كشف رصد الدرجات (المدرس)", db.results, canRecord, canRecord);
           bindPdfAndGrading(dom.teacherWorkspace, canRecord, refreshGradesArea);
         };
 
+        bindClearEntries(dom.teacherWorkspace, refreshEntriesArea);
         bindPdfAndGrading(dom.teacherWorkspace, canRecord, refreshGradesArea);
 
         document.getElementById("trSyncBtn").onclick = async () => {
           await pullCloudOnce();
           renderTeacherWorkspace();
         };
+
+        if (canUseAi) {
+          document.getElementById("trAiBuildBtn").onclick = async () => {
+            const title = document.getElementById("trAiQuizTitle").value.trim() || "اختبار مصمم بالذكاء الاصطناعي";
+            const promptTxt = document.getElementById("trAiPrompt").value.trim();
+            const count = Number(document.getElementById("trAiCount").value) || 5;
+            const dur = Number(document.getElementById("trAiDur").value) || 15;
+            const gMode = document.getElementById("trAiGradeMode").value;
+            const qs = window.QuizEngine.generateSmartQuestions(promptTxt, count, gMode);
+            if (!qs.length) return;
+            db.settings.manualQuizzes.push({
+              title,
+              durationMinutes: dur,
+              attemptsAllowed: 1,
+              gradingMode: gMode,
+              questions: qs
+            });
+            await pushSettings();
+            const m = document.getElementById("trAiMsg");
+            m.textContent = `تم تصميم وحفظ الاختبار "${title}" بعدد (${qs.length}) أسئلة بنجاح.`;
+            m.classList.remove("hidden");
+          };
+        }
 
         if (canRecord) {
           document.getElementById("trSaveScoreBtn").onclick = async () => {
@@ -1681,18 +1942,19 @@
         }
       }
 
-      /* ===================== لوحة المدير (نظام المربعات التفاعلية) ===================== */
+      /* ===================== لوحة المدير (نظام المربعات التفاعلية + الذكاء الاصطناعي + رفع الصور) ===================== */
       function renderAdminWorkspace() {
         const s = db.settings;
         const sp = s.studentPerms || {};
         const tp = s.teacherPerms || {};
 
         const tiles = [
-          { key: "moodle", label: "المودل والأمان", desc: "إغلاق المودل للطالب فقط والوضع الآمن" },
+          { key: "ai", label: "الذكاء الاصطناعي", desc: "تصميم اختبارات وتعديل الصفحة بالأوامر" },
+          { key: "moodle", label: "المودل والأمان والتنبيهات", desc: "إعلان البوابة وتنبيه الاختبار والوضع الآمن" },
           { key: "perms", label: "صلاحيات الطالب والمدرس", desc: "التحكم الكامل بصلاحيات الأدوار" },
           { key: "teachers", label: "إضافة المدرسين", desc: "إضافة مدرس وكلمة سر لكل مدرس" },
           { key: "sections", label: "أقسام الطالب الجديدة", desc: "الجداول والمساقات وكشف الدرجات" },
-          { key: "theme", label: "المظهر وإعادة الضبط", desc: "الألوان والشعارات وإعادة الضبط" },
+          { key: "theme", label: "المظهر ورفع الشعارات", desc: "رفع الصور من الجهاز والألوان وإعادة الضبط" },
           { key: "chapters", label: "الفصول والاختبار اليدوي", desc: "مواعيد ومحاولات وأسئلة الاختبارات" },
           { key: "grades", label: "الدرجات والطلاب", desc: "تعديل الدرجات والطرد وتصدير PDF" }
         ];
@@ -1714,9 +1976,48 @@
             <div id="admMsg" class="msg-ok hidden"></div>
           </div>
 
-          <!-- مربع 1: المودل والأمان -->
+          <!-- مربع 0: الذكاء الاصطناعي للمدير -->
+          <div id="tile_ai" class="panel adm-tile-panel ${activeAdminTile === "ai" ? "" : "hidden"}">
+            <h3>مساعد الذكاء الاصطناعي للمدير</h3>
+            <div class="content-area">
+              <h4>1. تصميم اختبار ذكي أو تحويل الأسئلة المرسلة إلى اختبار جاهز</h4>
+              <p class="muted">اكتب موضوعاً أو الصق أسئلة خام (مثال: السؤال | خيار1 | خيار2 | 1 أو سؤال ينتهي بـ (صح)) وسيتم توليد الاختبار وحفظه مباشرة.</p>
+              <label for="admAiQuizTitle">عنوان الاختبار</label>
+              <input id="admAiQuizTitle" type="text" placeholder="مثال: اختبار شامل — رعاية ذوي الاحتياجات" />
+              <div class="grid-3">
+                <div><label for="admAiCount">عدد الأسئلة</label><input id="admAiCount" type="number" min="1" max="30" value="5" /></div>
+                <div><label for="admAiDur">المدة (دقائق)</label><input id="admAiDur" type="number" min="1" max="180" value="20" /></div>
+                <div>
+                  <label for="admAiGradeMode">طريقة التصحيح</label>
+                  <select id="admAiGradeMode" class="select full-select">
+                    <option value="auto">تصحيح تلقائي</option>
+                    <option value="manual">تصحيح يدوي</option>
+                  </select>
+                </div>
+              </div>
+              <label for="admAiQuizPrompt">اكتب الموضوع أو ألصق الأسئلة هنا</label>
+              <textarea id="admAiQuizPrompt" rows="4" placeholder="اكتب هنا موضوع الاختبار أو ألصق الأسئلة..."></textarea>
+              <button id="admAiBuildQuizBtn" class="btn btn-ai full" type="button">إنشاء وحفظ الاختبار بالذكاء الاصطناعي</button>
+            </div>
+
+            <div class="content-area">
+              <h4>2. تعديل إعدادات ومظهر الصفحة بالأوامر النصية</h4>
+              <p class="muted">أمثلة: «غيّر اسم المنصة إلى ...» — «اجعل اللون أزرق» — «أغلق المودل» — «علامة الشهادة 85» — «إعلان البوابة إلى ...»</p>
+              <label for="admAiPageCmd">اكتب أمر التعديل المطلوب</label>
+              <textarea id="admAiPageCmd" rows="3" placeholder="اكتب التعديل الذي تريده على الصفحة..."></textarea>
+              <button id="admAiRunPageBtn" class="btn btn-dark full" type="button">تنفيذ التعديل على الصفحة وحفظه</button>
+            </div>
+          </div>
+
+          <!-- مربع 1: المودل والأمان والإعلانات -->
           <div id="tile_moodle" class="panel adm-tile-panel ${activeAdminTile === "moodle" ? "" : "hidden"}">
-            <h3>المودل والوضع الآمن</h3>
+            <h3>المودل والوضع الآمن وإعلانات البوابة والاختبار</h3>
+            <label for="admPortalBanner">إعلان البوابة (يظهر للطلاب والمدرسين قبل تسجيل الدخول)</label>
+            <textarea id="admPortalBanner" rows="2">${s.portalBannerText || ""}</textarea>
+
+            <label for="admExamStartNotice">تنبيه المدير عند بدء الاختبار (يظهر للطالب ويضغط «موافق» قبل دخول الاختبار)</label>
+            <textarea id="admExamStartNotice" rows="2">${s.examStartNotice || ""}</textarea>
+
             <label class="check-row"><input id="admStudentMoodleClosed" type="checkbox" ${s.studentMoodleClosed ? "checked" : ""} /><span>إغلاق / فتح المودل على الطالب فقط (دون إغلاق المنصة أو المدرس أو المدير)</span></label>
             <label for="admStudentMoodleText">رسالة إغلاق المودل للطالب</label>
             <input id="admStudentMoodleText" type="text" value="${s.studentMoodleText || ""}" />
@@ -1724,7 +2025,7 @@
             <label class="check-row"><input id="admSafeMode" type="checkbox" ${s.safeExamMode !== false ? "checked" : ""} /><span>تفعيل الوضع الآمن أثناء الاختبار (تسليم تلقائي وتسجيل ملاحظة غش عند محاولة لقط شاشة أو خروج)</span></label>
             <label class="check-row"><input id="admSeq" type="checkbox" ${s.sequentialLock ? "checked" : ""} /><span>قفل الانتقال للفصل التالي إلا بعد إنجاز الفصل السابق</span></label>
 
-            <button class="btn btn-primary full adm-save-general" type="button">حفظ الإعدادات</button>
+            <button class="btn btn-primary full adm-save-general" type="button">حفظ الإعدادات والإعلانات</button>
           </div>
 
           <!-- مربع 2: صلاحيات الطالب والمدرس -->
@@ -1749,6 +2050,7 @@
             <label class="check-row"><input id="tpAttempts" type="checkbox" ${tp.canSetAttempts !== false ? "checked" : ""} /><span>السماح بفتح الاختبار لمرة واحدة أو عدة مرات</span></label>
             <label class="check-row"><input id="tpSchedule" type="checkbox" ${tp.canSetSchedule !== false ? "checked" : ""} /><span>السماح بتحديد مواعيد الاختبارات</span></label>
             <label class="check-row"><input id="tpQuestions" type="checkbox" ${tp.canManageQuestions !== false ? "checked" : ""} /><span>السماح بإضافة الأسئلة وتحديد نوع التصحيح</span></label>
+            <label class="check-row"><input id="tpAiBuilder" type="checkbox" ${tp.canUseAiBuilder !== false ? "checked" : ""} /><span>السماح للمدرس باستخدام الذكاء الاصطناعي لتصميم الاختبارات</span></label>
 
             <label for="admStudentPass">كلمة مرور الطلاب</label>
             <input id="admStudentPass" type="text" value="${s.studentPass || ""}" />
@@ -1804,25 +2106,42 @@
             <div id="coursesPreview" class="content-area"></div>
           </div>
 
-          <!-- مربع 5: المظهر وإعادة الضبط -->
+          <!-- مربع 5: المظهر ورفع الشعارات من الجهاز -->
           <div id="tile_theme" class="panel adm-tile-panel ${activeAdminTile === "theme" ? "" : "hidden"}">
-            <h3>المظهر والألوان وإعادة الضبط</h3>
+            <h3>المظهر والألوان ورفع الشعارات من الجهاز</h3>
             <label for="admTitle">اسم المنصة</label>
             <input id="admTitle" type="text" value="${s.siteTitle || ""}" />
-            <label for="admAnn">الإعلان</label>
+            <label for="admAnn">الإعلان العلوي في الشريط</label>
             <input id="admAnn" type="text" value="${s.announcement || ""}" />
             <div class="grid-2">
               <div><label for="admPCol">اللون الرئيسي</label><input id="admPCol" type="color" value="${s.primaryColor || "#0f4c81"}" /></div>
               <div><label for="admSCol">اللون الثانوي</label><input id="admSCol" type="color" value="${s.secondaryColor || "#0f766e"}" /></div>
             </div>
-            <label for="admBg">رابط صورة الخلفية</label>
-            <input id="admBg" type="text" value="${s.bgUrl || ""}" />
-            <label for="admLogoR">رابط الشعار الأيمن</label>
-            <input id="admLogoR" type="text" value="${s.logoRightUrl || ""}" />
-            <label for="admLogoL">رابط الشعار الأيسر</label>
-            <input id="admLogoL" type="text" value="${s.logoLeftUrl || ""}" />
+
+            <div class="upload-box">
+              <label for="admLogoRFile">رفع الشعار الأيمن من الجهاز</label>
+              <input id="admLogoRFile" type="file" accept="image/*" />
+              <label for="admLogoR">أو رابط الشعار الأيمن</label>
+              <input id="admLogoR" type="text" value="${s.logoRightUrl && !s.logoRightUrl.startsWith("data:") ? s.logoRightUrl : ""}" placeholder="${s.logoRightUrl && s.logoRightUrl.startsWith("data:") ? "تم رفع شعار من الجهاز" : "https://..."}" />
+            </div>
+
+            <div class="upload-box">
+              <label for="admLogoLFile">رفع الشعار الأيسر من الجهاز</label>
+              <input id="admLogoLFile" type="file" accept="image/*" />
+              <label for="admLogoL">أو رابط الشعار الأيسر</label>
+              <input id="admLogoL" type="text" value="${s.logoLeftUrl && !s.logoLeftUrl.startsWith("data:") ? s.logoLeftUrl : ""}" placeholder="${s.logoLeftUrl && s.logoLeftUrl.startsWith("data:") ? "تم رفع شعار من الجهاز" : "https://..."}" />
+            </div>
+
+            <div class="upload-box">
+              <label for="admBgFile">رفع صورة الخلفية من الجهاز</label>
+              <input id="admBgFile" type="file" accept="image/*" />
+              <label for="admBg">أو رابط صورة الخلفية</label>
+              <input id="admBg" type="text" value="${s.bgUrl && !s.bgUrl.startsWith("data:") ? s.bgUrl : ""}" placeholder="${s.bgUrl && s.bgUrl.startsWith("data:") ? "تم رفع خلفية من الجهاز" : "https://..."}" />
+            </div>
+
             <div class="row-head" style="margin-top: 14px;">
-              <button class="btn btn-primary adm-save-general" type="button">حفظ المظهر</button>
+              <button class="btn btn-primary adm-save-general" type="button">حفظ المظهر والشعارات</button>
+              <button id="admClearLogosBtn" class="btn btn-role-light" type="button">إزالة الشعارات والخلفية</button>
               <button id="admResetDefaultsBtn" class="btn btn-danger" type="button">إعادة ضبط الإعدادات والألوان الرئيسية</button>
             </div>
           </div>
@@ -1923,9 +2242,9 @@
             </div>
           </div>
 
-          <!-- خانة مستقلة لجدول دخول الطلبة عند المدير -->
+          <!-- خانة مستقلة لجدول دخول الطلبة عند المدير مع زر مسح سجل الدخول -->
           <div id="admStudentEntriesSection">
-            ${buildStudentEntriesTableHTML("جدول دخول الطلبة إلى المنصة (المدير)", s.studentEntries || [])}
+            ${buildStudentEntriesTableHTML("جدول دخول الطلبة إلى المنصة (المدير)", s.studentEntries || [], true)}
           </div>
 
           <div id="admGradesSection">
@@ -1939,11 +2258,21 @@
           el.classList.remove("hidden");
         };
 
+        const refreshAdminEntries = () => {
+          document.getElementById("admStudentEntriesSection").innerHTML = buildStudentEntriesTableHTML(
+            "جدول دخول الطلبة إلى المنصة (المدير)",
+            s.studentEntries || [],
+            true
+          );
+          bindClearEntries(dom.adminWorkspace, refreshAdminEntries);
+        };
+
         const refreshAdminGrades = () => {
           document.getElementById("admGradesSection").innerHTML = buildGradesTableHTML("كشف درجات الطلاب الموحد (المدير)", db.results, true, true);
           bindPdfAndGrading(dom.adminWorkspace, true, refreshAdminGrades);
         };
 
+        bindClearEntries(dom.adminWorkspace, refreshAdminEntries);
         bindPdfAndGrading(dom.adminWorkspace, true, refreshAdminGrades);
 
         dom.adminWorkspace.querySelectorAll(".admin-tile-btn").forEach((btn) => {
@@ -1959,8 +2288,80 @@
           notify("تمت المزامنة من السحابة");
         };
 
+        /* أحداث الذكاء الاصطناعي للمدير */
+        if (document.getElementById("admAiBuildQuizBtn")) {
+          document.getElementById("admAiBuildQuizBtn").onclick = async () => {
+            const title = document.getElementById("admAiQuizTitle").value.trim() || "اختبار مصمم بالذكاء الاصطناعي";
+            const promptTxt = document.getElementById("admAiQuizPrompt").value.trim();
+            const count = Number(document.getElementById("admAiCount").value) || 5;
+            const dur = Number(document.getElementById("admAiDur").value) || 20;
+            const gMode = document.getElementById("admAiGradeMode").value;
+            const qs = window.QuizEngine.generateSmartQuestions(promptTxt, count, gMode);
+            if (!qs.length) {
+              notify("يرجى كتابة موضوع أو أسئلة ليقوم الذكاء الاصطناعي بتصميم الاختبار.");
+              return;
+            }
+            s.manualQuizzes.push({
+              title,
+              durationMinutes: dur,
+              attemptsAllowed: 1,
+              gradingMode: gMode,
+              questions: qs
+            });
+            await pushSettings();
+            notify(`تم تصميم وحفظ الاختبار "${title}" بعدد (${qs.length}) أسئلة بنجاح.`);
+          };
+
+          document.getElementById("admAiRunPageBtn").onclick = async () => {
+            const cmd = document.getElementById("admAiPageCmd").value.trim();
+            const report = applyAiPageCommand(cmd);
+            await pushSettings();
+            applyTheme();
+            renderAdminWorkspace();
+            notify(report);
+          };
+        }
+
+        /* أحداث رفع الصور من الجهاز مباشرة */
+        const bindFileUpload = (fileInputId, targetKey, maxSide, quality, labelDone) => {
+          const inp = document.getElementById(fileInputId);
+          if (!inp) return;
+          inp.onchange = async () => {
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            try {
+              const dataUrl = await compressImageFile(file, maxSide, quality);
+              s[targetKey] = dataUrl;
+              await pushSettings();
+              applyTheme();
+              notify(labelDone);
+            } catch (_) {
+              notify("تعذر قراءة الصورة المختارة.");
+            }
+          };
+        };
+
+        bindFileUpload("admLogoRFile", "logoRightUrl", 220, 0.85, "تم رفع وحفظ الشعار الأيمن بنجاح");
+        bindFileUpload("admLogoLFile", "logoLeftUrl", 220, 0.85, "تم رفع وحفظ الشعار الأيسر بنجاح");
+        bindFileUpload("admBgFile", "bgUrl", 900, 0.72, "تم رفع وحفظ صورة الخلفية بنجاح");
+
+        const clearLogosBtn = document.getElementById("admClearLogosBtn");
+        if (clearLogosBtn) {
+          clearLogosBtn.onclick = async () => {
+            s.logoRightUrl = "";
+            s.logoLeftUrl = "";
+            s.bgUrl = "";
+            await pushSettings();
+            applyTheme();
+            renderAdminWorkspace();
+            notify("تمت إزالة الشعارات وصورة الخلفية");
+          };
+        }
+
         const collectGeneralSettings = () => {
-          if (document.getElementById("admStudentMoodleClosed")) {
+          if (document.getElementById("admPortalBanner")) {
+            s.portalBannerText = document.getElementById("admPortalBanner").value.trim();
+            s.examStartNotice = document.getElementById("admExamStartNotice").value.trim();
             s.studentMoodleClosed = document.getElementById("admStudentMoodleClosed").checked;
             s.studentMoodleText = document.getElementById("admStudentMoodleText").value.trim() || DEFAULT_DB.settings.studentMoodleText;
             s.safeExamMode = document.getElementById("admSafeMode").checked;
@@ -1985,7 +2386,8 @@
               canViewStudentEntries: document.getElementById("tpViewEntries").checked,
               canSetAttempts: document.getElementById("tpAttempts").checked,
               canSetSchedule: document.getElementById("tpSchedule").checked,
-              canManageQuestions: document.getElementById("tpQuestions").checked
+              canManageQuestions: document.getElementById("tpQuestions").checked,
+              canUseAiBuilder: document.getElementById("tpAiBuilder").checked
             };
             s.studentPass = document.getElementById("admStudentPass").value;
             s.failPct = Number(document.getElementById("admFail").value);
@@ -1997,9 +2399,12 @@
             s.announcement = document.getElementById("admAnn").value.trim() || DEFAULT_DB.settings.announcement;
             s.primaryColor = document.getElementById("admPCol").value;
             s.secondaryColor = document.getElementById("admSCol").value;
-            s.bgUrl = document.getElementById("admBg").value.trim();
-            s.logoRightUrl = document.getElementById("admLogoR").value.trim();
-            s.logoLeftUrl = document.getElementById("admLogoL").value.trim();
+            const bgTxt = document.getElementById("admBg").value.trim();
+            const rTxt = document.getElementById("admLogoR").value.trim();
+            const lTxt = document.getElementById("admLogoL").value.trim();
+            if (bgTxt) s.bgUrl = bgTxt;
+            if (rTxt) s.logoRightUrl = rTxt;
+            if (lTxt) s.logoLeftUrl = lTxt;
           }
         };
 
