@@ -19,7 +19,7 @@ window.QuizEngine = (function () {
       { type: "mcq", q: "من أنواع الدمج:", options: ["الوظيفي والمكاني والاجتماعي", "العسكري", "العزل"], answer: 0, manualGrade: false },
       { type: "mcq", q: "من استراتيجيات التربية الخاصة:", options: ["الشمول واللامركزية", "المركزية المطلقة", "الإقصاء"], answer: 0, manualGrade: false },
       { type: "mcq", q: "المظلة التي تشمل الإعاقة والموهبة معاً هي:", options: ["الحالات الخاصة", "الضعف الحسي", "التأخر الدراسي"], answer: 0, manualGrade: false },
-      { type: "mcq", q: "يهدف الدمج الاجتماعي إلى:", options: ["تفاعل الطلبة في أنشطة مشتركة وبناء علاقات طبيعية", "عزل الطالب", "إلغاء المنهاج"], answer: 0 }
+      { type: "mcq", q: "يهدف الدمج الاجتماعي إلى:", options: ["تفاعل الطلبة في أنشطة مشتركة وبناء علاقات طبيعية", "عزل الطالب", "إلغاء المنهاج"], answer: 0, manualGrade: false }
     ],
     2: [
       { type: "tf", q: "من مبررات رعاية الموهوبين قصور المناهج الجماعية.", answer: true, manualGrade: false },
@@ -31,7 +31,7 @@ window.QuizEngine = (function () {
       { type: "mcq", q: "من خصائص الموهوبين:", options: ["سرعة التعلم وحب الاستطلاع والابتكار", "الجمود الفكري", "تجنب التفكير"], answer: 0, manualGrade: false },
       { type: "mcq", q: "من أساليب اكتشاف الموهوبين:", options: ["المقاييس المقننة والملاحظة والترشيحات", "القرعة", "الصدفة فقط"], answer: 0, manualGrade: false },
       { type: "mcq", q: "يهدف الإثراء التربوي إلى:", options: ["تعميق المعرفة والمهارات البحثية والإبداعية", "تقليل التعلم", "الحفظ فقط"], answer: 0, manualGrade: false },
-      { type: "mcq", q: "يتسم معلم الموهوبين بـ:", options: ["المرونة وتشجيع التفكير الإبداعي والناقد", "التلقين الجامد", "إحباط المبادرات"], answer: 0 }
+      { type: "mcq", q: "يتسم معلم الموهوبين بـ:", options: ["المرونة وتشجيع التفكير الإبداعي والناقد", "التلقين الجامد", "إحباط المبادرات"], answer: 0, manualGrade: false }
     ],
     3: [
       { type: "tf", q: "نهى الإسلام عن السخرية واللمز والتنابز بالألقاب.", answer: true, manualGrade: false },
@@ -106,6 +106,89 @@ window.QuizEngine = (function () {
       { type: "mcq", q: "تختلف صعوبات التعلم عن بطء التعلم بأنها:", options: ["نوعية في مهارات محددة مع تباين عن القدرة", "انخفاض عام شامل", "قلة دافعية فقط"], answer: 0, manualGrade: false }
     ]
   };
+
+  /* توليد وتصميم الأسئلة بالذكاء الاصطناعي من نص خام أو موضوع */
+  function generateSmartQuestions(promptText, count = 5, mode = "auto") {
+    const clean = String(promptText || "").trim();
+    if (!clean) return [];
+    const manualGrade = mode === "manual";
+    const lines = clean.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const parsed = [];
+
+    // 1. محاولة تحليل الأسئلة المرسلة بصيغة منظمة أو شبه منظمة
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i].replace(/^[\d\-•*.)\s]+/, "").trim();
+      if (!line) continue;
+
+      if (line.includes("|")) {
+        const parts = line.split("|").map((p) => p.trim()).filter(Boolean);
+        if (parts.length >= 3) {
+          const q = parts[0];
+          const rawAns = parts[parts.length - 1];
+          const opts = parts.slice(1, parts.length - 1);
+          let ansIdx = Number(rawAns) - 1;
+          if (Number.isNaN(ansIdx) || ansIdx < 0 || ansIdx >= opts.length) {
+            ansIdx = Math.max(0, opts.findIndex((o) => o === rawAns));
+          }
+          parsed.push({ type: "mcq", q, options: opts, answer: ansIdx, manualGrade });
+          continue;
+        }
+      }
+
+      if (/\((صح|خطأ|true|false)\)\s*$/i.test(line)) {
+        const m = line.match(/\((صح|خطأ|true|false)\)\s*$/i);
+        const q = line.replace(/\((صح|خطأ|true|false)\)\s*$/i, "").trim();
+        const isTrue = m[1] === "صح" || m[1].toLowerCase() === "true";
+        parsed.push({ type: "tf", q, answer: isTrue, manualGrade });
+        continue;
+      }
+
+      if (/^(أكمل|اكمل)\s*[:：]/.test(line)) {
+        const parts = line.split(/[:：]/);
+        const q = parts.slice(0, 2).join(": ").trim();
+        const ans = (parts[2] || "").trim();
+        parsed.push({ type: "fill", q, answer: ans, manualGrade: !ans || manualGrade });
+        continue;
+      }
+
+      if (/^(علل|اشرح|وضح|ما هو|ما هي|اذكر|قارن|تكلم)/.test(line) || line.endsWith("؟")) {
+        parsed.push({ type: "essay", q: line, answer: "", manualGrade: true });
+      }
+    }
+
+    if (parsed.length > 0) {
+      return parsed.slice(0, Math.max(1, Number(count) || parsed.length));
+    }
+
+    // 2. إذا كتب المستخدم عنوان موضوع أو فقرة تعليمية فقط، يتم توليد أسئلة ذكية منه
+    const sentences = clean.split(/[.،؛\n]+/).map((s) => s.trim()).filter((s) => s.length > 8);
+    const topic = sentences[0] || clean;
+    const generated = [];
+
+    generated.push({
+      type: "tf",
+      q: `يُعدّ فهم أساسيات "${topic}" ركيزة أساسية في التخطيط التربوي السليم.`,
+      answer: true,
+      manualGrade
+    });
+
+    generated.push({
+      type: "mcq",
+      q: `الهدف التربوي الأبرز المرتبط بـ "${topic}" هو:`, options: [ "تنمية قدرات المتعلم وتكييف البيئة التعليمية بما يناسب احتياجاته", "الاقتصار على التلقين دون مراعاة الفروق الفردية", "إهمال المتابعة والتقويم المستمر" ], answer: 0, manualGrade });  if (sentences.length > 1) { generated.push({ type: "tf", q: `بحسب المحتوى المطروح: ${sentences[1]}.`,
+        answer: true,
+        manualGrade
+      });
+    }
+
+    generated.push({
+      type: "fill",
+      q: `أكمل: يتطلب التطبيق الناجح لموضوع "${topic}" مراعاة الفروق ____ بين الطلبة.`, answer: "الفردية", manualGrade });  generated.push({ type: "essay", q: `اشرح بأسلوبك أهم التطبيقات التربوية لموضوع: ${topic}.`,
+      answer: "",
+      manualGrade: true
+    });
+
+    return generated.slice(0, Math.max(1, Number(count) || 5));
+  }
 
   function isStarted() {
     return quizInProgress;
@@ -255,7 +338,7 @@ window.QuizEngine = (function () {
         if (item.type === "tf") {
           return `
             <div class="q-box">
-              <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted">${modeTag}</span></div>
+              <div><strong>${idx + 1}.${item.q}</strong> <span class="muted">${modeTag}</span></div>
               <label class="opt-row"><input type="radio" name="q_${idx}" value="true" /> صح</label>
               <label class="opt-row"><input type="radio" name="q_${idx}" value="false" /> خطأ</label>
             </div>
@@ -265,22 +348,21 @@ window.QuizEngine = (function () {
           const opts = Array.isArray(item.options) ? item.options : [];
           return `
             <div class="q-box">
-              <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted">${modeTag}</span></div>
-              ${opts.map((op, oIdx) => `<label class="opt-row"><input type="radio" name="q_${idx}" value="${oIdx}" /> ${op}</label>`).join("")}
+              <div><strong>${idx + 1}.${item.q}</strong> <span class="muted">${modeTag}</span></div>${opts.map((op, oIdx) => `<label class="opt-row"><input type="radio" name="q_${idx}" value="${oIdx}" /> ${op}</label>`).join("")}
             </div>
           `;
         }
         if (item.type === "fill") {
           return `
             <div class="q-box">
-              <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted">${modeTag}</span></div>
+              <div><strong>${idx + 1}.${item.q}</strong> <span class="muted">${modeTag}</span></div>
               <input type="text" name="q_${idx}" placeholder="اكتب الإجابة هنا..." />
             </div>
           `;
         }
         return `
           <div class="q-box">
-            <div><strong>${idx + 1}. ${item.q}</strong> <span class="muted"> [مقالي — تصحيح يدوي]</span></div>
+            <div><strong>${idx + 1}.${item.q}</strong> <span class="muted"> [مقالي — تصحيح يدوي]</span></div>
             <textarea name="q_${idx}" rows="3" placeholder="اكتب إجابتك المقالية هنا..."></textarea>
           </div>
         `;
@@ -316,16 +398,7 @@ window.QuizEngine = (function () {
 
         if (isManual) {
           hasPendingManual = true;
-          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true };
-        }
-        autoTotal += 1;
-        if (ok) autoRight += 1;
-        return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false };
-      }
-
-      if (item.type === "mcq") {
-        const opts = Array.isArray(item.options) ? item.options : [];
-        const picked = formEl ? formEl.querySelector(`input[name="q_${idx}"]:checked`) : null;
+          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true }; } autoTotal += 1; if (ok) autoRight += 1; return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false }; }  if (item.type === "mcq") { const opts = Array.isArray(item.options) ? item.options : []; const picked = formEl ? formEl.querySelector(`input[name="q_${idx}"]:checked`) : null;
         const val = picked ? picked.value : null;
         const chosenLabel = val === null ? "بدون إجابة" : (opts[Number(val)] ?? "");
         const rightLabel = opts[Number(item.answer)] ?? "";
@@ -333,15 +406,7 @@ window.QuizEngine = (function () {
 
         if (isManual) {
           hasPendingManual = true;
-          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true };
-        }
-        autoTotal += 1;
-        if (ok) autoRight += 1;
-        return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false };
-      }
-
-      if (item.type === "fill") {
-        const inp = formEl ? formEl.querySelector(`[name="q_${idx}"]`) : null;
+          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true }; } autoTotal += 1; if (ok) autoRight += 1; return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false }; }  if (item.type === "fill") { const inp = formEl ? formEl.querySelector(`[name="q_${idx}"]`) : null;
         const rawVal = inp ? inp.value.trim() : "";
         const chosenLabel = rawVal || "بدون إجابة";
         const rightLabel = item.answer || "";
@@ -349,14 +414,7 @@ window.QuizEngine = (function () {
 
         if (isManual) {
           hasPendingManual = true;
-          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true };
-        }
-        autoTotal += 1;
-        if (ok) autoRight += 1;
-        return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false };
-      }
-
-      const ta = formEl ? formEl.querySelector(`[name="q_${idx}"]`) : null;
+          return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار تصحيح المدرس)`, ok: false, pendingManual: true }; } autoTotal += 1; if (ok) autoRight += 1; return { q: item.q, chosenLabel, rightLabel, ok, pendingManual: false }; }  const ta = formEl ? formEl.querySelector(`[name="q_${idx}"]`) : null;
       const essayAns = ta ? ta.value.trim() : "";
       hasPendingManual = true;
       return {
@@ -374,6 +432,7 @@ window.QuizEngine = (function () {
 
   return {
     CHAPTER_QUIZZES,
+    generateSmartQuestions,
     isStarted,
     stopTimer,
     startTimer,
