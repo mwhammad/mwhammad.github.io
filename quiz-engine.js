@@ -448,10 +448,10 @@ window.QuizEngine = (function () {
 
   function gradeQuestions(questions, formEl, options = {}) {
     const forceManual = Boolean(options.forceManualGrading);
-    const totalScale = Math.max(1, Math.min(100, Number(options.totalScale || 100)));
+    const hasExplicitScale = options.totalScale !== undefined && options.totalScale !== null && options.totalScale !== "";
+    const explicitScale = hasExplicitScale ? Math.max(0.5, Number(options.totalScale)) : null;
 
-    let earnedRawPoints = 0;
-    let autoRawPoints = 0;
+    let earnedPoints = 0;
     let totalQuestionPoints = 0;
     let hasPendingManual = false;
 
@@ -471,9 +471,8 @@ window.QuizEngine = (function () {
           hasPendingManual = true;
           return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار التصحيح اليدوي)`, ok: false, pts, awardedPts: 0, pendingManual: true };
         }
-        autoRawPoints += pts;
         const awardedPts = ok ? pts : 0;
-        earnedRawPoints += awardedPts;
+        earnedPoints += awardedPts;
         return { q: item.q, chosenLabel, rightLabel, ok, pts, awardedPts, pendingManual: false };
       }
 
@@ -489,9 +488,8 @@ window.QuizEngine = (function () {
           hasPendingManual = true;
           return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار التصحيح اليدوي)`, ok: false, pts, awardedPts: 0, pendingManual: true };
         }
-        autoRawPoints += pts;
         const awardedPts = ok ? pts : 0;
-        earnedRawPoints += awardedPts;
+        earnedPoints += awardedPts;
         return { q: item.q, chosenLabel, rightLabel, ok, pts, awardedPts, pendingManual: false };
       }
 
@@ -506,9 +504,8 @@ window.QuizEngine = (function () {
           hasPendingManual = true;
           return { q: item.q, chosenLabel, rightLabel: `${rightLabel} (بانتظار التصحيح اليدوي)`, ok: false, pts, awardedPts: 0, pendingManual: true };
         }
-        autoRawPoints += pts;
         const awardedPts = ok ? pts : 0;
-        earnedRawPoints += awardedPts;
+        earnedPoints += awardedPts;
         return { q: item.q, chosenLabel, rightLabel, ok, pts, awardedPts, pendingManual: false };
       }
 
@@ -526,18 +523,21 @@ window.QuizEngine = (function () {
       };
     });
 
-    const pct = autoRawPoints > 0 ? Math.round((earnedRawPoints / autoRawPoints) * 100) : 0;
-    const scaledScore = autoRawPoints > 0 ? Number(((earnedRawPoints / autoRawPoints) * totalScale).toFixed(2)) : 0;
+    const finalScale = explicitScale || (totalQuestionPoints > 0 ? totalQuestionPoints : 1);
+    const ratio = totalQuestionPoints > 0 ? earnedPoints / totalQuestionPoints : 0;
+    const score = explicitScale
+      ? Number((ratio * explicitScale).toFixed(2))
+      : Number(earnedPoints.toFixed(2));
+    const pct = totalQuestionPoints > 0 ? Math.round((earnedPoints / totalQuestionPoints) * 100) : 0;
 
     return {
-      pct,
-      scaledScore,
-      totalScale,
-      earnedRawPoints,
+      score,
+      earnedPoints,
       totalQuestionPoints,
+      finalScale,
+      pct,
       details,
-      hasPendingManual,
-      autoRawPoints
+      hasPendingManual
     };
   }
 
