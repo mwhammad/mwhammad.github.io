@@ -18,6 +18,15 @@
       --border: rgba(212, 175, 55, 0.35);
     }
 
+    body.day-mode {
+      --bg-dark: #eef4ff;
+      --card-dark: rgba(255, 255, 255, 0.94);
+      --card-inner: rgba(241, 246, 255, 0.96);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(37, 99, 235, 0.25);
+    }
+
     * { box-sizing: border-box; }
 
     body {
@@ -28,9 +37,14 @@
       line-height: 1.7;
       min-height: 100vh;
       position: relative;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* شريط تقدم أزرق علوي فوري أثناء الدخول والتنقل والمزامنة */
+    body.day-mode {
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #f8fafc 100%);
+    }
+
+    /* شريط تقدم أزرق علوي فوري */
     #topProgressBar {
       position: fixed;
       top: 0;
@@ -45,8 +59,47 @@
       pointer-events: none;
     }
 
-    #topProgressBar.active {
-      opacity: 1;
+    #topProgressBar.active { opacity: 1; }
+
+    /* طبقة تأثيرات الطقس (شمس / مطر) */
+    #weatherFxLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sun-glow-orb {
+      position: absolute;
+      top: -55px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.52) 0%, rgba(251, 146, 60, 0.2) 55%, transparent 72%);
+      filter: blur(4px);
+      animation: sunPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunPulse {
+      from { transform: translateX(-50%) scale(0.95); opacity: 0.78; }
+      to { transform: translateX(-50%) scale(1.08); opacity: 1; }
+    }
+
+    .rain-drop {
+      position: absolute;
+      top: -20px;
+      width: 2px;
+      height: 16px;
+      background: linear-gradient(to bottom, transparent, rgba(125, 211, 252, 0.75));
+      border-radius: 999px;
+      animation: rainFall linear infinite;
+    }
+
+    @keyframes rainFall {
+      to { transform: translateY(105vh); }
     }
 
     .bg-layer {
@@ -54,9 +107,9 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      opacity: 0.25;
+      opacity: 0.22;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
     }
 
     .hidden { display: none !important; }
@@ -68,36 +121,86 @@
       align-items: center;
       justify-content: center;
       padding: 24px 14px;
+      position: relative;
+      z-index: 2;
     }
 
     .arch-card {
-      width: min(560px, 96%);
+      width: min(600px, 96%);
       background: linear-gradient(180deg, rgba(13, 31, 60, 0.95), rgba(7, 19, 36, 0.97));
       border: 2px solid var(--gold);
-      border-radius: 170px 170px 22px 22px;
-      padding: 36px 26px 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(212, 175, 55, 0.14);
+      border-radius: 28px;
+      padding: 24px 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(212, 175, 55, 0.14);
       text-align: center;
     }
 
-    .arch-title {
-      margin: 0;
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--gold-soft);
+    body.day-mode .arch-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #2563eb;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
     }
 
-    .arch-sub {
-      margin: 4px 0 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
+    /* بطاقة الطقس والتحية والساعة في البوابة */
+    .gate-weather-widget {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.28), rgba(14, 165, 233, 0.18));
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: right;
     }
+
+    body.day-mode .gate-weather-widget {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border-color: #93c5fd;
+    }
+
+    .gw-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gw-greeting { font-size: 1.05rem; font-weight: 800; color: var(--gold-soft); }
+    body.day-mode .gw-greeting { color: #1e3a8a; }
+
+    .gw-clock { font-size: 0.95rem; font-weight: 800; }
+
+    .gw-days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .gw-day-card {
+      background: rgba(7, 19, 36, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 6px 5px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    body.day-mode .gw-day-card {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .arch-title { margin: 0; font-size: 1.55rem; font-weight: 800; color: var(--gold-soft); }
+    body.day-mode .arch-title { color: #0f172a; }
+
+    .arch-sub { margin: 4px 0 12px; color: var(--muted); font-size: 0.9rem; }
 
     .role-tabs-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 14px 0 16px;
+      margin: 12px 0 14px;
     }
 
     .role-tab-btn {
@@ -111,10 +214,22 @@
       cursor: pointer;
     }
 
+    body.day-mode .role-tab-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+
     .role-tab-btn.active {
       background: linear-gradient(135deg, var(--gold), #b88b1e);
       color: #0b1628;
       border-color: var(--gold-soft);
+    }
+
+    body.day-mode .role-tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: #1d4ed8;
     }
 
     .portal-notice-banner {
@@ -128,8 +243,15 @@
       font-weight: 600;
     }
 
+    body.day-mode .portal-notice-banner {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #713f12;
+    }
+
     .field-group { text-align: right; margin-bottom: 10px; }
     .field-group label { display: block; margin-bottom: 4px; font-size: 0.88rem; font-weight: 700; color: var(--gold-soft); }
+    body.day-mode .field-group label { color: #1e3a8a; }
 
     input[type="text"],
     input[type="email"],
@@ -147,6 +269,19 @@
       color: #f8fafc;
       font-size: 0.94rem;
       font-family: inherit;
+    }
+
+    body.day-mode input[type="text"],
+    body.day-mode input[type="email"],
+    body.day-mode input[type="password"],
+    body.day-mode input[type="number"],
+    body.day-mode input[type="datetime-local"],
+    body.day-mode input[type="file"],
+    body.day-mode select.select,
+    body.day-mode textarea {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #94a3b8;
     }
 
     input[type="color"] {
@@ -175,9 +310,12 @@
     .btn-primary { background: #1d4ed8; color: #fff; }
     .btn-teal { background: #0f766e; color: #fff; }
     .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid var(--border); }
+    body.day-mode .btn-dark { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
     .btn-danger { background: #b91c1c; color: #fff; }
     .btn-ai { background: linear-gradient(135deg, #4f46e5, #0d9488); color: #fff; }
     .full { width: 100%; margin-top: 8px; }
+
+    #appSection { position: relative; z-index: 2; }
 
     .dash-topbar {
       background: rgba(8, 20, 39, 0.95);
@@ -191,6 +329,11 @@
       position: sticky;
       top: 0;
       z-index: 20;
+    }
+
+    body.day-mode .dash-topbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom-color: #cbd5e1;
     }
 
     .dash-brand { display: flex; align-items: center; gap: 10px; }
@@ -213,7 +356,6 @@
 
     @media (max-width: 900px) {
       .dash-shell { grid-template-columns: 1fr; }
-      .arch-card { border-radius: 26px; }
     }
 
     .sidebar-panel {
@@ -237,9 +379,20 @@
       cursor: pointer;
     }
 
+    body.day-mode .side-nav-btn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
     .side-nav-btn.active {
       background: linear-gradient(135deg, var(--gold), #b88b1e);
       color: #0b1628;
+    }
+
+    body.day-mode .side-nav-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
     }
 
     .panel {
@@ -263,6 +416,7 @@
     }
 
     .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--gold-soft); }
+    body.day-mode .stat-num { color: #1d4ed8; }
 
     .course-cards-grid {
       display: grid;
@@ -281,6 +435,7 @@
     }
 
     .course-box strong { display: block; color: var(--gold-soft); margin-bottom: 4px; }
+    body.day-mode .course-box strong { color: #1e3a8a; }
 
     .row-head {
       display: flex;
@@ -324,6 +479,12 @@
       font-weight: 800;
     }
 
+    body.day-mode .countdown {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border-color: #60a5fa;
+    }
+
     .msg-ok {
       margin-top: 10px;
       padding: 10px 14px;
@@ -333,6 +494,8 @@
       color: #bbf7d0;
       font-weight: 700;
     }
+
+    body.day-mode .msg-ok { color: #14532d; background: #dcfce7; border-color: #22c55e; }
 
     .msg-err {
       margin-top: 10px;
@@ -344,10 +507,13 @@
       font-weight: 700;
     }
 
+    body.day-mode .msg-err { color: #7f1d1d; background: #fee2e2; border-color: #ef4444; }
+
     .table-wrap { overflow-x: auto; margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; }
     th, td { border: 1px solid rgba(212, 175, 55, 0.28); padding: 9px 10px; text-align: right; }
     th { background: rgba(15, 36, 68, 0.95); color: var(--gold-soft); }
+    body.day-mode th { background: #e2e8f0; color: #0f172a; }
 
     .cert-sheet {
       margin-top: 16px;
@@ -370,10 +536,36 @@
 </head>
 <body>
   <div id="topProgressBar"></div>
+  <div id="weatherFxLayer"></div>
   <div id="bgLayer" class="bg-layer"></div>
 
   <section id="gateSection" class="gate-screen">
     <div class="arch-card">
+      <div class="gate-weather-widget">
+        <div class="gw-top">
+          <div>
+            <div id="gwGreeting" class="gw-greeting">صباح الخير</div>
+            <div id="gwCityLabel" class="muted">طقس فلسطين — غزة</div>
+          </div>
+          <div style="text-align:left;">
+            <div id="gwClock" class="gw-clock">--:--</div>
+            <div id="gwDate" class="muted"></div>
+          </div>
+        </div>
+        <div class="row-head" style="margin-top:8px;">
+          <select id="gwCitySelect" class="select" style="width:auto;padding:5px 10px;font-size:0.84rem;">
+            <option value="gaza" selected>غزة (فلسطين)</option>
+            <option value="deir_al_balah">دير البلح — الوسطى (فلسطين)</option>
+            <option value="jerusalem">القدس (فلسطين)</option>
+            <option value="ramallah">رام الله (فلسطين)</option>
+            <option value="nablus">نابلس (فلسطين)</option>
+            <option value="hebron">الخليل (فلسطين)</option>
+          </select>
+          <button id="gateThemeToggleBtn" class="btn btn-dark" style="padding:5px 10px;font-size:0.82rem;" type="button">وضع نهاري / ليلي</button>
+        </div>
+        <div id="gwForecastGrid" class="gw-days-grid"></div>
+      </div>
+
       <h1 id="gateSiteTitle" class="arch-title">البوابة الأكاديمية الشاملة</h1>
       <p id="gateSubTitle" class="arch-sub">منصة رعاية ذوي الاحتياجات الخاصة — تسجيل الدخول الموحد</p>
 
@@ -442,6 +634,7 @@
       </div>
       <div class="row-head">
         <span id="cloudBadge" class="countdown">تخزين سحابي نشط</span>
+        <button id="topThemeToggleBtn" class="btn btn-dark" type="button">وضع نهاري / ليلي</button>
         <img id="topLogoLeft" class="dash-logo hidden" alt="شعار" />
         <button id="switchAccountBtn" class="btn btn-dark" type="button">تبديل الحساب</button>
         <button id="logoutBtn" class="btn btn-danger" type="button">تسجيل الخروج</button>
@@ -459,7 +652,17 @@
     (function () {
       const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
       const ADMIN_PASSCODE = "admin2026";
-      const STORAGE_KEY = "special_ed_comprehensive_v2";
+      const STORAGE_KEY = "special_ed_comprehensive_v3";
+      const THEME_PREF_KEY = "portal_theme_mode";
+
+      const PALESTINE_CITIES = {
+        gaza: { name: "غزة", lat: 31.5017, lon: 34.4668 },
+        deir_al_balah: { name: "دير البلح", lat: 31.418, lon: 34.351 },
+        jerusalem: { name: "القدس", lat: 31.7683, lon: 35.2137 },
+        ramallah: { name: "رام الله", lat: 31.9038, lon: 35.2034 },
+        nablus: { name: "نابلس", lat: 32.2211, lon: 35.2544 },
+        hebron: { name: "الخليل", lat: 31.5326, lon: 35.0998 }
+      };
 
       let progressTimer = null;
       function startBlueProgress() {
@@ -489,6 +692,122 @@
           return await fetch(url, { ...options, signal: ctrl.signal });
         } finally {
           clearTimeout(tid);
+        }
+      }
+
+      function applyThemeMode(mode) {
+        const isDay = mode === "day";
+        document.body.classList.toggle("day-mode", isDay);
+        try { localStorage.setItem(THEME_PREF_KEY, isDay ? "day" : "night"); } catch (_) {}
+        const label = isDay ? "الوضع الليلي" : "الوضع النهاري";
+        const b1 = document.getElementById("gateThemeToggleBtn");
+        const b2 = document.getElementById("topThemeToggleBtn");
+        if (b1) b1.textContent = label;
+        if (b2) b2.textContent = label;
+      }
+
+      function toggleThemeMode() {
+        const cur = document.body.classList.contains("day-mode") ? "day" : "night";
+        applyThemeMode(cur === "day" ? "night" : "day");
+      }
+
+      function decodeWeatherCode(code) {
+        const c = Number(code);
+        if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c)) {
+          return { text: "ممطر", icon: "🌧️", isRain: true, isSun: false };
+        }
+        if (c === 0) {
+          return { text: "مشمس", icon: "☀️", isRain: false, isSun: true };
+        }
+        if ([1, 2].includes(c)) {
+          return { text: "غائم جزئياً", icon: "⛅", isRain: false, isSun: true };
+        }
+        return { text: "غائم", icon: "☁️", isRain: false, isSun: false };
+      }
+
+      function renderWeatherEffects(isRain, isSun) {
+        const layer = document.getElementById("weatherFxLayer");
+        if (!layer) return;
+        layer.innerHTML = "";
+        if (isRain) {
+          for (let i = 0; i < 42; i += 1) {
+            const drop = document.createElement("div");
+            drop.className = "rain-drop";
+            drop.style.left = `${Math.random() * 100}%`;
+            drop.style.animationDuration = `${0.65 + Math.random() * 0.55}s`;
+            drop.style.animationDelay = `${Math.random() * 1.2}s`;
+            layer.appendChild(drop);
+          }
+        } else if (isSun) {
+          const sun = document.createElement("div");
+          sun.className = "sun-glow-orb";
+          layer.appendChild(sun);
+        }
+      }
+
+      function updateClockAndGreeting() {
+        const now = new Date();
+        const hour = now.getHours();
+        const greetEl = document.getElementById("gwGreeting");
+        const clockEl = document.getElementById("gwClock");
+        const dateEl = document.getElementById("gwDate");
+        if (greetEl) greetEl.textContent = hour < 12 ? "صباح الخير" : "مساء الخير";
+        if (clockEl) clockEl.textContent = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        if (dateEl) dateEl.textContent = now.toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      }
+
+      async function loadPalestineWeather(cityKey = "gaza") {
+        const city = PALESTINE_CITIES[cityKey] || PALESTINE_CITIES.gaza;
+        const labelEl = document.getElementById("gwCityLabel");
+        const gridEl = document.getElementById("gwForecastGrid");
+        if (labelEl) labelEl.textContent = `طقس فلسطين — ${city.name}`;
+
+        const fallbackDays = [
+          { day: "اليوم", max: 21, min: 13, code: 1 },
+          { day: "الغد", max: 20, min: 12, code: 0 },
+          { day: "السبت", max: 18, min: 11, code: 61 },
+          { day: "الأحد", max: 19, min: 12, code: 2 },
+          { day: "الإثنين", max: 22, min: 13, code: 0 }
+        ];
+
+        const drawForecast = (items) => {
+          if (!gridEl) return;
+          const firstInfo = decodeWeatherCode(items[0].code);
+          renderWeatherEffects(firstInfo.isRain, firstInfo.isSun);
+          gridEl.innerHTML = items.slice(0, 5).map((d) => {
+            const st = decodeWeatherCode(d.code);
+            return `
+              <div class="gw-day-card">
+                <div><strong>${d.day}</strong></div>
+                <div style="font-size:1.1rem;">${st.icon}</div>
+                <div>${d.max}° / ${d.min}°</div>
+                <div class="muted" style="font-size:0.72rem;">${st.text}</div>
+              </div>
+            `;
+          }).join("");
+        };
+
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FGaza&forecast_days=5`;
+          const res = await fetchFast(url, {}, 3500);
+          if (!res.ok) throw new Error("weather");
+          const data = await res.json();
+          const d = data.daily;
+          if (!d || !Array.isArray(d.time) || !d.time.length) throw new Error("nodata");
+
+          const mapped = d.time.map((iso, idx) => {
+            const dt = new Date(`${iso}T12:00:00`);
+            const dayName = idx === 0 ? "اليوم" : dt.toLocaleDateString("ar-EG", { weekday: "short" });
+            return {
+              day: dayName,
+              max: Math.round(d.temperature_2m_max[idx]),
+              min: Math.round(d.temperature_2m_min[idx]),
+              code: d.weather_code[idx]
+            };
+          });
+          drawForecast(mapped);
+        } catch (_) {
+          drawForecast(fallbackDays);
         }
       }
 
@@ -654,6 +973,7 @@
       let db = JSON.parse(JSON.stringify(DEFAULT_DB));
       let activeNav = "overview";
       let draftManualQs = [];
+      let adminDraftQs = [];
       let readLectureIds = [];
 
       function saveLocal() {
@@ -791,7 +1111,9 @@
                 to_email: studentEmail,
                 student_email: studentEmail,
                 student_name: studentName,
-                uni_id: uniId,
+                uni_id: uniId || "غير محدد",
+                student_id: uniId || "غير محدد",
+                portal_name: db.settings.siteTitle || "منصة رعاية ذوي الاحتياجات الخاصة",
                 exam_title: examTitle,
                 score: scoreText
               }
@@ -888,7 +1210,6 @@
         }
       }
 
-      /* خانة إرسال الدرجات فوق سجل الدرجات */
       function renderSendGradesTopBoxHTML(prefixId, rows) {
         const optionsHtml = rows.length
           ? rows.map((r, i) => {
@@ -955,7 +1276,7 @@
         return `
           <div class="panel">
             <h3>مراجعة اختبار الطالب والنتائج بالرقم الجامعي</h3>
-            <p class="muted">أدخل الرقم الجامعي للطالب لعرض الاسم، حالة الاختبار (مقدم أو غير مقدم)، الأسئلة مع التصحيح، والتحكم بإظهار أو إخفاء النتيجة.</p>
+            <p class="muted">أدخل الرقم الجامعي للطالب لعرض الاسم، حالة الاختبار، الأسئلة مع التصحيح، والتحكم بإظهار أو إخفاء النتيجة والشهادة.</p>
             <div class="grid-2">
               <div>
                 <label for="${prefixId}_lookupUniId">الرقم الجامعي للطالب</label>
@@ -1021,13 +1342,13 @@
                   <div>
                     <strong>اسم الطالب:</strong> ${rec.studentName} | <strong>الرقم الجامعي:</strong> ${rec.uniId} | <strong>حالة الاختبار:</strong> مقدم
                     <div class="muted">الاختبار: ${rec.chapterTitle} — الدرجة: ${rec.scaledScore ?? rec.pct} / ${rec.totalScale ?? 100} (${rec.pct}%) — التقدير: ${rec.rating}</div>
-                    <div class="muted">ملاحظات التسليم: ${rec.notes || "تسليم طبيعي"}</div>
+                    <div class="muted">حالة النتيجة والشهادة للطالب: ${isHiddenRes ? "محجوبة (نتيجة + شهادة)" : "مسموحة"}</div>
                   </div>
                   <div class="row-head">
                     ${
                       allowToggleResult
                         ? `<button class="btn ${isHiddenRes ? "btn-teal" : "btn-dark"} toggle-res-vis-btn" data-gidx="${globalIdx}" type="button">
-                             ${isHiddenRes ? "إظهار النتيجة للطالب" : "إخفاء النتيجة عن الطالب"}
+                             ${isHiddenRes ? "السماح بظهور النتيجة والشهادة" : "منع ظهور النتيجة والشهادة"}
                            </button>`
                         : ""
                     }
@@ -1068,7 +1389,6 @@
         btn.onclick = runLookup;
       }
 
-      /* تحكم المدرس والمدير بإيقاف أو حذف اختبارات الفصول وحذف الاختبارات اليدوية */
       function renderQuizControlPanelHTML(prefixId, canControlChapters = true) {
         const manuals = db.settings.manualQuizzes || [];
         return `
@@ -1190,7 +1510,7 @@
                     <th>الدرجة</th>
                     <th>التقدير</th>
                     <th>الحالة / الملاحظات</th>
-                    ${allowToggleVis ? `<th>النتيجة للطالب</th>` : ""}
+                    ${allowToggleVis ? `<th>النتيجة والشهادة</th>` : ""}
                     ${allowEdit || allowEmail ? `<th class="no-print">إجراءات</th>` : ""}
                   </tr>
                 </thead>
@@ -1207,7 +1527,7 @@
                               <td>${scoreDisp}</td>
                               <td>${r.rating}</td>
                               <td>${r.notes || "مقدم"}</td>
-                              ${allowToggleVis ? `<td>${r.resultHidden ? "مخفية" : "ظاهرة"}</td>` : ""}
+                              ${allowToggleVis ? `<td>${r.resultHidden ? "محجوبة" : "ظاهرة"}</td>` : ""}
                               ${
                                 allowEdit || allowEmail
                                   ? `<td class="no-print">
@@ -1345,7 +1665,7 @@
               </div>
               <div class="grid-4" style="margin-top:12px;">
                 <div class="stat-card"><div class="stat-num">8</div><div class="muted">فصول المقرر</div></div>
-                <div class="stat-card"><div class="stat-num">${visibleResults.length}</div><div class="muted">نتائج معتمدة ظاهرة</div></div>
+                <div class="stat-card"><div class="stat-num">${visibleResults.length}</div><div class="muted">نتائج مسموحة ظاهرة</div></div>
                 <div class="stat-card"><div class="stat-num">${(s.manualQuizzes || []).length + 8}</div><div class="muted">اختبارات المنصة</div></div>
                 <div class="stat-card"><div class="stat-num">${avgPct}%</div><div class="muted">المتوسط الحالي</div></div>
               </div>
@@ -1674,6 +1994,7 @@
         }
 
         if (activeNav === "results") {
+          const allowedCerts = visibleResults.filter((r) => !r.resultHidden && r.hasCert && sp.canViewCertificates !== false);
           main.innerHTML = `
             <div class="panel">
               <h3>النتائج والتغذية الراجعة والشهادات</h3>
@@ -1696,7 +2017,7 @@
                                      <td>${r.notes || "معتمدة"}</td>
                                    </tr>
                                  `).join("")
-                               : `<tr><td colspan="4">لا توجد نتائج ظاهرة حالياً (قد تكون قيد المراجعة أو مخفية من المدرس/المدير)</td></tr>`
+                               : `<tr><td colspan="4">لا توجد نتائج مسموحة بالظهور حالياً (بانتظار سماح المدرس أو المدير)</td></tr>`
                            }
                          </tbody>
                        </table>
@@ -1716,20 +2037,19 @@
 
           const certListEl = document.getElementById("stCertList");
           if (certListEl) {
-            const certs = visibleResults.filter((r) => r.hasCert);
-            certListEl.innerHTML = certs.length
-              ? certs.map((c, idx) => `
+            certListEl.innerHTML = allowedCerts.length
+              ? allowedCerts.map((c, idx) => `
                   <div class="cert-card">
                     <strong>${c.chapterTitle}</strong>
                     <div class="muted">الدرجة: ${c.pct}% — ${c.rating}</div>
                     <button class="btn btn-gold full open-cert-btn" data-cidx="${idx}" type="button">عرض الشهادة</button>
                   </div>
                 `).join("")
-              : `<div class="muted">لا توجد شهادات مستحقة بعد.</div>`;
+              : `<div class="muted">لا توجد شهادات متاحة حالياً (تظهر فقط عند اعتماد النتيجة والسماح بها من المدرس أو المدير).</div>`;
 
             certListEl.querySelectorAll(".open-cert-btn").forEach((b) => {
               b.onclick = () => {
-                const c = certs[Number(b.dataset.cidx)];
+                const c = allowedCerts[Number(b.dataset.cidx)];
                 document.getElementById("stCertView").innerHTML = `
                   <div class="cert-sheet">
                     <h3>﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾</h3>
@@ -2101,7 +2421,7 @@
 
         const navItems = [
           { id: "overview", label: "الإحصائيات والمراجعة" },
-          { id: "ai", label: "الذكاء الاصطناعي" },
+          { id: "ai", label: "الذكاء الاصطناعي وإضافة الاختبارات" },
           { id: "accounts", label: "الحسابات والصلاحيات" },
           { id: "content", label: "الاختبارات والدرجات والبريد" },
           { id: "appearance", label: "المظهر والخلفية والبريد" }
@@ -2146,6 +2466,31 @@
         if (activeNav === "ai") {
           main.innerHTML = `
             <div class="panel">
+              <h3>إضافة اختبار جديد مباشرة من لوحة المدير</h3>
+              <label for="admAddQuizTitle">عنوان الاختبار</label>
+              <input id="admAddQuizTitle" type="text" placeholder="مثال: اختبار منتصف الفصل" />
+              <div class="grid-4">
+                <div><label for="admAddQuizScale">درجة الاختبار (1-100)</label><input id="admAddQuizScale" type="number" min="1" max="100" value="100" /></div>
+                <div><label for="admAddQuizDur">المدة (دقائق)</label><input id="admAddQuizDur" type="number" min="1" value="20" /></div>
+                <div><label for="admAddQuizQPts">نقاط السؤال</label><input id="admAddQuizQPts" type="number" min="0.5" step="0.5" value="2" /></div>
+                <div><label for="admAddQuizKind">نوع السؤال</label><select id="admAddQuizKind" class="select"><option value="mcq">اختيار من متعدد</option><option value="tf">صح وخطأ</option><option value="fill">أكمل</option><option value="essay">مقالي</option></select></div>
+              </div>
+              <div class="grid-2">
+                <div><label for="admAddQuizOpen">وقت الفتح</label><input id="admAddQuizOpen" type="datetime-local" /></div>
+                <div><label for="admAddQuizClose">وقت الإغلاق</label><input id="admAddQuizClose" type="datetime-local" /></div>
+              </div>
+              <label for="admAddQuizQBody">نص السؤال</label>
+              <input id="admAddQuizQBody" type="text" placeholder="اكتب نص السؤال..." />
+              <label for="admAddQuizQOpts">خيارات الاختيار من متعدد (مفصولة بـ |)</label>
+              <input id="admAddQuizQOpts" type="text" placeholder="خيار 1 | خيار 2 | خيار 3" />
+              <label for="admAddQuizQAns">الإجابة الصحيحة (رقم الخيار لـ MCQ أو صح/خطأ أو نص أكمل)</label>
+              <input id="admAddQuizQAns" type="text" placeholder="1" />
+              <button id="admPushQBtn" class="btn btn-dark full" type="button">إضافة السؤال إلى الاختبار</button>
+              <div id="admQDraftList" class="item-box"></div>
+              <button id="admSaveNewQuizBtn" class="btn btn-gold full" type="button">اعتماد وحفظ الاختبار الجديد</button>
+            </div>
+
+            <div class="panel">
               <h3>الذكاء الاصطناعي لتصميم الاختبارات وتعديل إعدادات الصفحة</h3>
               <label for="admAiTitle">عنوان الاختبار</label>
               <input id="admAiTitle" type="text" placeholder="مثال: اختبار شامل" />
@@ -2169,6 +2514,59 @@
           `;
 
           const say = (t) => { const el = document.getElementById("admAiFeedback"); el.textContent = t; el.classList.remove("hidden"); };
+          const renderAdminDraft = () => {
+            document.getElementById("admQDraftList").innerHTML = adminDraftQs.length
+              ? adminDraftQs.map((q, i) => `<div>${i + 1}. ${q.q} (${q.points} نقاط)</div>`).join("")
+              : `<div class="muted">لم تُضف أسئلة بعد.</div>`;
+          };
+          renderAdminDraft();
+
+          document.getElementById("admPushQBtn").onclick = () => {
+            const qText = document.getElementById("admAddQuizQBody").value.trim();
+            if (!qText) return;
+            const pts = Math.max(0.5, Number(document.getElementById("admAddQuizQPts").value) || 2);
+            const kind = document.getElementById("admAddQuizKind").value;
+            const rawAns = document.getElementById("admAddQuizQAns").value.trim();
+            if (kind === "mcq") {
+              const opts = document.getElementById("admAddQuizQOpts").value.split("|").map((x) => x.trim()).filter(Boolean);
+              if (opts.length < 2) return;
+              const ansIdx = Math.max(0, Math.min(opts.length - 1, (Number(rawAns) || 1) - 1));
+              adminDraftQs.push({ type: "mcq", q: qText, options: opts, answer: ansIdx, points: pts, manualGrade: false });
+            } else if (kind === "tf") {
+              adminDraftQs.push({ type: "tf", q: qText, answer: rawAns === "صح" || rawAns.toLowerCase() === "true", points: pts, manualGrade: false });
+            } else if (kind === "fill") {
+              adminDraftQs.push({ type: "fill", q: qText, answer: rawAns, points: pts, manualGrade: !rawAns });
+            } else {
+              adminDraftQs.push({ type: "essay", q: qText, answer: "", points: pts, manualGrade: true });
+            }
+            document.getElementById("admAddQuizQBody").value = "";
+            document.getElementById("admAddQuizQOpts").value = "";
+            document.getElementById("admAddQuizQAns").value = "";
+            renderAdminDraft();
+          };
+
+          document.getElementById("admSaveNewQuizBtn").onclick = () => {
+            const title = document.getElementById("admAddQuizTitle").value.trim();
+            if (!title || !adminDraftQs.length) return;
+            const scale = Math.max(1, Math.min(100, Number(document.getElementById("admAddQuizScale").value) || 100));
+            const dur = Math.max(1, Number(document.getElementById("admAddQuizDur").value) || 20);
+            const openAt = document.getElementById("admAddQuizOpen").value;
+            const closeAt = document.getElementById("admAddQuizClose").value;
+            s.manualQuizzes.push({
+              title,
+              durationMinutes: dur,
+              attemptsAllowed: 1,
+              totalScoreScale: scale,
+              openAt,
+              closeAt,
+              questions: [...adminDraftQs]
+            });
+            adminDraftQs = [];
+            document.getElementById("admAddQuizTitle").value = "";
+            renderAdminDraft();
+            pushSettings();
+            say(`تم إضافة وحفظ الاختبار "${title}" بنجاح.`);
+          };
 
           document.getElementById("admAiBuildBtn").onclick = () => {
             const title = document.getElementById("admAiTitle").value.trim() || "اختبار ذكي";
@@ -2220,7 +2618,7 @@
                   <label class="check-row"><input id="sp_sum" type="checkbox" ${sp.canViewSummaries !== false ? "checked" : ""} /><span>الملخصات</span></label>
                   <label class="check-row"><input id="sp_lec" type="checkbox" ${sp.canViewLectures !== false ? "checked" : ""} /><span>المحاضرات</span></label>
                   <label class="check-row"><input id="sp_quiz" type="checkbox" ${sp.canTakeQuizzes !== false ? "checked" : ""} /><span>الاختبارات</span></label>
-                  <label class="check-row"><input id="sp_cert" type="checkbox" ${sp.canViewCertificates !== false ? "checked" : ""} /><span>الشهادات</span></label>
+                  <label class="check-row"><input id="sp_cert" type="checkbox" ${sp.canViewCertificates !== false ? "checked" : ""} /><span>الشهادات (تظهر فقط عند السماح بالنتيجة)</span></label>
                   <label class="check-row"><input id="sp_grades" type="checkbox" ${sp.canViewGradeSheet !== false ? "checked" : ""} /><span>النتائج وكشف الدرجات</span></label>
                 </div>
 
@@ -2231,7 +2629,7 @@
                   <label class="check-row"><input id="tp_ent" type="checkbox" ${tp.canViewStudentEntries !== false ? "checked" : ""} /><span>عرض سجل دخول الطلبة</span></label>
                   <label class="check-row"><input id="tp_q" type="checkbox" ${tp.canManageQuestions !== false ? "checked" : ""} /><span>بناء الاختبارات والأسئلة</span></label>
                   <label class="check-row"><input id="tp_ai" type="checkbox" ${tp.canUseAiBuilder !== false ? "checked" : ""} /><span>الذكاء الاصطناعي للاختبارات</span></label>
-                  <label class="check-row"><input id="tp_vis" type="checkbox" ${tp.canToggleResultVisibility !== false ? "checked" : ""} /><span>إظهار / إخفاء النتيجة للطالب</span></label>
+                  <label class="check-row"><input id="tp_vis" type="checkbox" ${tp.canToggleResultVisibility !== false ? "checked" : ""} /><span>إظهار / إخفاء النتيجة والشهادة للطالب</span></label>
                   <label class="check-row"><input id="tp_chq" type="checkbox" ${tp.canControlChapterQuizzes !== false ? "checked" : ""} /><span>إيقاف أو حذف اختبارات الفصول</span></label>
                 </div>
               </div>
@@ -2462,6 +2860,25 @@
       document.addEventListener("DOMContentLoaded", () => {
         loadLocal();
         applyThemeAndGate();
+
+        try {
+          const savedTheme = localStorage.getItem(THEME_PREF_KEY) || "night";
+          applyThemeMode(savedTheme);
+        } catch (_) {
+          applyThemeMode("night");
+        }
+
+        updateClockAndGreeting();
+        setInterval(updateClockAndGreeting, 1000);
+        loadPalestineWeather("gaza");
+
+        const citySel = document.getElementById("gwCitySelect");
+        if (citySel) citySel.onchange = () => loadPalestineWeather(citySel.value);
+
+        const gThemeBtn = document.getElementById("gateThemeToggleBtn");
+        const tThemeBtn = document.getElementById("topThemeToggleBtn");
+        if (gThemeBtn) gThemeBtn.onclick = toggleThemeMode;
+        if (tThemeBtn) tThemeBtn.onclick = toggleThemeMode;
 
         const setRoleTab = (r) => {
           document.getElementById("tabStudentBtn").classList.toggle("active", r === "student");
