@@ -448,7 +448,7 @@ window.QuizEngine = (function () {
 
   function gradeQuestions(questions, formEl, options = {}) {
     const forceManual = Boolean(options.forceManualGrading);
-    const totalScale = Number(options.totalScale || 100);
+    const totalScale = Math.max(1, Math.min(100, Number(options.totalScale || 100)));
 
     let earnedRawPoints = 0;
     let autoRawPoints = 0;
