@@ -54,7 +54,7 @@
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
       z-index: 9999;
       opacity: 0;
-      transition: width 0.25s ease, opacity 0.25s ease;
+      transition: width 0.2s ease, opacity 0.2s ease;
       pointer-events: none;
     }
 
@@ -128,7 +128,7 @@
       background: linear-gradient(180deg, rgba(13, 31, 60, 0.95), rgba(7, 19, 36, 0.97));
       border: 2px solid var(--gold);
       border-radius: 28px;
-      padding: 24px 22px 24px;
+      padding: 24px 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(212, 175, 55, 0.14);
       text-align: center;
     }
@@ -153,17 +153,9 @@
       border-color: #93c5fd;
     }
 
-    .gw-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .gw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .gw-greeting { font-size: 1.05rem; font-weight: 800; color: var(--gold-soft); }
     body.day-mode .gw-greeting { color: #1e3a8a; }
-
     .gw-clock { font-size: 0.95rem; font-weight: 800; }
 
     .gw-days-grid {
@@ -190,15 +182,9 @@
 
     .arch-title { margin: 0; font-size: 1.55rem; font-weight: 800; color: var(--gold-soft); }
     body.day-mode .arch-title { color: #0f172a; }
-
     .arch-sub { margin: 4px 0 12px; color: var(--muted); font-size: 0.9rem; }
 
-    .role-tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0 14px;
-    }
+    .role-tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 14px; }
 
     .role-tab-btn {
       background: rgba(15, 36, 68, 0.9);
@@ -211,23 +197,9 @@
       cursor: pointer;
     }
 
-    body.day-mode .role-tab-btn {
-      background: #e2e8f0;
-      color: #0f172a;
-      border-color: #94a3b8;
-    }
-
-    .role-tab-btn.active {
-      background: linear-gradient(135deg, var(--gold), #b88b1e);
-      color: #0b1628;
-      border-color: var(--gold-soft);
-    }
-
-    body.day-mode .role-tab-btn.active {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
+    body.day-mode .role-tab-btn { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+    .role-tab-btn.active { background: linear-gradient(135deg, var(--gold), #b88b1e); color: #0b1628; border-color: var(--gold-soft); }
+    body.day-mode .role-tab-btn.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border-color: #1d4ed8; }
 
     .portal-notice-banner {
       background: rgba(212, 175, 55, 0.12);
@@ -240,11 +212,7 @@
       font-weight: 600;
     }
 
-    body.day-mode .portal-notice-banner {
-      background: #fef9c3;
-      border-color: #eab308;
-      color: #713f12;
-    }
+    body.day-mode .portal-notice-banner { background: #fef9c3; border-color: #eab308; color: #713f12; }
 
     .field-group { text-align: right; margin-bottom: 10px; }
     .field-group label { display: block; margin-bottom: 4px; font-size: 0.88rem; font-weight: 700; color: var(--gold-soft); }
@@ -281,14 +249,7 @@
       border-color: #94a3b8;
     }
 
-    input[type="color"] {
-      width: 100%;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: transparent;
-      cursor: pointer;
-    }
+    input[type="color"] { width: 100%; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: transparent; cursor: pointer; }
 
     .btn {
       border: none;
@@ -328,40 +289,14 @@
       z-index: 20;
     }
 
-    body.day-mode .dash-topbar {
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom-color: #cbd5e1;
-    }
-
+    body.day-mode .dash-topbar { background: rgba(255, 255, 255, 0.96); border-bottom-color: #cbd5e1; }
     .dash-brand { display: flex; align-items: center; gap: 10px; }
-    .dash-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--gold);
-      background: #fff;
-    }
+    .dash-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold); background: #fff; }
 
-    .dash-shell {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 16px;
-      width: min(1320px, 96%);
-      margin: 18px auto 48px;
-    }
+    .dash-shell { display: grid; grid-template-columns: 250px 1fr; gap: 16px; width: min(1320px, 96%); margin: 18px auto 48px; }
+    @media (max-width: 900px) { .dash-shell { grid-template-columns: 1fr; } }
 
-    @media (max-width: 900px) {
-      .dash-shell { grid-template-columns: 1fr; }
-    }
-
-    .sidebar-panel {
-      background: var(--card-dark);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      height: fit-content;
-    }
+    .sidebar-panel { background: var(--card-dark); border: 1px solid var(--border); border-radius: 14px; padding: 14px; height: fit-content; }
 
     .side-nav-btn {
       width: 100%;
@@ -376,96 +311,28 @@
       cursor: pointer;
     }
 
-    body.day-mode .side-nav-btn {
-      background: #f1f5f9;
-      color: #0f172a;
-      border-color: #cbd5e1;
-    }
+    body.day-mode .side-nav-btn { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+    .side-nav-btn.active { background: linear-gradient(135deg, var(--gold), #b88b1e); color: #0b1628; }
+    body.day-mode .side-nav-btn.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; }
 
-    .side-nav-btn.active {
-      background: linear-gradient(135deg, var(--gold), #b88b1e);
-      color: #0b1628;
-    }
-
-    body.day-mode .side-nav-btn.active {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-    }
-
-    .panel {
-      background: var(--card-dark);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
+    .panel { background: var(--card-dark); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 
-    .stat-card {
-      background: var(--card-inner);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-    }
-
+    .stat-card { background: var(--card-inner); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 14px; text-align: center; }
     .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--gold-soft); }
     body.day-mode .stat-num { color: #1d4ed8; }
 
-    .course-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .course-box {
-      background: var(--card-inner);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      text-align: right;
-    }
-
+    .course-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+    .course-box { background: var(--card-inner); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px; padding: 14px; cursor: pointer; text-align: right; }
     .course-box strong { display: block; color: var(--gold-soft); margin-bottom: 4px; }
     body.day-mode .course-box strong { color: #1e3a8a; }
 
-    .row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 7px 0;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .item-box, .q-box, .corr-item, .cert-card {
-      background: var(--card-inner);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-    }
-
-    .opt-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 6px 0;
-      cursor: pointer;
-    }
+    .row-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 7px 0; cursor: pointer; font-weight: 600; }
+    .item-box, .q-box, .corr-item, .cert-card { background: var(--card-inner); border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+    .opt-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; }
 
     .countdown {
       background: rgba(245, 215, 127, 0.16);
@@ -476,34 +343,12 @@
       font-weight: 800;
     }
 
-    body.day-mode .countdown {
-      background: #dbeafe;
-      color: #1e3a8a;
-      border-color: #60a5fa;
-    }
+    body.day-mode .countdown { background: #dbeafe; color: #1e3a8a; border-color: #60a5fa; }
 
-    .msg-ok {
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: rgba(22, 163, 74, 0.18);
-      border: 1px solid #4ade80;
-      color: #bbf7d0;
-      font-weight: 700;
-    }
-
+    .msg-ok { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(22, 163, 74, 0.18); border: 1px solid #4ade80; color: #bbf7d0; font-weight: 700; }
     body.day-mode .msg-ok { color: #14532d; background: #dcfce7; border-color: #22c55e; }
 
-    .msg-err {
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: rgba(220, 38, 38, 0.2);
-      border: 1px solid #f87171;
-      color: #fecaca;
-      font-weight: 700;
-    }
-
+    .msg-err { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(220, 38, 38, 0.2); border: 1px solid #f87171; color: #fecaca; font-weight: 700; }
     body.day-mode .msg-err { color: #7f1d1d; background: #fee2e2; border-color: #ef4444; }
 
     .table-wrap { overflow-x: auto; margin-top: 10px; }
@@ -512,15 +357,7 @@
     th { background: rgba(15, 36, 68, 0.95); color: var(--gold-soft); }
     body.day-mode th { background: #e2e8f0; color: #0f172a; }
 
-    .cert-sheet {
-      margin-top: 16px;
-      border: 5px double var(--gold);
-      border-radius: 14px;
-      padding: 22px;
-      text-align: center;
-      background: #fffdf7;
-      color: #0f172a;
-    }
+    .cert-sheet { margin-top: 16px; border: 5px double var(--gold); border-radius: 14px; padding: 22px; text-align: center; background: #fffdf7; color: #0f172a; }
 
     @media print {
       body { background: #fff; color: #000; }
@@ -630,7 +467,7 @@
         </div>
       </div>
       <div class="row-head">
-        <span id="cloudBadge" class="countdown">تخزين سحابي نشط</span>
+        <span id="adminCloudBadge" class="countdown hidden">تخزين سحابي نشط</span>
         <button id="topThemeToggleBtn" class="btn btn-dark" type="button">وضع نهاري / ليلي</button>
         <img id="topLogoLeft" class="dash-logo hidden" alt="شعار" />
         <button id="switchAccountBtn" class="btn btn-dark" type="button">تبديل الحساب</button>
@@ -649,7 +486,7 @@
     (function () {
       const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
       const ADMIN_PASSCODE = "admin2026";
-      const STORAGE_KEY = "special_ed_comprehensive_v4";
+      const STORAGE_KEY = "special_ed_comprehensive_v5";
       const THEME_PREF_KEY = "portal_theme_mode";
 
       const PALESTINE_CITIES = {
@@ -666,9 +503,9 @@
         const bar = document.getElementById("topProgressBar");
         if (!bar) return;
         clearTimeout(progressTimer);
-        bar.style.width = "15%";
+        bar.style.width = "18%";
         bar.classList.add("active");
-        setTimeout(() => { if (bar.classList.contains("active")) bar.style.width = "65%"; }, 120);
+        setTimeout(() => { if (bar.classList.contains("active")) bar.style.width = "70%"; }, 80);
       }
 
       function finishBlueProgress() {
@@ -679,10 +516,10 @@
         progressTimer = setTimeout(() => {
           bar.classList.remove("active");
           bar.style.width = "0%";
-        }, 320);
+        }, 220);
       }
 
-      async function fetchFast(url, options = {}, timeoutMs = 3000) {
+      async function fetchFast(url, options = {}, timeoutMs = 2200) {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
@@ -713,12 +550,8 @@
         if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c)) {
           return { text: "ممطر", icon: "🌧️", isRain: true, isSun: false };
         }
-        if (c === 0) {
-          return { text: "مشمس", icon: "☀️", isRain: false, isSun: true };
-        }
-        if ([1, 2].includes(c)) {
-          return { text: "غائم جزئياً", icon: "⛅", isRain: false, isSun: true };
-        }
+        if (c === 0) return { text: "مشمس", icon: "☀️", isRain: false, isSun: true };
+        if ([1, 2].includes(c)) return { text: "غائم جزئياً", icon: "⛅", isRain: false, isSun: true };
         return { text: "غائم", icon: "☁️", isRain: false, isSun: false };
       }
 
@@ -727,7 +560,7 @@
         if (!layer) return;
         layer.innerHTML = "";
         if (isRain) {
-          for (let i = 0; i < 42; i += 1) {
+          for (let i = 0; i < 36; i += 1) {
             const drop = document.createElement("div");
             drop.className = "rain-drop";
             drop.style.left = `${Math.random() * 100}%`;
@@ -786,7 +619,7 @@
 
         try {
           const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FGaza&forecast_days=5`;
-          const res = await fetchFast(url, {}, 3500);
+          const res = await fetchFast(url, {}, 2500);
           if (!res.ok) throw new Error("weather");
           const data = await res.json();
           const d = data.daily;
@@ -902,6 +735,15 @@
         return obj;
       }
 
+      function defaultStructureBlocks() {
+        return [
+          { id: "blk_1", title: "التربية الخاصة والدمج", desc: "مفاهيم الدمج المكاني والاجتماعي والوظيفي وخدمات المساندة.", targetNav: "lectures", visible: true },
+          { id: "blk_2", title: "رعاية الموهوبين والمتفوقين", desc: "برامج الإثراء والتسريع واكتشاف المواهب والقدرات.", targetNav: "lectures", visible: true },
+          { id: "blk_3", title: "الاختبارات والتقويم", desc: "اختبارات إلكترونية مؤقتة مع رصد مباشر حسب الدرجة أو النقاط.", targetNav: "quizzes", visible: true },
+          { id: "blk_4", title: "النتائج وشهادات التفوق", desc: "عرض الدرجات المعتمدة وإصدار شهادات التفوق لمستحقيها.", targetNav: "results", visible: true }
+        ];
+      }
+
       const DEFAULT_DB = {
         settings: {
           siteTitle: "البوابة الأكاديمية الشاملة",
@@ -922,11 +764,12 @@
           passPct: 60,
           certPct: 90,
           emailjs: {
-            enabled: false,
-            serviceId: "",
-            templateId: "",
-            publicKey: ""
+            enabled: true,
+            serviceId: "service_6mv7nhm",
+            templateId: "template_gituv8e",
+            publicKey: "2iqnFUvj6FxQvhr0A"
           },
+          structureBlocks: defaultStructureBlocks(),
           studentsDirectory: [],
           teachers: [
             { name: "أ. محمد حمد", pass: "teacher2026", active: true }
@@ -983,30 +826,37 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
       }
 
+      function normalizeSettingsObj(s) {
+        const src = s && typeof s === "object" ? s : {};
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
+          ...src,
+          emailjs: { ...DEFAULT_DB.settings.emailjs, ...(src.emailjs || {}) },
+          structureBlocks: Array.isArray(src.structureBlocks) && src.structureBlocks.length
+            ? src.structureBlocks
+            : defaultStructureBlocks(),
+          studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...(src.studentPerms || {}) },
+          teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...(src.teacherPerms || {}) },
+          chapters: { ...defaultChaptersCfg(), ...(src.chapters || {}) },
+          studentsDirectory: Array.isArray(src.studentsDirectory) ? src.studentsDirectory : [],
+          teachers: Array.isArray(src.teachers) && src.teachers.length ? src.teachers : DEFAULT_DB.settings.teachers,
+          manualQuizzes: Array.isArray(src.manualQuizzes) ? src.manualQuizzes : [],
+          studySchedule: Array.isArray(src.studySchedule) ? src.studySchedule : DEFAULT_DB.settings.studySchedule,
+          examSchedule: Array.isArray(src.examSchedule) ? src.examSchedule : DEFAULT_DB.settings.examSchedule,
+          availableCourses: Array.isArray(src.availableCourses) ? src.availableCourses : DEFAULT_DB.settings.availableCourses,
+          studentEntries: Array.isArray(src.studentEntries) ? src.studentEntries : [],
+          kickedStudents: Array.isArray(src.kickedStudents) ? src.kickedStudents : []
+        };
+      }
+
       function loadLocal() {
         try {
           const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
           if (raw && typeof raw === "object") {
-            const s = raw.settings || {};
             db = {
               ...JSON.parse(JSON.stringify(DEFAULT_DB)),
               ...raw,
-              settings: {
-                ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
-                ...s,
-                emailjs: { ...DEFAULT_DB.settings.emailjs, ...(s.emailjs || {}) },
-                studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...(s.studentPerms || {}) },
-                teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...(s.teacherPerms || {}) },
-                chapters: { ...defaultChaptersCfg(), ...(s.chapters || {}) },
-                studentsDirectory: Array.isArray(s.studentsDirectory) ? s.studentsDirectory : [],
-                teachers: Array.isArray(s.teachers) && s.teachers.length ? s.teachers : DEFAULT_DB.settings.teachers,
-                manualQuizzes: Array.isArray(s.manualQuizzes) ? s.manualQuizzes : [],
-                studySchedule: Array.isArray(s.studySchedule) ? s.studySchedule : DEFAULT_DB.settings.studySchedule,
-                examSchedule: Array.isArray(s.examSchedule) ? s.examSchedule : DEFAULT_DB.settings.examSchedule,
-                availableCourses: Array.isArray(s.availableCourses) ? s.availableCourses : DEFAULT_DB.settings.availableCourses,
-                studentEntries: Array.isArray(s.studentEntries) ? s.studentEntries : [],
-                kickedStudents: Array.isArray(s.kickedStudents) ? s.kickedStudents : []
-              },
+              settings: normalizeSettingsObj(raw.settings),
               results: Array.isArray(raw.results) ? raw.results : []
             };
           }
@@ -1017,29 +867,14 @@
         startBlueProgress();
         try {
           const [sRes, rRes] = await Promise.all([
-            fetchFast(`${FIREBASE_DB_URL}/settings.json`, {}, 3000),
-            fetchFast(`${FIREBASE_DB_URL}/results.json`, {}, 3000)
+            fetchFast(`${FIREBASE_DB_URL}/settings.json`, {}, 2200),
+            fetchFast(`${FIREBASE_DB_URL}/results.json`, {}, 2200)
           ]);
           if (sRes.ok && rRes.ok) {
             const cS = await sRes.json();
             const cR = await rRes.json();
             if (cS && typeof cS === "object") {
-              db.settings = {
-                ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
-                ...cS,
-                emailjs: { ...DEFAULT_DB.settings.emailjs, ...(cS.emailjs || {}) },
-                studentPerms: { ...DEFAULT_DB.settings.studentPerms, ...(cS.studentPerms || {}) },
-                teacherPerms: { ...DEFAULT_DB.settings.teacherPerms, ...(cS.teacherPerms || {}) },
-                chapters: { ...defaultChaptersCfg(), ...(cS.chapters || {}) },
-                studentsDirectory: Array.isArray(cS.studentsDirectory) ? cS.studentsDirectory : [],
-                teachers: Array.isArray(cS.teachers) && cS.teachers.length ? cS.teachers : DEFAULT_DB.settings.teachers,
-                manualQuizzes: Array.isArray(cS.manualQuizzes) ? cS.manualQuizzes : [],
-                studySchedule: Array.isArray(cS.studySchedule) ? cS.studySchedule : DEFAULT_DB.settings.studySchedule,
-                examSchedule: Array.isArray(cS.examSchedule) ? cS.examSchedule : DEFAULT_DB.settings.examSchedule,
-                availableCourses: Array.isArray(cS.availableCourses) ? cS.availableCourses : DEFAULT_DB.settings.availableCourses,
-                studentEntries: Array.isArray(cS.studentEntries) ? cS.studentEntries : [],
-                kickedStudents: Array.isArray(cS.kickedStudents) ? cS.kickedStudents : []
-              };
+              db.settings = normalizeSettingsObj(cS);
             }
             if (cR && typeof cR === "object") {
               db.results = Array.isArray(cR) ? cR : Object.values(cR);
@@ -1058,7 +893,7 @@
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(db.settings)
-        }, 3000).catch(() => {}).finally(() => finishBlueProgress());
+        }, 2200).catch(() => {}).finally(() => finishBlueProgress());
       }
 
       function pushResults() {
@@ -1068,7 +903,7 @@
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(db.results)
-        }, 3000).catch(() => {}).finally(() => finishBlueProgress());
+        }, 2200).catch(() => {}).finally(() => finishBlueProgress());
       }
 
       function recordResult(entry) {
@@ -1079,15 +914,34 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(entry)
-        }, 3000).catch(() => {}).finally(() => finishBlueProgress());
+        }, 2200).catch(() => {}).finally(() => finishBlueProgress());
+      }
+
+      function getNumericScoreAndScale(rec) {
+        const scale = Math.max(0.5, Number(rec.totalScale ?? 100));
+        const score = rec.scaledScore !== undefined && rec.scaledScore !== null
+          ? Number(rec.scaledScore)
+          : Number(((Number(rec.pct || 0) / 100) * scale).toFixed(2));
+        return { score, scale };
       }
 
       function formatScoreDisplay(rec) {
-        const scale = Number(rec.totalScale ?? 100);
-        const rawScore = rec.scaledScore !== undefined && rec.scaledScore !== null
-          ? Number(rec.scaledScore)
-          : Number(((Number(rec.pct || 0) / 100) * scale).toFixed(2));
-        return `${rawScore} / ${scale}`;
+        const { score, scale } = getNumericScoreAndScale(rec);
+        return `${score} / ${scale}`;
+      }
+
+      function isEligibleForCertificate(rec) {
+        if (!rec || rec.resultHidden) return false;
+        if (db.settings.studentPerms && db.settings.studentPerms.canViewCertificates === false) return false;
+        const { score, scale } = getNumericScoreAndScale(rec);
+        if (Number(scale) === 10) {
+          return Number(score) >= 10;
+        }
+        const certThresholdPct = Number(db.settings.certPct ?? 90);
+        const pct = rec.pct !== undefined && rec.pct !== null
+          ? Number(rec.pct)
+          : (scale > 0 ? (score / scale) * 100 : 0);
+        return pct >= certThresholdPct || Number(score) >= Number(scale);
       }
 
       function resolveStudentEmail(uniId, studentName, explicitEmail = "") {
@@ -1178,7 +1032,12 @@
         });
       }
 
-      function rateScore(pct) {
+      function rateScore(pct, score = null, scale = null) {
+        if (Number(scale) === 10 && score !== null) {
+          if (Number(score) >= 10) return "امتياز";
+          if (Number(score) >= 6) return "ناجح";
+          return "راسب";
+        }
         const fail = Number(db.settings.failPct ?? 60);
         const pass = Number(db.settings.passPct ?? 60);
         const cert = Number(db.settings.certPct ?? 90);
@@ -1593,8 +1452,7 @@
               const idx = Number(b.dataset.idx);
               const rec = db.results[idx];
               if (!rec) return;
-              const scale = Number(rec.totalScale ?? 100);
-              const curScore = rec.scaledScore !== undefined ? rec.scaledScore : Number(((Number(rec.pct || 0) / 100) * scale).toFixed(2));
+              const { score: curScore, scale } = getNumericScoreAndScale(rec);
               const nextVal = prompt(`أدخل الدرجة الجديدة للطالب ${rec.studentName} (من أصل ${scale}):`, String(curScore));
               if (nextVal === null) return;
               const sc = Math.max(0, Math.min(scale, Number(nextVal)));
@@ -1603,8 +1461,8 @@
               rec.scaledScore = sc;
               rec.totalScale = scale;
               rec.pct = pct;
-              rec.rating = rateScore(pct);
-              rec.hasCert = (db.settings.studentPerms && db.settings.studentPerms.canViewCertificates !== false) && pct >= Number(db.settings.certPct ?? 90);
+              rec.rating = rateScore(pct, sc, scale);
+              rec.hasCert = isEligibleForCertificate({ ...rec, scaledScore: sc, totalScale: scale, pct });
               pushResults();
               if (onRefresh) onRefresh();
             };
@@ -1680,6 +1538,7 @@
         const main = document.getElementById("mainContent");
 
         if (activeNav === "overview") {
+          const activeBlocks = (s.structureBlocks || []).filter((b) => b.visible !== false);
           main.innerHTML = `
             <div class="panel">
               <div class="row-head">
@@ -1694,6 +1553,18 @@
                 <div class="stat-card"><div class="stat-num">${visibleResults.length}</div><div class="muted">نتائج مسموحة ظاهرة</div></div>
                 <div class="stat-card"><div class="stat-num">${(s.manualQuizzes || []).length + 8}</div><div class="muted">اختبارات المنصة</div></div>
                 <div class="stat-card"><div class="stat-num">${avgPct}%</div><div class="muted">المؤشر العام</div></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>هيكلية البوابة والأقسام</h3>
+              <div class="course-cards-grid">
+                ${activeBlocks.map((blk) => `
+                  <div class="course-box" data-jump="${blk.targetNav || "lectures"}">
+                    <strong>${blk.title}</strong>
+                    <div class="muted">${blk.desc || ""}</div>
+                  </div>
+                `).join("")}
               </div>
             </div>
 
@@ -1717,7 +1588,7 @@
             </div>
           `;
           main.querySelectorAll(".course-box").forEach((box) => {
-            box.onclick = () => { activeNav = box.dataset.jump; renderStudentApp(); };
+            box.onclick = () => { activeNav = box.dataset.jump || "lectures"; renderStudentApp(); };
           });
           return;
         }
@@ -1976,7 +1847,7 @@
                 ? "مخالفة / تسليم تلقائي"
                 : graded.hasPendingManual && graded.earnedPoints === 0
                   ? "بانتظار التصحيح"
-                  : rateScore(finalPct);
+                  : rateScore(finalPct, finalScore, spec.totalScale);
 
               const notesStr = violationReason
                 ? violationReason
@@ -1984,7 +1855,7 @@
                   ? "تم التسليم — بانتظار التصحيح اليدوي"
                   : "تم التسليم بنجاح";
 
-              recordResult({
+              const newRec = {
                 studentName: db.session.name,
                 uniId: db.session.uniId,
                 studentEmail: db.session.email || "",
@@ -1997,9 +1868,11 @@
                 rating,
                 notes: notesStr,
                 details: graded.details,
-                resultHidden: false,
-                hasCert: !violationReason && sp.canViewCertificates !== false && finalPct >= Number(s.certPct ?? 90)
-              });
+                resultHidden: false
+              };
+              newRec.hasCert = !violationReason && isEligibleForCertificate(newRec);
+
+              recordResult(newRec);
 
               formEl.innerHTML = "";
               const subMsg = document.getElementById("stQuizSubmittedMsg");
@@ -2030,7 +1903,7 @@
         }
 
         if (activeNav === "results") {
-          const allowedCerts = visibleResults.filter((r) => !r.resultHidden && r.hasCert && sp.canViewCertificates !== false);
+          const allowedCerts = visibleResults.filter((r) => isEligibleForCertificate(r));
           main.innerHTML = `
             <div class="panel">
               <h3>النتائج والتغذية الراجعة والشهادات</h3>
@@ -2062,7 +1935,8 @@
             </div>
 
             <div class="panel">
-              <h3>الشهادات</h3>
+              <h3>شهادات التفوق</h3>
+              <p class="muted">تظهر شهادة التفوق تلقائياً عند تحقيق الدرجة الكاملة في الاختبار (مثلاً 10/10 إذا كان من 10) أو بلوغ حد التفوق المعتمد (90% فأعلى عند الاختبار من 100) مع سماح الإدارة.</p>
               ${
                 sp.canViewCertificates === false
                   ? `<div class="msg-err">تم إيقاف الشهادات من الإدارة.</div>`
@@ -2078,18 +1952,19 @@
                   <div class="cert-card">
                     <strong>${c.chapterTitle}</strong>
                     <div class="muted">الدرجة: ${formatScoreDisplay(c)} — ${c.rating}</div>
-                    <button class="btn btn-gold full open-cert-btn" data-cidx="${idx}" type="button">عرض الشهادة</button>
+                    <button class="btn btn-gold full open-cert-btn" data-cidx="${idx}" type="button">عرض شهادة التفوق</button>
                   </div>
                 `).join("")
-              : `<div class="muted">لا توجد شهادات متاحة حالياً (تظهر فقط عند اعتماد النتيجة والسماح بها من المدرس أو المدير).</div>`;
+              : `<div class="muted">لا توجد شهادات متاحة حالياً (تُمنح عند تحقيق درجة التفوق والاعتماد).</div>`;
 
             certListEl.querySelectorAll(".open-cert-btn").forEach((b) => {
               b.onclick = () => {
                 const c = allowedCerts[Number(b.dataset.cidx)];
                 document.getElementById("stCertView").innerHTML = `
                   <div class="cert-sheet">
-                    <h3>﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾</h3>
-                    <p>تشهد <strong>${s.siteTitle}</strong> بأن الطالب/ة <strong>${c.studentName}</strong> (الرقم الجامعي: <strong>${c.uniId}</strong>) قد اجتاز <strong>${c.chapterTitle}</strong> بدرجة <strong>${formatScoreDisplay(c)}</strong> بتقدير <strong>${c.rating}</strong>.</p>
+                    <h3>شهادة تفوق وتميز أكاديمي</h3>
+                    <h4>﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾</h4>
+                    <p>تشهد <strong>${s.siteTitle}</strong> بأن الطالب/ة <strong>${c.studentName}</strong> (الرقم الجامعي: <strong>${c.uniId}</strong>) قد حقق/ت تفوقاً في <strong>${c.chapterTitle}</strong> بدرجة <strong>${formatScoreDisplay(c)}</strong> بتقدير <strong>${c.rating}</strong>.</p>
                     <p><strong>إعداد أ. محمد حمد</strong></p>
                   </div>
                 `;
@@ -2139,8 +2014,7 @@
         const navItems = [
           { id: "lookup", label: "مراجعة اختبار الطالب" },
           { id: "builder", label: "بناء وإدارة الاختبارات" },
-          { id: "grading", label: "التصحيح والدرجات والبريد" },
-          { id: "entries", label: "سجل دخول الطلبة" }
+          { id: "grading", label: "التصحيح والدرجات والبريد" }
         ];
 
         document.getElementById("sideMenu").innerHTML = navItems
@@ -2378,10 +2252,10 @@
                        <div><label for="trGrName">الاسم الرباعي</label><input id="trGrName" type="text" /></div>
                        <div><label for="trGrUni">الرقم الجامعي</label><input id="trGrUni" type="text" /></div>
                        <div><label for="trGrMail">البريد الإلكتروني</label><input id="trGrMail" type="email" /></div>
-                       <div><label for="trGrScore">الدرجة المتحصلة</label><input id="trGrScore" type="number" min="0" step="0.5" placeholder="مثال: 8" /></div>
+                       <div><label for="trGrScore">الدرجة المتحصلة</label><input id="trGrScore" type="number" min="0" step="0.5" placeholder="مثال: 10" /></div>
                      </div>
                      <div class="grid-2" style="margin-top:8px;">
-                       <div><label for="trGrScale">الدرجة الكلية للاختبار (مثال: 10 أو 20 أو 50)</label><input id="trGrScale" type="number" min="0.5" step="0.5" value="20" /></div>
+                       <div><label for="trGrScale">الدرجة الكلية للاختبار (مثال: 10 أو 20 أو 50 أو 100)</label><input id="trGrScale" type="number" min="0.5" step="0.5" value="10" /></div>
                        <div><label for="trGrTitle">اسم الاختبار / الرصد</label><input id="trGrTitle" type="text" value="رصد المدرس" /></div>
                      </div>
                      <button id="trGrSaveBtn" class="btn btn-primary full" type="button">حفظ العلامة</button>
@@ -2415,12 +2289,12 @@
               const studentName = document.getElementById("trGrName").value.trim();
               const uniId = document.getElementById("trGrUni").value.trim();
               const studentEmail = document.getElementById("trGrMail").value.trim();
-              const scale = Math.max(0.5, Number(document.getElementById("trGrScale").value) || 20);
+              const scale = Math.max(0.5, Number(document.getElementById("trGrScale").value) || 10);
               const sc = Math.max(0, Math.min(scale, Number(document.getElementById("trGrScore").value)));
               const title = document.getElementById("trGrTitle").value.trim() || "رصد المدرس";
               if (!studentName || !uniId || Number.isNaN(sc)) return;
               const pct = Math.round((sc / scale) * 100);
-              recordResult({
+              const recObj = {
                 studentName,
                 uniId,
                 studentEmail,
@@ -2428,39 +2302,15 @@
                 pct,
                 scaledScore: sc,
                 totalScale: scale,
-                rating: rateScore(pct),
+                rating: rateScore(pct, sc, scale),
                 notes: `رصد بواسطة ${db.session.name}`,
-                resultHidden: false,
-                hasCert: pct >= Number(db.settings.certPct ?? 90)
-              });
+                resultHidden: false
+              };
+              recObj.hasCert = isEligibleForCertificate(recObj);
+              recordResult(recObj);
               refreshGr();
             };
           }
-          return;
-        }
-
-        if (activeNav === "entries") {
-          const entries = tp.canViewStudentEntries === false ? [] : (db.settings.studentEntries || []);
-          main.innerHTML = `
-            <div class="panel">
-              <div class="row-head">
-                <h3>سجل دخول الطلبة</h3>
-                <button id="trClearEntBtn" class="btn btn-danger" type="button">مسح سجل الدخول</button>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>#</th><th>الاسم الرباعي</th><th>الرقم الجامعي</th><th>البريد الإلكتروني</th><th>وقت الدخول</th></tr></thead>
-                  <tbody>${entries.map((e, i) => `<tr><td>${i + 1}</td><td>${e.name}</td><td>${e.uniId}</td><td>${e.email || "-"}</td><td>${e.enteredAt}</td></tr>`).join("")}</tbody>
-                </table>
-              </div>
-            </div>
-          `;
-          document.getElementById("trClearEntBtn").onclick = () => {
-            if (!window.confirm("تأكيد مسح سجل الدخول؟")) return;
-            db.settings.studentEntries = [];
-            pushSettings();
-            renderTeacherApp();
-          };
         }
       }
 
@@ -2472,7 +2322,8 @@
         const ejs = s.emailjs || {};
 
         const navItems = [
-          { id: "overview", label: "الإحصائيات والمراجعة" },
+          { id: "overview", label: "الإحصائيات وسجل الدخول" },
+          { id: "structure", label: "هيكلية البوابة والصفحات" },
           { id: "ai", label: "الذكاء الاصطناعي وإضافة الاختبارات" },
           { id: "accounts", label: "الحسابات والصلاحيات" },
           { id: "content", label: "الاختبارات والدرجات والبريد" },
@@ -2490,8 +2341,12 @@
         const main = document.getElementById("mainContent");
 
         if (activeNav === "overview") {
-          const passCount = db.results.filter((r) => Number(r.pct || 0) >= Number(s.passPct ?? 60)).length;
+          const passCount = db.results.filter((r) => {
+            const { score, scale } = getNumericScoreAndScale(r);
+            return Number(scale) === 10 ? Number(score) >= 6 : Number(r.pct || 0) >= Number(s.passPct ?? 60);
+          }).length;
           const passRate = db.results.length ? Math.round((passCount / db.results.length) * 100) : 0;
+          const entries = s.studentEntries || [];
 
           main.innerHTML = `
             <div class="panel">
@@ -2500,18 +2355,130 @@
                 <button id="admSyncBtn" class="btn btn-dark" type="button">مزامنة السحابة</button>
               </div>
               <div class="grid-4" style="margin-top:12px;">
-                <div class="stat-card"><div class="stat-num">${(s.studentEntries || []).length}</div><div class="muted">تسجيلات دخول الطلبة</div></div>
+                <div class="stat-card"><div class="stat-num">${entries.length}</div><div class="muted">تسجيلات دخول الطلبة</div></div>
                 <div class="stat-card"><div class="stat-num">8</div><div class="muted">المحاضرات والفصول</div></div>
                 <div class="stat-card"><div class="stat-num">${db.results.length}</div><div class="muted">تسليمات الاختبارات</div></div>
                 <div class="stat-card"><div class="stat-num">${passRate}%</div><div class="muted">مؤشر النجاح</div></div>
               </div>
             </div>
+
+            <div class="panel">
+              <div class="row-head">
+                <h3>سجل دخول الطلبة</h3>
+                <button id="admClearEntriesBtn" class="btn btn-danger" type="button">مسح سجل الدخول</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>الاسم الرباعي</th><th>الرقم الجامعي</th><th>البريد الإلكتروني</th><th>وقت الدخول</th></tr></thead>
+                  <tbody>
+                    ${
+                      entries.length
+                        ? entries.map((e, i) => `<tr><td>${i + 1}</td><td>${e.name}</td><td>${e.uniId}</td><td>${e.email || "-"}</td><td>${e.enteredAt}</td></tr>`).join("")
+                        : `<tr><td colspan="5">لا توجد تسجيلات دخول للطلبة بعد</td></tr>`
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
             <div id="admLookupContainer">
               ${renderStudentExamLookupHTML("adm", true, () => renderAdminApp())}
             </div>
           `;
           document.getElementById("admSyncBtn").onclick = async () => { await pullCloudOnce(); renderAdminApp(); };
+          document.getElementById("admClearEntriesBtn").onclick = () => {
+            if (!window.confirm("تأكيد مسح سجل دخول الطلبة؟")) return;
+            s.studentEntries = [];
+            pushSettings();
+            renderAdminApp();
+          };
           bindStudentExamLookup(main, "adm", true, () => renderAdminApp());
+          return;
+        }
+
+        if (activeNav === "structure") {
+          const blocks = s.structureBlocks || [];
+          main.innerHTML = `
+            <div class="panel">
+              <h3>التحكم الكامل بهيكلية البوابة والصفحات</h3>
+              <p class="muted">أضف بنداً جديداً، عدّل العناوين والوصف، أو أظهر/أخفِ أو احذف أي بند في هيكلية البوابة.</p>
+              <div class="grid-3">
+                <div><label for="admBlkTitle">عنوان البند الجديد</label><input id="admBlkTitle" type="text" placeholder="مثال: الإرشاد والدعم الأكاديمي" /></div>
+                <div><label for="admBlkTarget">القسم المرتبط</label><select id="admBlkTarget" class="select"><option value="lectures">المحاضرات والملخصات</option><option value="quizzes">الاختبارات</option><option value="results">النتائج والشهادات</option><option value="schedules">الجداول والمساقات</option></select></div>
+                <div><label for="admBlkDesc">وصف مختصر</label><input id="admBlkDesc" type="text" placeholder="وصف قصير للبند..." /></div>
+              </div>
+              <button id="admAddBlkBtn" class="btn btn-gold full" type="button">إضافة بند جديد إلى الهيكلية</button>
+
+              <div style="margin-top:16px;">
+                ${blocks.map((b, idx) => `
+                  <div class="item-box">
+                    <div class="grid-3">
+                      <div><label>عنوان البند</label><input type="text" class="blk-t-inp" data-idx="${idx}" value="${b.title}" /></div>
+                      <div><label>الوصف</label><input type="text" class="blk-d-inp" data-idx="${idx}" value="${b.desc || ""}" /></div>
+                      <div>
+                        <label>القسم</label>
+                        <select class="select blk-n-inp" data-idx="${idx}">
+                          <option value="lectures" ${b.targetNav === "lectures" ? "selected" : ""}>المحاضرات والملخصات</option>
+                          <option value="quizzes" ${b.targetNav === "quizzes" ? "selected" : ""}>الاختبارات</option>
+                          <option value="results" ${b.targetNav === "results" ? "selected" : ""}>النتائج والشهادات</option>
+                          <option value="schedules" ${b.targetNav === "schedules" ? "selected" : ""}>الجداول والمساقات</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row-head" style="margin-top:8px;">
+                      <label class="check-row" style="margin:0;"><input type="checkbox" class="blk-v-inp" data-idx="${idx}" ${b.visible !== false ? "checked" : ""} /><span>إظهار البند في البوابة</span></label>
+                      <button class="btn btn-danger blk-del-btn" data-idx="${idx}" type="button">حذف البند</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <button id="admSaveStructureBtn" class="btn btn-primary full" type="button">حفظ تعديلات الهيكلية</button>
+              <div id="admStructMsg" class="msg-ok hidden"></div>
+            </div>
+          `;
+
+          document.getElementById("admAddBlkBtn").onclick = () => {
+            const title = document.getElementById("admBlkTitle").value.trim();
+            if (!title) return;
+            const desc = document.getElementById("admBlkDesc").value.trim();
+            const targetNav = document.getElementById("admBlkTarget").value;
+            s.structureBlocks.push({ id: `blk_${Date.now()}`, title, desc, targetNav, visible: true });
+            pushSettings();
+            renderAdminApp();
+          };
+
+          main.querySelectorAll(".blk-del-btn").forEach((btn) => {
+            btn.onclick = () => {
+              const i = Number(btn.dataset.idx);
+              s.structureBlocks.splice(i, 1);
+              pushSettings();
+              renderAdminApp();
+            };
+          });
+
+          document.getElementById("admSaveStructureBtn").onclick = () => {
+            main.querySelectorAll(".blk-t-inp").forEach((inp) => {
+              const i = Number(inp.dataset.idx);
+              if (s.structureBlocks[i]) s.structureBlocks[i].title = inp.value.trim() || s.structureBlocks[i].title;
+            });
+            main.querySelectorAll(".blk-d-inp").forEach((inp) => {
+              const i = Number(inp.dataset.idx);
+              if (s.structureBlocks[i]) s.structureBlocks[i].desc = inp.value.trim();
+            });
+            main.querySelectorAll(".blk-n-inp").forEach((sel) => {
+              const i = Number(sel.dataset.idx);
+              if (s.structureBlocks[i]) s.structureBlocks[i].targetNav = sel.value;
+            });
+            main.querySelectorAll(".blk-v-inp").forEach((chk) => {
+              const i = Number(chk.dataset.idx);
+              if (s.structureBlocks[i]) s.structureBlocks[i].visible = chk.checked;
+            });
+            pushSettings();
+            const m = document.getElementById("admStructMsg");
+            m.textContent = "تم حفظ هيكلية البوابة والصفحات بنجاح.";
+            m.classList.remove("hidden");
+          };
           return;
         }
 
@@ -2676,7 +2643,7 @@
                   <label class="check-row"><input id="sp_sum" type="checkbox" ${sp.canViewSummaries !== false ? "checked" : ""} /><span>الملخصات</span></label>
                   <label class="check-row"><input id="sp_lec" type="checkbox" ${sp.canViewLectures !== false ? "checked" : ""} /><span>المحاضرات</span></label>
                   <label class="check-row"><input id="sp_quiz" type="checkbox" ${sp.canTakeQuizzes !== false ? "checked" : ""} /><span>الاختبارات</span></label>
-                  <label class="check-row"><input id="sp_cert" type="checkbox" ${sp.canViewCertificates !== false ? "checked" : ""} /><span>الشهادات (تظهر فقط عند السماح بالنتيجة)</span></label>
+                  <label class="check-row"><input id="sp_cert" type="checkbox" ${sp.canViewCertificates !== false ? "checked" : ""} /><span>الشهادات (تظهر فقط عند تحقيق درجة التفوق والسماح بها)</span></label>
                   <label class="check-row"><input id="sp_grades" type="checkbox" ${sp.canViewGradeSheet !== false ? "checked" : ""} /><span>النتائج وكشف الدرجات</span></label>
                 </div>
 
@@ -2684,7 +2651,6 @@
                   <h4>صلاحيات المدرس</h4>
                   <label class="check-row"><input id="tp_portal" type="checkbox" ${tp.canAccessPortal !== false ? "checked" : ""} /><span>دخول المدرس</span></label>
                   <label class="check-row"><input id="tp_rec" type="checkbox" ${tp.canRecordGrades !== false ? "checked" : ""} /><span>رصد وتعديل الدرجات</span></label>
-                  <label class="check-row"><input id="tp_ent" type="checkbox" ${tp.canViewStudentEntries !== false ? "checked" : ""} /><span>عرض سجل دخول الطلبة</span></label>
                   <label class="check-row"><input id="tp_q" type="checkbox" ${tp.canManageQuestions !== false ? "checked" : ""} /><span>بناء الاختبارات والأسئلة</span></label>
                   <label class="check-row"><input id="tp_ai" type="checkbox" ${tp.canUseAiBuilder !== false ? "checked" : ""} /><span>الذكاء الاصطناعي للاختبارات</span></label>
                   <label class="check-row"><input id="tp_vis" type="checkbox" ${tp.canToggleResultVisibility !== false ? "checked" : ""} /><span>إظهار / إخفاء النتيجة والشهادة للطالب</span></label>
@@ -2694,7 +2660,7 @@
 
               <div class="grid-3" style="margin-top:12px;">
                 <div><label for="admStPassInp">كلمة مرور الطلاب</label><input id="admStPassInp" type="text" value="${s.studentPass || "2026"}" /></div>
-                <div><label for="admCertPctInp">نسبة استحقاق الشهادة (%)</label><input id="admCertPctInp" type="number" min="0" max="100" value="${s.certPct ?? 90}" /></div>
+                <div><label for="admCertPctInp">نسبة التفوق للشهادة عند مقياس 100 (%)</label><input id="admCertPctInp" type="number" min="0" max="100" value="${s.certPct ?? 90}" /></div>
                 <div><label class="check-row" style="margin-top:28px;"><input id="admMoodleClosedInp" type="checkbox" ${s.studentMoodleClosed ? "checked" : ""} /><span>إغلاق المودل على الطلاب</span></label></div>
               </div>
               <button id="admSavePermsBtn" class="btn btn-gold full" type="button">حفظ الحسابات والصلاحيات</button>
@@ -2737,7 +2703,6 @@
               ...tp,
               canAccessPortal: document.getElementById("tp_portal").checked,
               canRecordGrades: document.getElementById("tp_rec").checked,
-              canViewStudentEntries: document.getElementById("tp_ent").checked,
               canManageQuestions: document.getElementById("tp_q").checked,
               canUseAiBuilder: document.getElementById("tp_ai").checked,
               canToggleResultVisibility: document.getElementById("tp_vis").checked,
@@ -2839,7 +2804,7 @@
 
               <h3 style="margin-top:18px;">إعدادات إرسال البريد الإلكتروني (EmailJS)</h3>
               <p class="muted">تأكد من أن حقل To Email في قالب EmailJS مكتوب <code>{{to_email}}</code> وأن رابط موقعك مضاف في قائمة المواقع المسموحة داخل EmailJS.</p>
-              <label class="check-row"><input id="ejsEnabled" type="checkbox" ${ejs.enabled ? "checked" : ""} /><span>تفعيل إرسال الدرجات والإشعارات بالبريد الإلكتروني</span></label>
+              <label class="check-row"><input id="ejsEnabled" type="checkbox" ${ejs.enabled !== false ? "checked" : ""} /><span>تفعيل إرسال الدرجات والإشعارات بالبريد الإلكتروني</span></label>
               <div class="grid-3">
                 <div><label for="ejsService">Service ID</label><input id="ejsService" type="text" value="${ejs.serviceId || ""}" /></div>
                 <div><label for="ejsTemplate">Template ID</label><input id="ejsTemplate" type="text" value="${ejs.templateId || ""}" /></div>
@@ -2898,8 +2863,10 @@
         applyThemeAndGate();
         const gateEl = document.getElementById("gateSection");
         const appEl = document.getElementById("appSection");
+        const cloudBadge = document.getElementById("adminCloudBadge");
 
         if (!db.session) {
+          if (cloudBadge) cloudBadge.classList.add("hidden");
           gateEl.classList.remove("hidden");
           appEl.classList.add("hidden");
           return;
@@ -2907,6 +2874,10 @@
 
         gateEl.classList.add("hidden");
         appEl.classList.remove("hidden");
+
+        if (cloudBadge) {
+          cloudBadge.classList.toggle("hidden", db.session.role !== "admin");
+        }
 
         const roleLabel = db.session.role === "admin" ? "المدير" : db.session.role === "teacher" ? "المدرس" : "طالب";
         document.getElementById("topUserInfo").textContent = `${db.session.name} (${roleLabel})${db.session.uniId ? ` — ${db.session.uniId}` : ""}`;
