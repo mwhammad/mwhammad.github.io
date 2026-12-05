@@ -11,8 +11,8 @@
       --gold: #d4af37;
       --gold-soft: #f5d77f;
       --bg-dark: #071324;
-      --card-dark: rgba(12, 28, 54, 0.92);
-      --card-inner: rgba(18, 40, 76, 0.85);
+      --card-dark: rgba(12, 28, 54, 0.93);
+      --card-inner: rgba(18, 40, 76, 0.86);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --border: rgba(212, 175, 55, 0.35);
@@ -20,8 +20,8 @@
 
     body.day-mode {
       --bg-dark: #eef4ff;
-      --card-dark: rgba(255, 255, 255, 0.94);
-      --card-inner: rgba(241, 246, 255, 0.96);
+      --card-dark: rgba(255, 255, 255, 0.95);
+      --card-inner: rgba(241, 246, 255, 0.97);
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(37, 99, 235, 0.25);
@@ -54,7 +54,7 @@
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
       z-index: 9999;
       opacity: 0;
-      transition: width 0.2s ease, opacity 0.2s ease;
+      transition: width 0.18s ease, opacity 0.2s ease;
       pointer-events: none;
     }
 
@@ -134,7 +134,7 @@
     }
 
     body.day-mode .arch-card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border-color: #2563eb;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
     }
@@ -486,7 +486,7 @@
     (function () {
       const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
       const ADMIN_PASSCODE = "admin2026";
-      const STORAGE_KEY = "special_ed_comprehensive_v5";
+      const STORAGE_KEY = "special_ed_comprehensive_v7";
       const THEME_PREF_KEY = "portal_theme_mode";
 
       const PALESTINE_CITIES = {
@@ -503,9 +503,9 @@
         const bar = document.getElementById("topProgressBar");
         if (!bar) return;
         clearTimeout(progressTimer);
-        bar.style.width = "18%";
+        bar.style.width = "22%";
         bar.classList.add("active");
-        setTimeout(() => { if (bar.classList.contains("active")) bar.style.width = "70%"; }, 80);
+        setTimeout(() => { if (bar.classList.contains("active")) bar.style.width = "75%"; }, 60);
       }
 
       function finishBlueProgress() {
@@ -516,10 +516,10 @@
         progressTimer = setTimeout(() => {
           bar.classList.remove("active");
           bar.style.width = "0%";
-        }, 220);
+        }, 180);
       }
 
-      async function fetchFast(url, options = {}, timeoutMs = 2200) {
+      async function fetchFast(url, options = {}, timeoutMs = 1800) {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
@@ -619,7 +619,7 @@
 
         try {
           const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FGaza&forecast_days=5`;
-          const res = await fetchFast(url, {}, 2500);
+          const res = await fetchFast(url, {}, 2000);
           if (!res.ok) throw new Error("weather");
           const data = await res.json();
           const d = data.daily;
@@ -749,11 +749,13 @@
           siteTitle: "البوابة الأكاديمية الشاملة",
           subTitle: "منصة رعاية ذوي الاحتياجات الخاصة — إعداد أ. محمد حمد",
           portalBannerText: "مرحباً بكم في البوابة التعليمية الإلكترونية — يرجى الالتزام بالتعليمات ومواعيد الاختبارات.",
-          examStartNotice: "تنبيه هام قبل بدء الاختبار: يُمنع مغادرة صفحة الاختبار أو التقاط الشاشة، وأي محاولة خروج ستؤدي لتسليم الاختبار تلقائياً وتسجيل ملاحظة غش.",
+          examStartNotice: "تنبيه هام قبل بدء الاختبار: يُمنع مغادرة صفحة الاختبار أو التقاط الشاشة، وأي تجاوز للحد المسموح سيؤدي لتسليم الاختبار تلقائياً وتسجيل الملاحظات.",
           studentPass: "2026",
           studentMoodleClosed: false,
           studentMoodleText: "المودل متوقف مؤقتاً للطلاب حالياً، يرجى المحاولة لاحقاً.",
           safeExamMode: true,
+          maxExamViolations: 1,
+          showStudentEntries: true,
           sequentialLock: true,
           primaryColor: "#0b2447",
           secondaryColor: "#19376d",
@@ -795,7 +797,8 @@
             canManageQuestions: true,
             canUseAiBuilder: true,
             canToggleResultVisibility: true,
-            canControlChapterQuizzes: true
+            canControlChapterQuizzes: true,
+            canBulkGradesActions: true
           },
           chapters: defaultChaptersCfg(),
           manualQuizzes: [],
@@ -821,6 +824,7 @@
       let draftManualQs = [];
       let adminDraftQs = [];
       let readLectureIds = [];
+      let lastSyncAt = 0;
 
       function saveLocal() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
@@ -831,6 +835,9 @@
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_DB.settings)),
           ...src,
+          safeExamMode: src.safeExamMode !== undefined ? Boolean(src.safeExamMode) : true,
+          maxExamViolations: Math.max(0, Number(src.maxExamViolations ?? 1)),
+          showStudentEntries: src.showStudentEntries !== undefined ? Boolean(src.showStudentEntries) : true,
           emailjs: { ...DEFAULT_DB.settings.emailjs, ...(src.emailjs || {}) },
           structureBlocks: Array.isArray(src.structureBlocks) && src.structureBlocks.length
             ? src.structureBlocks
@@ -863,12 +870,13 @@
         } catch (_) {}
       }
 
-      async function pullCloudOnce() {
+      async function pullCloudOnce(force = false) {
+        if (!force && Date.now() - lastSyncAt < 2500) return;
         startBlueProgress();
         try {
           const [sRes, rRes] = await Promise.all([
-            fetchFast(`${FIREBASE_DB_URL}/settings.json`, {}, 2200),
-            fetchFast(`${FIREBASE_DB_URL}/results.json`, {}, 2200)
+            fetchFast(`${FIREBASE_DB_URL}/settings.json`, {}, 1800),
+            fetchFast(`${FIREBASE_DB_URL}/results.json`, {}, 1800)
           ]);
           if (sRes.ok && rRes.ok) {
             const cS = await sRes.json();
@@ -879,6 +887,7 @@
             if (cR && typeof cR === "object") {
               db.results = Array.isArray(cR) ? cR : Object.values(cR);
             }
+            lastSyncAt = Date.now();
             saveLocal();
             applyThemeAndGate();
           }
@@ -893,7 +902,7 @@
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(db.settings)
-        }, 2200).catch(() => {}).finally(() => finishBlueProgress());
+        }, 1800).catch(() => {}).finally(() => finishBlueProgress());
       }
 
       function pushResults() {
@@ -903,7 +912,7 @@
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(db.results)
-        }, 2200).catch(() => {}).finally(() => finishBlueProgress());
+        }, 1800).catch(() => {}).finally(() => finishBlueProgress());
       }
 
       function recordResult(entry) {
@@ -914,7 +923,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(entry)
-        }, 2200).catch(() => {}).finally(() => finishBlueProgress());
+        }, 1800).catch(() => {}).finally(() => finishBlueProgress());
       }
 
       function getNumericScoreAndScale(rec) {
@@ -955,7 +964,7 @@
         return "";
       }
 
-      async function sendStudentEmailNotification(studentEmail, studentName, uniId, examTitle, scoreText) {
+      async function sendStudentEmailNotification(studentEmail, studentName, uniId, examTitle, scoreText, senderName = "") {
         const cfg = db.settings.emailjs || {};
         const serviceId = String(cfg.serviceId || "").trim();
         const templateId = String(cfg.templateId || "").trim();
@@ -968,6 +977,7 @@
         if (!cleanEmail) {
           return { ok: false, msg: "لم يتم العثور على بريد إلكتروني للطالب؛ يرجى إدخاله في خانة إرسال الدرجات." };
         }
+        const effectiveSender = String(senderName || "").trim() || (db.session && db.session.name) || db.settings.siteTitle || "إدارة المنصة";
         startBlueProgress();
         try {
           const res = await fetchFast("https://api.emailjs.com/api/v1.0/email/send", {
@@ -981,6 +991,8 @@
                 to_email: cleanEmail,
                 student_email: cleanEmail,
                 student_name: studentName,
+                sender_name: effectiveSender,
+                from_name: effectiveSender,
                 uni_id: uniId || "غير محدد",
                 student_id: uniId || "غير محدد",
                 portal_name: db.settings.siteTitle || "منصة رعاية ذوي الاحتياجات الخاصة",
@@ -991,7 +1003,7 @@
           }, 7000);
 
           const rawBody = await res.text();
-          if (res.ok) return { ok: true, msg: `تم إرسال الدرجة بنجاح إلى البريد: ${cleanEmail}` };
+          if (res.ok) return { ok: true, msg: `تم إرسال الرسالة من (${effectiveSender}) إلى البريد: ${cleanEmail}` };
           return {
             ok: false,
             msg: `فشل الإرسال من EmailJS (${res.status}): ${rawBody || "تحقق من إعدادات القالب والمفاتيح أو أضف رابط الموقع في Allowed Origins داخل EmailJS"}`
@@ -1093,7 +1105,9 @@
         }
       }
 
-      function renderSendGradesTopBoxHTML(prefixId, rows) {
+      function renderSendGradesTopBoxHTML(prefixId, rows, opts = {}) {
+        const isAdmin = opts.isAdmin !== undefined ? Boolean(opts.isAdmin) : (db.session && db.session.role === "admin");
+        const defaultSender = isAdmin ? "" : (db.session && db.session.name) || "";
         const optionsHtml = rows.length
           ? rows.map((r, i) => {
               const mail = resolveStudentEmail(r.uniId, r.studentName, r.studentEmail);
@@ -1105,19 +1119,23 @@
 
         return `
           <div class="panel" style="border-color:#38bdf8;">
-            <h3>إرسال الدرجات عبر البريد الإلكتروني</h3>
-            <p class="muted">اختر تسليماً أو نتيجة من القائمة وتحقق من بريد الطالب ثم اضغط «إرسال الدرجة عبر البريد».</p>
-            <div class="grid-3">
+            <h3>إرسال الدرجات والرسائل عبر البريد الإلكتروني</h3>
+            <p class="muted">اختر تسليماً أو نتيجة من القائمة، وحدد «من المرسل»، ثم اضغط «إرسال عبر البريد».</p>
+            <div class="grid-4">
               <div>
                 <label for="${prefixId}_mailPick">اختر الطالب والاختبار</label>
                 <select id="${prefixId}_mailPick" class="select">${optionsHtml}</select>
+              </div>
+              <div>
+                <label for="${prefixId}_senderInp">من المرسل</label>
+                <input id="${prefixId}_senderInp" type="text" value="${defaultSender}" placeholder="${isAdmin ? "اكتب اسم المرسل (مثلاً: أ. محمد حمد)" : "اسم المدرس التلقائي"}" ${isAdmin ? "" : "readonly"} />
               </div>
               <div>
                 <label for="${prefixId}_mailAddr">البريد الإلكتروني للطالب</label>
                 <input id="${prefixId}_mailAddr" type="email" value="${firstMail}" placeholder="student@example.com" />
               </div>
               <div style="display:flex;align-items:flex-end;">
-                <button id="${prefixId}_mailSendBtn" class="btn btn-primary full" type="button">إرسال الدرجة عبر البريد</button>
+                <button id="${prefixId}_mailSendBtn" class="btn btn-primary full" type="button">إرسال عبر البريد</button>
               </div>
             </div>
             <div id="${prefixId}_mailStatus" class="hidden"></div>
@@ -1125,8 +1143,10 @@
         `;
       }
 
-      function bindSendGradesTopBox(containerEl, prefixId, rows) {
+      function bindSendGradesTopBox(containerEl, prefixId, rows, opts = {}) {
+        const isAdmin = opts.isAdmin !== undefined ? Boolean(opts.isAdmin) : (db.session && db.session.role === "admin");
         const pick = containerEl.querySelector(`#${prefixId}_mailPick`);
+        const senderInp = containerEl.querySelector(`#${prefixId}_senderInp`);
         const addr = containerEl.querySelector(`#${prefixId}_mailAddr`);
         const btn = containerEl.querySelector(`#${prefixId}_mailSendBtn`);
         const statusEl = containerEl.querySelector(`#${prefixId}_mailStatus`);
@@ -1147,8 +1167,17 @@
             return;
           }
           const mail = addr.value.trim();
+          const senderVal = senderInp
+            ? (senderInp.value.trim() || (isAdmin ? "" : (db.session && db.session.name) || ""))
+            : "";
+          if (isAdmin && !senderVal) {
+            statusEl.className = "msg-err";
+            statusEl.textContent = "يرجى كتابة اسم المرسل في خانة «من المرسل».";
+            statusEl.classList.remove("hidden");
+            return;
+          }
           const scoreStr = `${formatScoreDisplay(rec)} — ${rec.rating}`;
-          const res = await sendStudentEmailNotification(mail, rec.studentName, rec.uniId, rec.chapterTitle, scoreStr);
+          const res = await sendStudentEmailNotification(mail, rec.studentName, rec.uniId, rec.chapterTitle, scoreStr, senderVal);
           statusEl.className = res.ok ? "msg-ok" : "msg-err";
           statusEl.textContent = res.msg;
           statusEl.classList.remove("hidden");
@@ -1225,6 +1254,7 @@
                   <div>
                     <strong>اسم الطالب:</strong> ${rec.studentName} | <strong>الرقم الجامعي:</strong> ${rec.uniId} | <strong>حالة الاختبار:</strong> مقدم
                     <div class="muted">الاختبار: ${rec.chapterTitle} — الدرجة: <strong>${formatScoreDisplay(rec)}</strong> — التقدير: ${rec.rating}</div>
+                    <div class="muted">الملاحظات: <strong>${rec.notes || "مقدم"}</strong></div>
                     <div class="muted">حالة النتيجة والشهادة للطالب: ${isHiddenRes ? "محجوبة (نتيجة + شهادة)" : "مسموحة"}</div>
                   </div>
                   <div class="row-head">
@@ -1373,7 +1403,14 @@
         });
       }
 
-      function buildGradesTableHTML(titleText, rows, allowEdit, allowClear, allowToggleVis = false, allowEmail = false) {
+      function buildGradesTableHTML(titleText, rows, allowEdit, allowClear, allowToggleVis = false, allowEmail = false, opts = {}) {
+        const canSelectAll = Boolean(opts.canSelectAll);
+        const canBulkDelete = Boolean(opts.canBulkDelete);
+        const canBulkEmail = Boolean(opts.canBulkEmail);
+        const showBulkBar = canSelectAll && (canBulkDelete || canBulkEmail);
+        const isAdmin = opts.isAdmin !== undefined ? Boolean(opts.isAdmin) : (db.session && db.session.role === "admin");
+        const defaultSender = isAdmin ? "" : (db.session && db.session.name) || "";
+
         return `
           <div id="printableArea" class="panel">
             <div class="row-head">
@@ -1383,10 +1420,36 @@
                 <button class="btn btn-gold print-report-btn" type="button">طباعة / تصدير PDF</button>
               </div>
             </div>
+            ${
+              showBulkBar
+                ? `<div class="item-box no-print" style="margin-top:10px;">
+                     <div class="row-head">
+                       <div class="row-head" style="gap:14px;">
+                         <label class="check-row" style="margin:0;">
+                           <input type="checkbox" class="select-all-grades-chk" />
+                           <span>تحديد الكل</span>
+                         </label>
+                         <span class="muted selected-count-lbl">المحدد: 0</span>
+                       </div>
+                       <div class="row-head">
+                         ${
+                           canBulkEmail
+                             ? `<input type="text" class="bulk-sender-inp" value="${defaultSender}" placeholder="${isAdmin ? "من المرسل (مطلوب للمدير)" : "اسم المدرس"}" ${isAdmin ? "" : "readonly"} style="width:210px;padding:7px 10px;" />
+                                <button class="btn btn-primary bulk-email-btn" type="button">إرسال بريد للمحددين</button>`
+                             : ""
+                         }
+                         ${canBulkDelete ? `<button class="btn btn-danger bulk-delete-btn" type="button">حذف المحددين</button>` : ""}
+                       </div>
+                     </div>
+                     <div class="msg-ok hidden bulk-status-msg"></div>
+                   </div>`
+                : ""
+            }
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
+                    ${canSelectAll ? `<th class="no-print" style="width:42px;"><input type="checkbox" class="select-all-grades-chk" title="تحديد الكل" /></th>` : ""}
                     <th>الاسم الرباعي</th>
                     <th>الرقم الجامعي</th>
                     <th>المقرر / الاختبار</th>
@@ -1403,6 +1466,7 @@
                       ? rows.map((r, idx) => {
                           return `
                             <tr>
+                              ${canSelectAll ? `<td class="no-print"><input type="checkbox" class="row-grade-chk" data-idx="${idx}" /></td>` : ""}
                               <td>${r.studentName}</td>
                               <td>${r.uniId || "-"}</td>
                               <td>${r.chapterTitle}</td>
@@ -1421,7 +1485,7 @@
                             </tr>
                           `;
                         }).join("")
-                      : `<tr><td colspan="8">لا توجد تسليمات أو درجات بعد</td></tr>`
+                      : `<tr><td colspan="9">لا توجد تسليمات أو درجات بعد</td></tr>`
                   }
                 </tbody>
               </table>
@@ -1430,10 +1494,95 @@
         `;
       }
 
-      function bindGradesActions(containerEl, allowEdit, allowClear, onRefresh) {
+      function bindGradesActions(containerEl, allowEdit, allowClear, onRefresh, opts = {}) {
+        const isAdmin = opts.isAdmin !== undefined ? Boolean(opts.isAdmin) : (db.session && db.session.role === "admin");
+
         containerEl.querySelectorAll(".print-report-btn").forEach((b) => {
           b.onclick = () => window.print();
         });
+
+        const allSelectAllChks = Array.from(containerEl.querySelectorAll(".select-all-grades-chk"));
+        const rowChks = Array.from(containerEl.querySelectorAll(".row-grade-chk"));
+        const countLbl = containerEl.querySelector(".selected-count-lbl");
+        const bulkStatus = containerEl.querySelector(".bulk-status-msg");
+
+        const syncSelectionUi = () => {
+          const checkedCount = rowChks.filter((c) => c.checked).length;
+          if (countLbl) countLbl.textContent = `المحدد: ${checkedCount}`;
+          const allChecked = rowChks.length > 0 && checkedCount === rowChks.length;
+          allSelectAllChks.forEach((sc) => { sc.checked = allChecked; });
+        };
+
+        allSelectAllChks.forEach((sc) => {
+          sc.onchange = () => {
+            rowChks.forEach((rc) => { rc.checked = sc.checked; });
+            syncSelectionUi();
+          };
+        });
+
+        rowChks.forEach((rc) => {
+          rc.onchange = syncSelectionUi;
+        });
+
+        const getSelectedIndices = () => rowChks.filter((rc) => rc.checked).map((rc) => Number(rc.dataset.idx));
+
+        const bulkDelBtn = containerEl.querySelector(".bulk-delete-btn");
+        if (bulkDelBtn) {
+          bulkDelBtn.onclick = () => {
+            const idxs = getSelectedIndices();
+            if (!idxs.length) {
+              alert("يرجى تحديد سطر واحد أو أكثر أولاً.");
+              return;
+            }
+            if (!window.confirm(`تأكيد حذف (${idxs.length}) سجل محدد من كشف الدرجات؟`)) return;
+            const idxSet = new Set(idxs);
+            db.results = db.results.filter((_, i) => !idxSet.has(i));
+            pushResults();
+            if (onRefresh) onRefresh();
+          };
+        }
+
+        const bulkMailBtn = containerEl.querySelector(".bulk-email-btn");
+        if (bulkMailBtn) {
+          bulkMailBtn.onclick = async () => {
+            const idxs = getSelectedIndices();
+            if (!idxs.length) {
+              alert("يرجى تحديد طالب أو أكثر أولاً.");
+              return;
+            }
+            const senderInp = containerEl.querySelector(".bulk-sender-inp");
+            const senderVal = senderInp
+              ? (senderInp.value.trim() || (isAdmin ? "" : (db.session && db.session.name) || ""))
+              : "";
+            if (isAdmin && !senderVal) {
+              alert("يرجى كتابة اسم المرسل في خانة «من المرسل» قبل الإرسال.");
+              return;
+            }
+            let sentOk = 0;
+            let sentFail = 0;
+            for (const i of idxs) {
+              const rec = db.results[i];
+              if (!rec) continue;
+              const mail = resolveStudentEmail(rec.uniId, rec.studentName, rec.studentEmail);
+              if (!mail) { sentFail += 1; continue; }
+              const res = await sendStudentEmailNotification(
+                mail,
+                rec.studentName,
+                rec.uniId,
+                rec.chapterTitle,
+                `${formatScoreDisplay(rec)} — ${rec.rating}`,
+                senderVal
+              );
+              if (res.ok) sentOk += 1;
+              else sentFail += 1;
+            }
+            if (bulkStatus) {
+              bulkStatus.className = sentFail && !sentOk ? "msg-err bulk-status-msg" : "msg-ok bulk-status-msg";
+              bulkStatus.textContent = `تم الإرسال لـ ${sentOk} طالب${sentFail ? ` (تعذر الإرسال لـ ${sentFail})` : ""}.`;
+              bulkStatus.classList.remove("hidden");
+            }
+          };
+        }
 
         if (allowClear) {
           containerEl.querySelectorAll(".clear-grades-btn").forEach((b) => {
@@ -1477,12 +1626,21 @@
             const autoMail = resolveStudentEmail(rec.uniId, rec.studentName, rec.studentEmail);
             const mail = autoMail || prompt("أدخل البريد الإلكتروني للطالب:");
             if (!mail) return;
+            const senderInp = containerEl.querySelector(".bulk-sender-inp") || document.querySelector("[id$='_senderInp']");
+            const senderVal = senderInp
+              ? (senderInp.value.trim() || (isAdmin ? "" : (db.session && db.session.name) || ""))
+              : ((db.session && db.session.name) || "");
+            if (isAdmin && !senderVal) {
+              alert("يرجى كتابة اسم المرسل في خانة «من المرسل».");
+              return;
+            }
             const res = await sendStudentEmailNotification(
               mail,
               rec.studentName,
               rec.uniId,
               rec.chapterTitle,
-              `${formatScoreDisplay(rec)} — ${rec.rating}`
+              `${formatScoreDisplay(rec)} — ${rec.rating}`,
+              senderVal
             );
             alert(res.msg);
           };
@@ -1835,25 +1993,35 @@
             const draftKey = `draft_${db.session.uniId}_${spec.quizKey}`;
 
             const finalizeExam = (violationReason = "") => {
+              const recordedViolations = window.QuizEngine.getViolationSummary
+                ? window.QuizEngine.getViolationSummary()
+                : "";
+              const isForcedByViolation = Boolean(violationReason);
+
               window.QuizEngine.stopTimer(badgeEl);
               const graded = window.QuizEngine.gradeQuestions(spec.questions, formEl, {
                 forceManualGrading: spec.gradingMode === "manual",
                 totalScale: spec.totalScale
               });
 
-              const finalScore = violationReason ? 0 : graded.score;
-              const finalPct = violationReason ? 0 : graded.pct;
-              const rating = violationReason
+              const finalScore = isForcedByViolation ? 0 : graded.score;
+              const finalPct = isForcedByViolation ? 0 : graded.pct;
+              const rating = isForcedByViolation
                 ? "مخالفة / تسليم تلقائي"
                 : graded.hasPendingManual && graded.earnedPoints === 0
                   ? "بانتظار التصحيح"
                   : rateScore(finalPct, finalScore, spec.totalScale);
 
-              const notesStr = violationReason
+              const baseNote = isForcedByViolation
                 ? violationReason
                 : graded.hasPendingManual
                   ? "تم التسليم — بانتظار التصحيح اليدوي"
                   : "تم التسليم بنجاح";
+
+              const notesStr =
+                !isForcedByViolation && recordedViolations
+                  ? `${baseNote} | ${recordedViolations}`
+                  : baseNote;
 
               const newRec = {
                 studentName: db.session.name,
@@ -1870,19 +2038,21 @@
                 details: graded.details,
                 resultHidden: false
               };
-              newRec.hasCert = !violationReason && isEligibleForCertificate(newRec);
+              newRec.hasCert = !isForcedByViolation && isEligibleForCertificate(newRec);
 
               recordResult(newRec);
 
               formEl.innerHTML = "";
               const subMsg = document.getElementById("stQuizSubmittedMsg");
-              subMsg.textContent = "تم التسليم — تم حفظ تسليمك وإرساله للمراجعة.";
+              subMsg.textContent = "تم التسليم — تم حفظ تسليمك والدرجة والملاحظات للمراجعة.";
               subMsg.classList.remove("hidden");
             };
 
             window.QuizEngine.renderQuestions(spec.questions, formEl, finalizeExam, { draftKey });
             window.QuizEngine.startTimer(spec.durationMinutes, badgeEl, finalizeExam);
-            window.QuizEngine.enableSafeMode(Boolean(s.safeExamMode), badgeEl, finalizeExam);
+            window.QuizEngine.enableSafeMode(Boolean(s.safeExamMode), badgeEl, finalizeExam, {
+              maxViolations: Number(s.maxExamViolations ?? 1)
+            });
           };
 
           document.getElementById("stConfirmStartBtn").onclick = () => {
@@ -2240,12 +2410,16 @@
         }
 
         if (activeNav === "grading") {
+          const allowBulkTr = tp.canBulkGradesActions !== false;
+          const allowEditTr = tp.canRecordGrades !== false;
+          const allowToggleTr = tp.canToggleResultVisibility !== false;
+
           main.innerHTML = `
             <div id="trSendTopWrap">
-              ${renderSendGradesTopBoxHTML("trSend", db.results)}
+              ${renderSendGradesTopBoxHTML("trSend", db.results, { isAdmin: false })}
             </div>
             ${
-              tp.canRecordGrades !== false
+              allowEditTr
                 ? `<div class="panel">
                      <h3>رصد علامة طالب من درجة الاختبار</h3>
                      <div class="grid-4">
@@ -2263,26 +2437,45 @@
                 : ""
             }
             <div id="trGradesTableWrap">
-              ${buildGradesTableHTML("تسليمات ودرجات الطلبة (المدرس)", db.results, tp.canRecordGrades !== false, tp.canRecordGrades !== false, tp.canToggleResultVisibility !== false, true)}
+              ${buildGradesTableHTML(
+                "تسليمات ودرجات الطلبة (المدرس)",
+                db.results,
+                allowEditTr,
+                allowEditTr,
+                allowToggleTr,
+                true,
+                {
+                  isAdmin: false,
+                  canSelectAll: allowBulkTr,
+                  canBulkDelete: allowBulkTr && allowEditTr,
+                  canBulkEmail: allowBulkTr
+                }
+              )}
             </div>
           `;
 
           const refreshGr = () => {
-            document.getElementById("trSendTopWrap").innerHTML = renderSendGradesTopBoxHTML("trSend", db.results);
-            bindSendGradesTopBox(main, "trSend", db.results);
+            document.getElementById("trSendTopWrap").innerHTML = renderSendGradesTopBoxHTML("trSend", db.results, { isAdmin: false });
+            bindSendGradesTopBox(main, "trSend", db.results, { isAdmin: false });
             document.getElementById("trGradesTableWrap").innerHTML = buildGradesTableHTML(
               "تسليمات ودرجات الطلبة (المدرس)",
               db.results,
-              tp.canRecordGrades !== false,
-              tp.canRecordGrades !== false,
-              tp.canToggleResultVisibility !== false,
-              true
+              allowEditTr,
+              allowEditTr,
+              allowToggleTr,
+              true,
+              {
+                isAdmin: false,
+                canSelectAll: allowBulkTr,
+                canBulkDelete: allowBulkTr && allowEditTr,
+                canBulkEmail: allowBulkTr
+              }
             );
-            bindGradesActions(main, tp.canRecordGrades !== false, tp.canRecordGrades !== false, refreshGr);
+            bindGradesActions(main, allowEditTr, allowEditTr, refreshGr, { isAdmin: false });
           };
 
-          bindSendGradesTopBox(main, "trSend", db.results);
-          bindGradesActions(main, tp.canRecordGrades !== false, tp.canRecordGrades !== false, refreshGr);
+          bindSendGradesTopBox(main, "trSend", db.results, { isAdmin: false });
+          bindGradesActions(main, allowEditTr, allowEditTr, refreshGr, { isAdmin: false });
 
           if (document.getElementById("trGrSaveBtn")) {
             document.getElementById("trGrSaveBtn").onclick = () => {
@@ -2347,12 +2540,18 @@
           }).length;
           const passRate = db.results.length ? Math.round((passCount / db.results.length) * 100) : 0;
           const entries = s.studentEntries || [];
+          const showEntries = s.showStudentEntries !== false;
 
           main.innerHTML = `
             <div class="panel">
               <div class="row-head">
                 <h2>لوحة المدير — إحصائيات وتقارير سريعة</h2>
-                <button id="admSyncBtn" class="btn btn-dark" type="button">مزامنة السحابة</button>
+                <div class="row-head">
+                  <button id="admToggleEntriesVisBtn" class="btn ${showEntries ? "btn-dark" : "btn-teal"}" type="button">
+                    ${showEntries ? "إخفاء سجل دخول الطلبة" : "إظهار سجل دخول الطلبة"}
+                  </button>
+                  <button id="admSyncBtn" class="btn btn-dark" type="button">مزامنة السحابة</button>
+                </div>
               </div>
               <div class="grid-4" style="margin-top:12px;">
                 <div class="stat-card"><div class="stat-num">${entries.length}</div><div class="muted">تسجيلات دخول الطلبة</div></div>
@@ -2362,36 +2561,48 @@
               </div>
             </div>
 
-            <div class="panel">
-              <div class="row-head">
-                <h3>سجل دخول الطلبة</h3>
-                <button id="admClearEntriesBtn" class="btn btn-danger" type="button">مسح سجل الدخول</button>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>#</th><th>الاسم الرباعي</th><th>الرقم الجامعي</th><th>البريد الإلكتروني</th><th>وقت الدخول</th></tr></thead>
-                  <tbody>
-                    ${
-                      entries.length
-                        ? entries.map((e, i) => `<tr><td>${i + 1}</td><td>${e.name}</td><td>${e.uniId}</td><td>${e.email || "-"}</td><td>${e.enteredAt}</td></tr>`).join("")
-                        : `<tr><td colspan="5">لا توجد تسجيلات دخول للطلبة بعد</td></tr>`
-                    }
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            ${
+              showEntries
+                ? `<div class="panel">
+                     <div class="row-head">
+                       <h3>سجل دخول الطلبة</h3>
+                       <button id="admClearEntriesBtn" class="btn btn-danger" type="button">مسح سجل الدخول</button>
+                     </div>
+                     <div class="table-wrap">
+                       <table>
+                         <thead><tr><th>#</th><th>الاسم الرباعي</th><th>الرقم الجامعي</th><th>البريد الإلكتروني</th><th>وقت الدخول</th></tr></thead>
+                         <tbody>
+                           ${
+                             entries.length
+                               ? entries.map((e, i) => `<tr><td>${i + 1}</td><td>${e.name}</td><td>${e.uniId}</td><td>${e.email || "-"}</td><td>${e.enteredAt}</td></tr>`).join("")
+                               : `<tr><td colspan="5">لا توجد تسجيلات دخول للطلبة بعد</td></tr>`
+                           }
+                         </tbody>
+                       </table>
+                     </div>
+                   </div>`
+                : `<div class="panel"><div class="muted">سجل دخول الطلبة مخفي حالياً؛ اضغط «إظهار سجل دخول الطلبة» لعرضه.</div></div>`
+            }
 
             <div id="admLookupContainer">
               ${renderStudentExamLookupHTML("adm", true, () => renderAdminApp())}
             </div>
           `;
-          document.getElementById("admSyncBtn").onclick = async () => { await pullCloudOnce(); renderAdminApp(); };
-          document.getElementById("admClearEntriesBtn").onclick = () => {
-            if (!window.confirm("تأكيد مسح سجل دخول الطلبة؟")) return;
-            s.studentEntries = [];
+          document.getElementById("admToggleEntriesVisBtn").onclick = () => {
+            s.showStudentEntries = !showEntries;
             pushSettings();
             renderAdminApp();
           };
+          document.getElementById("admSyncBtn").onclick = async () => { await pullCloudOnce(true); renderAdminApp(); };
+          const clearBtn = document.getElementById("admClearEntriesBtn");
+          if (clearBtn) {
+            clearBtn.onclick = () => {
+              if (!window.confirm("تأكيد مسح سجل دخول الطلبة؟")) return;
+              s.studentEntries = [];
+              pushSettings();
+              renderAdminApp();
+            };
+          }
           bindStudentExamLookup(main, "adm", true, () => renderAdminApp());
           return;
         }
@@ -2651,10 +2862,36 @@
                   <h4>صلاحيات المدرس</h4>
                   <label class="check-row"><input id="tp_portal" type="checkbox" ${tp.canAccessPortal !== false ? "checked" : ""} /><span>دخول المدرس</span></label>
                   <label class="check-row"><input id="tp_rec" type="checkbox" ${tp.canRecordGrades !== false ? "checked" : ""} /><span>رصد وتعديل الدرجات</span></label>
+                  <label class="check-row"><input id="tp_bulk" type="checkbox" ${tp.canBulkGradesActions !== false ? "checked" : ""} /><span>تحديد الدرجات كافة وحذف المحددين وإرسال بريد للمحددين</span></label>
                   <label class="check-row"><input id="tp_q" type="checkbox" ${tp.canManageQuestions !== false ? "checked" : ""} /><span>بناء الاختبارات والأسئلة</span></label>
                   <label class="check-row"><input id="tp_ai" type="checkbox" ${tp.canUseAiBuilder !== false ? "checked" : ""} /><span>الذكاء الاصطناعي للاختبارات</span></label>
                   <label class="check-row"><input id="tp_vis" type="checkbox" ${tp.canToggleResultVisibility !== false ? "checked" : ""} /><span>إظهار / إخفاء النتيجة والشهادة للطالب</span></label>
                   <label class="check-row"><input id="tp_chq" type="checkbox" ${tp.canControlChapterQuizzes !== false ? "checked" : ""} /><span>إيقاف أو حذف اختبارات الفصول</span></label>
+                </div>
+              </div>
+
+              <div class="item-box" style="margin-top:14px;">
+                <h4>إعدادات الوضع الآمن والتجاوزات المسموحة في الاختبارات</h4>
+                <p class="muted">يمكنك إيقاف الوضع الآمن بالكامل أو السماح بتجاوز واحد أو اثنين قبل التسليم التلقائي، وسيتم تسجيل كل محاولة في خانة الملاحظات مع الدرجة.</p>
+                <div class="row-head">
+                  <label class="check-row" style="margin:0;">
+                    <input id="admSafeExamEnabled" type="checkbox" ${s.safeExamMode !== false ? "checked" : ""} />
+                    <span>تفعيل الوضع الآمن في الاختبارات</span>
+                  </label>
+                  <button id="admToggleSafeNowBtn" class="btn ${s.safeExamMode !== false ? "btn-danger" : "btn-teal"}" type="button">
+                    ${s.safeExamMode !== false ? "إيقاف الوضع الآمن الآن" : "تشغيل الوضع الآمن الآن"}
+                  </button>
+                </div>
+                <div class="grid-2" style="margin-top:10px;">
+                  <div>
+                    <label for="admMaxViolationsInp">عدد التجاوزات المسموحة قبل التسليم التلقائي</label>
+                    <select id="admMaxViolationsInp" class="select">
+                      <option value="0" ${Number(s.maxExamViolations ?? 1) === 0 ? "selected" : ""}>0 تجاوز (تسليم فوري من أول محاولة)</option>
+                      <option value="1" ${Number(s.maxExamViolations ?? 1) === 1 ? "selected" : ""}>مسموح تجاوز واحد (1) ثم يسلم في الثانية</option>
+                      <option value="2" ${Number(s.maxExamViolations ?? 1) === 2 ? "selected" : ""}>مسموح تجاوزان (2) ثم يسلم في الثالثة</option>
+                      <option value="3" ${Number(s.maxExamViolations ?? 1) === 3 ? "selected" : ""}>مسموح 3 تجاوزات ثم يسلم في الرابعة</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
@@ -2667,6 +2904,30 @@
               <div id="admAccMsg" class="msg-ok hidden"></div>
             </div>
           `;
+
+          const syncSafeExamUi = () => {
+            const chk = document.getElementById("admSafeExamEnabled");
+            const btn = document.getElementById("admToggleSafeNowBtn");
+            if (!chk || !btn) return;
+            const active = chk.checked;
+            btn.textContent = active ? "إيقاف الوضع الآمن الآن" : "تشغيل الوضع الآمن الآن";
+            btn.className = `btn ${active ? "btn-danger" : "btn-teal"}`;
+          };
+
+          document.getElementById("admToggleSafeNowBtn").onclick = () => {
+            const chk = document.getElementById("admSafeExamEnabled");
+            if (!chk) return;
+            chk.checked = !chk.checked;
+            s.safeExamMode = chk.checked;
+            s.maxExamViolations = Math.max(0, Number(document.getElementById("admMaxViolationsInp")?.value ?? 1));
+            syncSafeExamUi();
+            pushSettings();
+            const m = document.getElementById("admAccMsg");
+            m.textContent = s.safeExamMode
+              ? `تم تشغيل الوضع الآمن (التجاوزات المسموحة: ${s.maxExamViolations}).`
+              : "تم إيقاف الوضع الآمن في الاختبارات.";
+            m.classList.remove("hidden");
+          };
 
           document.getElementById("admAddTrBtn").onclick = () => {
             const name = document.getElementById("admNewTrName").value.trim();
@@ -2703,17 +2964,21 @@
               ...tp,
               canAccessPortal: document.getElementById("tp_portal").checked,
               canRecordGrades: document.getElementById("tp_rec").checked,
+              canBulkGradesActions: document.getElementById("tp_bulk").checked,
               canManageQuestions: document.getElementById("tp_q").checked,
               canUseAiBuilder: document.getElementById("tp_ai").checked,
               canToggleResultVisibility: document.getElementById("tp_vis").checked,
               canControlChapterQuizzes: document.getElementById("tp_chq").checked
             };
+            s.safeExamMode = document.getElementById("admSafeExamEnabled").checked;
+            s.maxExamViolations = Math.max(0, Number(document.getElementById("admMaxViolationsInp").value));
             s.studentPass = document.getElementById("admStPassInp").value.trim() || "2026";
             s.certPct = Number(document.getElementById("admCertPctInp").value) || 90;
             s.studentMoodleClosed = document.getElementById("admMoodleClosedInp").checked;
+            syncSafeExamUi();
             pushSettings();
             const m = document.getElementById("admAccMsg");
-            m.textContent = "تم حفظ الصلاحيات وإعدادات الدخول.";
+            m.textContent = "تم حفظ الصلاحيات وإعدادات الدخول والوضع الآمن.";
             m.classList.remove("hidden");
           };
           return;
@@ -2736,11 +3001,24 @@
             </div>
 
             <div id="admSendTopWrap">
-              ${renderSendGradesTopBoxHTML("admSend", db.results)}
+              ${renderSendGradesTopBoxHTML("admSend", db.results, { isAdmin: true })}
             </div>
 
             <div id="admGradesWrap">
-              ${buildGradesTableHTML("كشف التسليمات والدرجات (المدير)", db.results, true, true, true, true)}
+              ${buildGradesTableHTML(
+                "كشف التسليمات والدرجات (المدير)",
+                db.results,
+                true,
+                true,
+                true,
+                true,
+                {
+                  isAdmin: true,
+                  canSelectAll: true,
+                  canBulkDelete: true,
+                  canBulkEmail: true
+                }
+              )}
             </div>
           `;
 
@@ -2762,13 +3040,26 @@
           };
 
           const refreshAdmGr = () => {
-            document.getElementById("admSendTopWrap").innerHTML = renderSendGradesTopBoxHTML("admSend", db.results);
-            bindSendGradesTopBox(main, "admSend", db.results);
-            document.getElementById("admGradesWrap").innerHTML = buildGradesTableHTML("كشف التسليمات والدرجات (المدير)", db.results, true, true, true, true);
-            bindGradesActions(main, true, true, refreshAdmGr);
+            document.getElementById("admSendTopWrap").innerHTML = renderSendGradesTopBoxHTML("admSend", db.results, { isAdmin: true });
+            bindSendGradesTopBox(main, "admSend", db.results, { isAdmin: true });
+            document.getElementById("admGradesWrap").innerHTML = buildGradesTableHTML(
+              "كشف التسليمات والدرجات (المدير)",
+              db.results,
+              true,
+              true,
+              true,
+              true,
+              {
+                isAdmin: true,
+                canSelectAll: true,
+                canBulkDelete: true,
+                canBulkEmail: true
+              }
+            );
+            bindGradesActions(main, true, true, refreshAdmGr, { isAdmin: true });
           };
-          bindSendGradesTopBox(main, "admSend", db.results);
-          bindGradesActions(main, true, true, refreshAdmGr);
+          bindSendGradesTopBox(main, "admSend", db.results, { isAdmin: true });
+          bindGradesActions(main, true, true, refreshAdmGr, { isAdmin: true });
           return;
         }
 
@@ -3022,7 +3313,7 @@
         document.getElementById("logoutBtn").onclick = leaveSession;
 
         renderShell();
-        pullCloudOnce().then(() => { if (db.session) renderShell(); });
+        pullCloudOnce(true).then(() => { if (db.session) renderShell(); });
       });
     })();
   </script>
