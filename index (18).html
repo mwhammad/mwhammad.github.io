@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البوابة الأكاديمية الرسمية — الكلية الجامعية | عمادة التربية</title>
+  <style>
+    :root {
+      --primary: #0b2447;
+      --secondary: #153e75;
+      --accent-blue: #0066b3;
+      --accent-green: #22c55e;
+      --gold: #d4af37;
+      --gold-soft: #f5d77f;
+      --bg-dark: #061224;
+      --card-dark: rgba(10, 26, 52, 0.92);
+      --card-inner: rgba(16, 38, 72, 0.86);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(212, 175, 55, 0.34);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 16px;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    body.day-mode {
+      --bg-dark: #eef4ff;
+      --card-dark: rgba(255, 255, 255, 0.96);
+      --card-inner: rgba(241, 246, 255, 0.97);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(0, 102, 179, 0.24);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top right, #123460 0%, var(--bg-dark) 72%);
+      color: var(--text);
+      line-height: 1.7;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body.day-mode {
+      background: linear-gradient(160deg, #dbeafe 0%, #eff6ff 48%, #f0fdf4 100%);
+    }
+
+    #topProgressBar {
+      position: fixed; top: 0; right: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #22c55e, #0066b3, #f5d77f);
+      z-index: 9999; opacity: 0; transition: width 0.18s ease, opacity 0.22s ease; pointer-events: none;
+    }
+    #topProgressBar.active { opacity: 1; }
+
+    .live-logo-bg {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .live-orb {
+      position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.22;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+    .live-orb.orb-blue { width: 440px; height: 440px; background: #0066b3; top: -110px; right: -80px; }
+    .live-orb.orb-green { width: 400px; height: 400px; background: #22c55e; bottom: -110px; left: -80px; animation-delay: -5s; }
+    .live-orb.orb-gold { width: 260px; height: 260px; background: #d4af37; top: 42%; left: 35%; opacity: 0.12; }
+    @keyframes orbFloat { from { transform: translate(0, 0) scale(0.95); } to { transform: translate(30px, -24px) scale(1.08); } }
+
+    .bg-layer {
+      position: fixed; inset: 0; background-size: cover; background-position: center;
+      opacity: 0.28; pointer-events: none; z-index: 0; transition: background-image 0.3s ease;
+    }
+
+    .watermark-brand {
+      position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0.10; text-align: center;
+    }
+    .watermark-brand svg { width: min(320px, 65vw); height: auto; }
+    .wm-sub { font-size: clamp(1.6rem, 3.6vw, 2.8rem); font-weight: 900; margin-top: 8px; color: #60a5fa; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.87rem; margin: 3px 0 0; }
+
+    /* Gate */
+    .gate-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 24px 14px; position: relative; z-index: 2;
+    }
+    .arch-card {
+      width: min(650px, 96%);
+      background: linear-gradient(180deg, rgba(10, 26, 52, 0.92), rgba(6, 18, 36, 0.96));
+      backdrop-filter: blur(14px); border: 2px solid var(--gold); border-radius: 26px;
+      padding: 26px 24px; box-shadow: var(--shadow); text-align: center;
+    }
+    body.day-mode .arch-card { background: rgba(255, 255, 255, 0.96); border-color: var(--accent-blue); }
+
+    .college-logo-wrap {
+      width: 90px; height: 90px; border-radius: 22px; background: #fff; padding: 8px;
+      border: 2px solid rgba(212, 175, 55, 0.7); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+    .college-logo-wrap img, .college-logo-wrap svg { width: 100%; height: 100%; object-fit: contain; }
+    .college-subtitle-pill {
+      display: inline-block; padding: 4px 16px; border-radius: 999px; font-weight: 800; font-size: 0.88rem;
+      background: linear-gradient(90deg, rgba(0, 102, 179, 0.25), rgba(34, 197, 94, 0.25));
+      border: 1px solid rgba(34, 197, 94, 0.5); color: #a7f3d0;
+    }
+    body.day-mode .college-subtitle-pill { color: #065f46; }
+
+    .gate-weather-widget {
+      background: linear-gradient(135deg, rgba(0, 102, 179, 0.22), rgba(34, 197, 94, 0.14));
+      border: 1px solid rgba(125, 211, 252, 0.35); border-radius: 14px; padding: 10px 12px; margin: 12px 0; text-align: right;
+    }
+    body.day-mode .gate-weather-widget { background: linear-gradient(135deg, #eff6ff, #f0fdf4); border-color: #93c5fd; }
+    .gw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gw-greeting { font-size: 0.98rem; font-weight: 800; color: var(--gold-soft); }
+    body.day-mode .gw-greeting { color: #0f3d75; }
+    .gw-clock { font-size: 0.9rem; font-weight: 800; }
+    .gw-days-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px; margin-top: 8px; }
+    .gw-day-card { background: rgba(6, 18, 36, 0.5); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 4px; text-align: center; font-size: 0.74rem; }
+    body.day-mode .gw-day-card { background: #fff; border-color: #cbd5e1; }
+
+    .arch-title { margin: 6px 0 0; font-size: 1.48rem; font-weight: 900; color: var(--gold-soft); }
+    body.day-mode .arch-title { color: #0b2447; }
+    .arch-sub { margin: 4px 0 12px; color: var(--muted); font-size: 0.9rem; }
+
+    .portal-notice-banner {
+      background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.86rem; color: var(--gold-soft); font-weight: 700;
+    }
+    body.day-mode .portal-notice-banner { background: #fef9c3; border-color: #eab308; color: #713f12; }
+
+    .role-tabs-bar { display: flex; gap: 8px; margin: 10px 0 14px; }
+    .role-tab-btn {
+      flex: 1; background: rgba(15, 36, 68, 0.85); border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 12px; padding: 10px 8px; color: #e2e8f0; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    }
+    body.day-mode .role-tab-btn { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+    .role-tab-btn.active { background: linear-gradient(135deg, var(--gold), #b88b1e); color: #0b1628; border-color: var(--gold-soft); }
+    body.day-mode .role-tab-btn.active { background: linear-gradient(135deg, var(--accent-blue), #1d4ed8); color: #fff; border-color: #1d4ed8; }
+
+    .field-group { text-align: right; margin-bottom: 10px; }
+    label { display: block; margin-bottom: 4px; font-size: 0.85rem; font-weight: 700; color: var(--gold-soft); }
+    body.day-mode label { color: #1e3a8a; }
+
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"],
+    input[type="url"], select, textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(6, 18, 36, 0.88); color: #f8fafc; font-size: 0.92rem; font-family: inherit;
+    }
+    body.day-mode input, body.day-mode select, body.day-mode textarea {
+      background: #fff; color: #0f172a; border-color: #94a3b8;
+    }
+    input[type="color"] { width: 100%; height: 38px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 15px; font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-gold { background: linear-gradient(135deg, #f3d06b, #c59421); color: #0b1628; }
+    .btn-primary { background: linear-gradient(135deg, #0066b3, #1d4ed8); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+    .btn-teal { background: #0f766e; color: #fff; }
+    .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid var(--border); }
+    body.day-mode .btn-dark { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    .btn-danger { background: #b91c1c; color: #fff; }
+    .full { width: 100%; margin-top: 8px; }
+
+    /* App Layout */
+    #appSection { position: relative; z-index: 2; }
+    .dash-topbar {
+      background: rgba(6, 18, 36, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 30;
+    }
+    body.day-mode .dash-topbar { background: rgba(255, 255, 255, 0.96); border-bottom-color: #cbd5e1; }
+    .dash-brand { display: flex; align-items: center; gap: 10px; }
+    .dash-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; border: 1px solid var(--gold); background: #fff; padding: 3px; }
+
+    .dash-shell {
+      display: grid; grid-template-columns: 265px 1fr; gap: 16px;
+      width: min(1400px, 97%); margin: 18px auto 48px;
+    }
+    @media (max-width: 960px) { .dash-shell { grid-template-columns: 1fr; } }
+
+    .sidebar-panel {
+      background: var(--card-dark); backdrop-filter: blur(10px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; height: fit-content; box-shadow: var(--shadow);
+    }
+    .side-nav-btn {
+      width: 100%; text-align: right; background: rgba(15, 36, 68, 0.72); border: 1px solid rgba(212, 175, 55, 0.22);
+      color: #e2e8f0; padding: 10px 13px; border-radius: 10px; margin-bottom: 7px; font-weight: 700; cursor: pointer;
+    }
+    body.day-mode .side-nav-btn { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+    .side-nav-btn.active { background: linear-gradient(135deg, var(--gold), #b88b1e); color: #0b1628; border-color: var(--gold-soft); }
+    body.day-mode .side-nav-btn.active { background: linear-gradient(135deg, var(--accent-blue), #1d4ed8); color: #fff; border-color: #1d4ed8; }
+
+    .panel {
+      background: var(--card-dark); backdrop-filter: blur(10px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+
+    .stat-card {
+      background: var(--card-inner); border: 1px solid rgba(212, 175, 55, 0.34); border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .stat-num { font-size: 1.5rem; font-weight: 900; color: var(--gold-soft); }
+    body.day-mode .stat-num { color: var(--accent-blue); }
+
+    .course-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 12px; }
+    .course-card {
+      background: var(--card-inner); border: 1px solid rgba(212, 175, 55, 0.38); border-radius: 16px; padding: 16px;
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease; position: relative; overflow: hidden;
+    }
+    .course-card::before {
+      content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+    }
+    .course-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .course-card.locked { opacity: 0.65; cursor: not-allowed; filter: grayscale(0.4); }
+    .course-icon { font-size: 1.8rem; margin-bottom: 4px; }
+    .course-name { font-size: 1.1rem; font-weight: 900; color: var(--gold-soft); margin: 0 0 4px; }
+    body.day-mode .course-name { color: #0b2447; }
+    .course-instructor { font-size: 0.88rem; font-weight: 700; color: #86efac; margin-bottom: 6px; }
+    body.day-mode .course-instructor { color: #15803d; }
+
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: rgba(0, 102, 179, 0.28); border: 1px solid rgba(56, 189, 248, 0.45); color: #bae6fd; margin: 2px 0 2px 4px;
+    }
+    .badge-ok { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #bbf7d0; }
+    .badge-warn { background: rgba(239, 68, 68, 0.22); border-color: #f87171; color: #fecaca; }
+    body.day-mode .badge { color: #075985; background: #e0f2fe; }
+    body.day-mode .badge-ok { color: #14532d; background: #dcfce7; }
+    body.day-mode .badge-warn { color: #7f1d1d; background: #fee2e2; }
+
+    /* Chapter Buttons Grid */
+    .chapters-btn-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0;
+    }
+    .chapter-btn-card {
+      background: var(--card-inner); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px;
+      padding: 12px; text-align: right; cursor: pointer; transition: all 0.16s ease; color: var(--text);
+    }
+    .chapter-btn-card:hover:not(.locked) { border-color: var(--gold); transform: translateY(-2px); }
+    .chapter-btn-card.active { border: 2px solid var(--gold); background: linear-gradient(135deg, rgba(0, 102, 179, 0.32), rgba(16, 38, 72, 0.94)); }
+    .chapter-btn-card.done { border-color: #22c55e; }
+    .chapter-btn-card.locked { opacity: 0.52; cursor: not-allowed; }
+    .chapter-btn-card.final-exam-btn { border: 2px solid #d4af37; background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(10, 26, 52, 0.95)); }
+
+    .row-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; font-weight: 600; }
+    .item-box, .q-box {
+      background: var(--card-inner); border: 1px solid rgba(212, 175, 55, 0.26); border-radius: 12px; padding: 14px; margin-top: 10px;
+    }
+    .countdown {
+      background: rgba(245, 215, 127, 0.16); color: var(--gold-soft); border: 1px solid var(--gold);
+      padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
+    }
+    body.day-mode .countdown { background: #dbeafe; color: #1e3a8a; border-color: #60a5fa; }
+
+    .msg-ok { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(22, 163, 74, 0.18); border: 1px solid #4ade80; color: #bbf7d0; font-weight: 700; }
+    body.day-mode .msg-ok { color: #14532d; background: #dcfce7; border-color: #22c55e; }
+    .msg-err { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(220, 38, 38, 0.2); border: 1px solid #f87171; color: #fecaca; font-weight: 700; }
+    body.day-mode .msg-err { color: #7f1d1d; background: #fee2e2; border-color: #ef4444; }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border: 1px solid rgba(212, 175, 55, 0.25); padding: 8px 9px; text-align: right; vertical-align: middle; }
+    th { background: rgba(15, 36, 68, 0.95); color: var(--gold-soft); white-space: nowrap; }
+    body.day-mode th { background: #e2e8f0; color: #0f172a; }
+
+    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .sub-tab-btn {
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-inner);
+      color: var(--text); font-weight: 800; cursor: pointer; font-size: 0.86rem;
+    }
+    .sub-tab-btn.active { background: linear-gradient(135deg, var(--accent-blue), var(--accent-green)); color: #fff; border-color: transparent; }
+
+    .opt-label {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 6px 0;
+      border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(6, 18, 36, 0.45); cursor: pointer;
+    }
+    body.day-mode .opt-label { background: #fff; border-color: #cbd5e1; }
+    .opt-label.ans-correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.2); }
+    .opt-label.ans-wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.2); }
+
+    /* Resource Link Pill */
+    .res-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px;
+      background: rgba(0, 102, 179, 0.28); border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #bae6fd; text-decoration: none; font-weight: 700; font-size: 0.85rem; margin: 6px 0 0 6px;
+    }
+    .res-link:hover { background: rgba(0, 102, 179, 0.5); }
+    body.day-mode .res-link { background: #e0f2fe; color: #075985; }
+
+    /* Interactive Games */
+    .flashcard { perspective: 1000px; cursor: pointer; min-height: 175px; margin: 12px 0; }
+    .flashcard-inner { position: relative; width: 100%; min-height: 175px; text-align: center; transition: transform 0.5s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 2px solid var(--gold); background: linear-gradient(135deg, rgba(0, 102, 179, 0.38), rgba(10, 26, 52, 0.96)); color: #fff;
+    }
+    .flashcard-back { transform: rotateY(180deg); background: linear-gradient(135deg, rgba(34, 197, 94, 0.34), rgba(10, 26, 52, 0.96)); }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .match-btn {
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-inner);
+      color: var(--text); font-weight: 700; cursor: pointer; text-align: center; font-size: 0.85rem;
+    }
+    .match-btn.selected { border-color: var(--gold); background: rgba(212, 175, 55, 0.25); }
+    .match-btn.matched { border-color: #22c55e; background: rgba(34, 197, 94, 0.25); cursor: default; opacity: 0.85; }
+    .match-btn.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.28); }
+
+    /* Certificate */
+    .cert-sheet {
+      margin-top: 16px; border: 8px double #c59421; border-radius: 18px; padding: 28px 22px; text-align: center;
+      background: linear-gradient(180deg, #fffdf6 0%, #f8fafc 100%); color: #0b2447; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    .cert-sheet h2 { color: #0066b3; margin: 6px 0; font-size: 1.8rem; }
+    .cert-sheet .cert-student { font-size: 1.45rem; font-weight: 900; color: #15803d; margin: 10px 0; }
+    .cert-logo { width: 70px; height: 70px; object-fit: contain; margin-bottom: 6px; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      body * { visibility: hidden; }
+      #printableArea, #printableArea * { visibility: visible; color: #000 !important; }
+      #printableArea { position: absolute; inset: 0; width: 100%; background: #fff; padding: 14px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="topProgressBar"></div>
+
+  <div class="live-logo-bg" aria-hidden="true">
+    <div class="live-orb orb-blue"></div>
+    <div class="live-orb orb-green"></div>
+    <div class="live-orb orb-gold"></div>
+    <div class="watermark-brand">
+      <svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="ucasGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0066b3"/><stop offset="100%" stop-color="#4caf50"/></linearGradient></defs>
+        <path d="M108 18 C152 62, 160 155, 102 240 C58 192, 62 118, 92 78 C82 122, 86 172, 106 206 C132 152, 126 92, 74 52 Z" fill="url(#ucasGrad)"/>
+        <circle cx="152" cy="44" r="18" fill="#9ca3af"/><circle cx="168" cy="82" r="18" fill="#9ca3af"/>
+      </svg>
+      <div class="wm-sub">عمادة التربية</div>
+    </div>
+  </div>
+  <div id="bgLayer" class="bg-layer"></div>
+
+  <!-- ===================== بوابة الدخول ===================== -->
+  <section id="gateSection" class="gate-screen">
+    <div class="arch-card">
+      <div class="college-hero-badge">
+        <div class="college-logo-wrap">
+          <img id="gateLogoImg" src="20933.jpg" alt="شعار الكلية" onerror="this.classList.add('hidden'); document.getElementById('gateLogoSvg').classList.remove('hidden');" />
+          <svg id="gateLogoSvg" class="hidden" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="ucasGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0066b3"/><stop offset="100%" stop-color="#4caf50"/></linearGradient></defs>
+            <path d="M108 18 C152 62, 160 155, 102 240 C58 192, 62 118, 92 78 C82 122, 86 172, 106 206 C132 152, 126 92, 74 52 Z" fill="url(#ucasGrad2)"/>
+            <circle cx="152" cy="44" r="18" fill="#9ca3af"/><circle cx="168" cy="82" r="18" fill="#9ca3af"/>
+          </svg>
+        </div><br />
+        <span class="college-subtitle-pill">الكلية الجامعية للعلوم التطبيقية — عمادة التربية</span>
+      </div>
+
+      <div class="gate-weather-widget">
+        <div class="gw-top">
+          <div>
+            <div id="gwGreeting" class="gw-greeting">مرحباً بكم</div>
+            <div id="gwCityLabel" class="muted">طقس فلسطين — غزة</div>
+          </div>
+          <div style="text-align:left;">
+            <div id="gwClock" class="gw-clock">--:--</div>
+            <div id="gwDate" class="muted"></div>
+          </div>
+        </div>
+        <div class="row-head" style="margin-top:6px;">
+          <select id="gwCitySelect" style="width:auto;padding:4px 10px;font-size:0.82rem;">
+            <option value="gaza" selected>غزة</option>
+            <option value="deir_al_balah">دير البلح</option>
+            <option value="jerusalem">القدس</option>
+            <option value="ramallah">رام الله</option>
+            <option value="nablus">نابلس</option>
+            <option value="hebron">الخليل</option>
+          </select>
+          <button id="gateThemeToggleBtn" class="btn btn-dark btn-sm" type="button">وضع نهاري / ليلي</button>
+        </div>
+        <div id="gwForecastGrid" class="gw-days-grid"></div>
+      </div>
+
+      <h1 id="gateSiteTitle" class="arch-title">منصة العلوم التربوية الشاملة — عمادة التربية</h1>
+      <p id="gateSubTitle" class="arch-sub">قسم التربية الأساسية الأولى — المستوى الثاني (ملخصات • اختبارات • ألعاب • شهادات)</p>
+
+      <div id="gateBannerBox" class="portal-notice-banner">
+        مرحباً بكم في البوابة التعليمية الرسمية — يرجى الالتزام بالتعليمات ومواعيد الاختبارات.
+      </div>
+
+      <div class="role-tabs-bar">
+        <button id="tabStudentBtn" class="role-tab-btn active" type="button">🎓 دخول الطالب</button>
+        <button id="tabTeacherBtn" class="role-tab-btn hidden" type="button">👨‍🏫 دخول المدرس</button>
+        <button id="tabAdminBtn" class="role-tab-btn" type="button">🛡️ دخول المدير</button>
+      </div>
+
+      <form id="studentLoginForm">
+        <div class="field-group"><label for="stQuadName">الاسم الرباعي</label><input id="stQuadName" type="text" placeholder="أدخل الاسم الرباعي كاملاً" required /></div>
+        <div class="field-group"><label for="stUniId">الرقم الجامعي</label><input id="stUniId" type="text" placeholder="مثال: 120251234" required /></div>
+        <div class="field-group"><label for="stEmail">البريد الإلكتروني</label><input id="stEmail" type="email" placeholder="student@university.edu" required /></div>
+        <div class="field-group"><label for="stPass">كلمة المرور</label><input id="stPass" type="password" placeholder="••••••••" required /></div>
+        <button class="btn btn-gold full" type="submit">دخول إلى المنصة</button>
+      </form>
+
+      <form id="teacherLoginForm" class="hidden">
+        <div class="field-group"><label for="trSelect">اختر المدرس</label><select id="trSelect" required></select></div>
+        <div class="field-group"><label for="trPass">كلمة السر الخاصة بالمدرس</label><input id="trPass" type="password" required /></div>
+        <button class="btn btn-gold full" type="submit">دخول المدرس</button>
+      </form>
+
+      <form id="adminLoginForm" class="hidden">
+        <div class="field-group"><label for="admPass">كلمة مرور المدير</label><input id="admPass" type="password" placeholder="••••••••" required /></div>
+        <button class="btn btn-gold full" type="submit">دخول لوحة المدير</button>
+      </form>
+
+      <div id="gateErr" class="msg-err hidden"></div>
+    </div>
+  </section>
+
+  <!-- ===================== التطبيق الداخلي ===================== -->
+  <section id="appSection" class="hidden">
+    <header class="dash-topbar">
+      <div class="dash-brand">
+        <img id="topLogoRight" class="dash-logo" src="20933.jpg" alt="شعار الكلية" onerror="this.classList.add('hidden')" />
+        <div>
+          <strong id="topSiteTitle">منصة العلوم التربوية الشاملة</strong>
+          <div id="topUserInfo" class="muted"></div>
+        </div>
+      </div>
+      <div class="row-head">
+        <span id="adminCloudBadge" class="countdown hidden">☁️ سحابة Firebase نشطة</span>
+        <button id="soundQuickToggle" class="btn btn-dark btn-sm" type="button">🔊 الصوت: مفعّل</button>
+        <button id="topThemeToggleBtn" class="btn btn-dark btn-sm" type="button">وضع نهاري / ليلي</button>
+        <button id="logoutBtn" class="btn btn-danger btn-sm" type="button">خروج</button>
+      </div>
+    </header>
+
+    <div class="dash-shell">
+      <aside id="sideMenu" class="sidebar-panel"></aside>
+      <main id="mainContent"></main>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const FIREBASE_DB_URL = "https://school-platform-69408-default-rtdb.europe-west1.firebasedatabase.app";
+      const ADMIN_PASSCODE = "admin2026";
+      const STORAGE_KEY = "ucas_edu_platform_v12";
+      const THEME_PREF_KEY = "ucas_theme_mode";
+
+      const PALESTINE_CITIES = {
+        gaza: { name: "غزة", lat: 31.5017, lon: 34.4668 },
+        deir_al_balah: { name: "دير البلح", lat: 31.418, lon: 34.351 },
+        jerusalem: { name: "القدس", lat: 31.7683, lon: 35.2137 },
+        ramallah: { name: "رام الله", lat: 31.9038, lon: 35.2034 },
+        nablus: { name: "نابلس", lat: 32.2211, lon: 35.2544 },
+        hebron: { name: "الخليل", lat: 31.5326, lon: 35.0998 }
+      };
+
+      /* ================= قاعدة المساقات الـ 7 الكاملة مع الروابط المرفقة ================= */
+      const DEFAULT_COURSES = [
+        {
+          id: "special_ed",
+          name: "رعاية ذوي الاحتياجات الخاصة",
+          instructor: "أ. شمس بنات",
+          icon: "♿",
+          ref: "كتاب: رعاية ذوي الاحتياجات الخاصة — أ. عائشة يوسف السيد (2017)",
+          bookUrl: "",
+          chapters: [
+            {
+              id: 1, title: "الفصل الأول: مفاهيم وقضايا أساسية والدمج", fileUrl: "",
+              summary: [
+                { t: "مفهوم التربية الخاصة", d: "برامج وخدمات تربوية وتأهيلية متخصصة ومكيفة تُقدم للأطفال غير العاديين (ذوي الإعاقة والموهوبين) لتنمية قدراتهم إلى أقصى حد ممكن ومساعدتهم على التكيف الاجتماعي والنفسي." },
+                { t: "الفرق بين الضعف والعجز والإعاقة", d: "الضعف (Impairment): خلل وظيفي أو عضوي في جسم الفرد. العجز (Disability): انخفاض القدرة على أداء نشاط بالطريقة العادية. الإعاقة (Handicap): أثر العوامل البيئية والاجتماعية التي تحد من ممارسة الفرد لدوره." },
+                { t: "أشكال الدمج التربوي", d: "الدمج المكاني (مبنى واحد)، الدمج الاجتماعي (تفاعل في الأنشطة والفسحة)، الدمج الأكاديمي (صفوف عادية مع خدمات مساندة)، والدمج الوظيفي/المجتمعي." }
+              ],
+              quizSeed: [
+                ["التربية الخاصة تقدم خدماتها لـ:", ["المعاقين فقط", "الموهوبين فقط", "ذوي الإعاقة والموهوبين معاً", "العاديين فقط"], 2],
+                ["الدمج المكاني يعني:", ["تشارك المبنى المدرسي", "العزل في مؤسسات", "إغلاق المدارس", "التعلم عن بعد فقط"], 0],
+                ["الهدف الأسمى للتربية الخاصة هو:", ["عزل الطفل", "تنمية القدرات لأقصى حد ممكن", "إعفاء الأسرة", "منع التعليم"], 1],
+                ["مؤلفة كتاب رعاية ذوي الاحتياجات الخاصة هي:", ["أ. عائشة يوسف السيد", "د. نجوى صالح", "أ. سماهر الللي", "د. هشام غراب"], 0],
+                ["التدخل المبكر يعني:", ["الرعاية في سن مبكرة للحد من تفاقم الإعاقة", "الانتظار حتى سن 20", "ترك الطفل دون تشخيص", "إهمال الأسرة"], 0],
+                ["الإعاقة (Handicap) تتأثر بشكل مباشر بـ:", ["البيئة والمجتمع الذي يحد من دور الفرد", "الطول فقط", "لون العيون", "الموسم"], 0],
+                ["المصطلح الذي يشمل المعوقين والموهوبين معاً هو:", ["الضعف فقط", "الحالات الخاصة (Exceptionalities)", "العجز الحركي", "الأمراض"], 1],
+                ["من مبادئ التربية الخاصة:", ["الشمول وسهولة الوصول", "التمييز السلبي", "الإقصاء", "اللامبالاة"], 0],
+                ["الخطة التربوية الفردية (IEP) تصمم لـ:", ["كل طفل وفق احتياجاته الفردية", "نفس القالب للجميع", "المدير فقط", "حفظها في الدرج"], 0],
+                ["الدمج الاجتماعي يتحقق من خلال:", ["مشاركة الأقران في الأنشطة واللعب", "العزل التام", "تجاهل الطالب", "إغلاق الملعب"], 0],
+                ["تعديل البيئة الصفية لذوي الإعاقة يسمى:", ["المواءمة والتكييف البيئي", "العقاب", "الإلغاء", "الفصل"], 0],
+                ["من فوائد الدمج للطلبة العاديين:", ["تنمية تقبل الآخر والتعاطف", "زيادة التنمر", "ضعف التحصيل", "الانطواء"], 0],
+                ["فريق التربية الخاصة يشمل:", ["المعلم والأخصائي والأسرة", "المدير وحده", "الحارس فقط", "الطالب وحده"], 0],
+                ["التشخيص الدقيق يُعد خطوة:", ["أساسية قبل إعداد الخطة العلاجية", "غير ضرورية", "ثانوية جداً", "تأتي بعد التخرج"], 0],
+                ["التعاون بين الأسرة والمدرسة يؤدي إلى:", ["نجاح البرامج التأهيلية", "فشل الدمج", "زيادة التوتر", "إيقاف الخطة"], 0]
+              ],
+              games: [
+                { term: "الضعف (Impairment)", def: "خلل عضوي أو وظيفي في عضو أو جهاز" },
+                { term: "العجز (Disability)", def: "صعوبة أداء نشاط معين بالطريقة العادية" },
+                { term: "الدمج المكاني", def: "تشارك الطلاب ذوي الإعاقة والعاديين نفس المبنى" },
+                { term: "الخطة التربوية الفردية IEP", def: "برنامج تعليمي مصمم وفق قدرات واحتياجات كل طفل" }
+              ]
+            },
+            {
+              id: 2, title: "الفصل الثاني: الطفل الموهوب وبرامج رعايته", fileUrl: "",
+              summary: [
+                { t: "خصائص الطفل الموهوب", d: "ارتفاع القدرة العقلية، الفضول العلمي، سرعة التعلم والتذكر، الطلاقة والمرونة والأصالة في التفكير الإبداعي." },
+                { t: "برامج الرعاية التربوية", d: "الإثراء (إضافة خبرات ومشاريع متعمقة)، التسريع (تخطي صف أو مساق)، والتجميع (مجموعات خاصة أو فصول متقدمة)." },
+                { t: "دور المعلم والأسرة", d: "توفير بيئة محفزة تقبل الأسئلة غير التقليدية وتشجع الابتكار بعيداً عن التلقين الصارم." }
+              ],
+              quizSeed: [
+                ["من خصائص الطفل الموهوب:", ["سرعة التعلم وحب الاستطلاع", "الخمول الدائم", "انعدام الخيال", "ضعف الذاكرة"], 0],
+                ["الإثراء التربوي للموهوبين يعني:", ["تزويدهم بأنشطة وخبرات أعمق وأوسع", "تكرار نفس الواجب", "حذف الدروس", "طردهم من الصف"], 0],
+                ["التسريع الأكاديمي يقصد به:", ["تقدم الطالب عبر الصفوف أسرع من عمره", "تأخير الطالب", "إلغاء الامتحان", "تقليل الحصص"], 0],
+                ["الطلاقة والأصالة والمرونة من مكونات:", ["التفكير الإبداعي", "الحفظ الآلي", "القلق", "الإعاقة"], 0],
+                ["أصعب ما يواجه الموهوب في الصف العادي:", ["الملل من التكرار وبطء الوتيرة", "كثرة الأنشطة الإبداعية", "التقدير المستمر", "التحدي"], 0],
+                ["تكتشف الموهبة من خلال:", ["مقاييس الذكاء والإبداع والملاحظة", "الشكل الخارجي", "الطول", "الملابس"], 0],
+                ["الموهبة في الإسلام:", ["نعمة يُشكر الله عليها وتُنمّى لخدمة المجتمع", "أمر مذموم", "غير معترف بها", "ممنوعة"], 0],
+                ["من أبرز أساليب رعاية الموهوبين:", ["الإثراء والتسريع والتجميع", "التجاهل والعزل", "التوبيخ", "الحرمان"], 0],
+                ["البيئة الأسرية المناسبة للموهوب تتسم بـ:", ["الدعم والحرية المنضبطة وتقبل الأسئلة", "القمع الدائم", "السخرية", "الإهمال"], 0],
+                ["التفكير التباعدي يعني:", ["إنتاج عدة حلول مبتكرة للمشكلة الواحدة", "إجابة واحدة فقط", "التخمين العشوائي", "الصمت"], 0],
+                ["نسبة الموهوبين والمتفوقين تُقدر بنحو:", ["2%-5% من المجتمع", "50%", "80%", "90%"], 0],
+                ["الأصالة في الإبداع تعني:", ["الجِدّة والتفرد وعدم التقليد", "النسخ الحرفي", "البطء", "الخوف"], 0],
+                ["برنامج الإرشاد النفسي للموهوب مهم لـ:", ["موازنة نموه الاجتماعي والانفعالي", "تعطيل دراسته", "منع تفوقه", "زيادة القلق"], 0],
+                ["الموهبة الأكاديمية تظهر غالباً في:", ["تفوق ملحوظ في العلوم أو الرياضيات أو اللغة", "تأخر في جميع المواد", "الكسل", "الغياب"], 0],
+                ["دور المعلم مع الموهوب:", ["التوجيه وتوفير تحديات مناسبة لمستواه", "إجباره على الانتظار بلا عمل", "السخرية من أسئلته", "منعه من المشاركة"], 0]
+              ],
+              games: [
+                { term: "الإثراء", def: "إضافة خبرات ومشاريع معمقة ضمن نفس الصف" },
+                { term: "التسريع", def: "السماح للموهوب بتخطي صف دراسي أو مادة" },
+                { term: "الأصالة", def: "إنتاج أفكار جديدة وفريدة غير مألوفة" },
+                { term: "المرونة", def: "القدرة على تغيير زوايا النظر والانتقال بين الحلول" }
+              ]
+            },
+            {
+              id: 3, title: "الفصل الثالث: الإعاقات الحسية والعقلية وصعوبات التعلم", fileUrl: "",
+              summary: [
+                { t: "الإعاقة البصرية والسمعية", d: "تستخدم طريقة برايل (نقاط بارزة) لذوي الإعاقة البصرية، ولغة الإشارة وقراءة الشفاه والمعينات السمعية لذوي الإعاقة السمعية." },
+                { t: "الإعاقة العقلية والجسمية", d: "تركز برامج التأهيل على مهارات الحياة اليومية والاستقلالية، وإزالة الحواجز المعمارية للمعاقين حركياً." },
+                { t: "صعوبات التعلم", d: "تباين واضح بين القدرة العقلية الطبيعية (أو فوق المتوسطة) والتحصيل الأكاديمي الفعلي، مثل عسر القراءة (الديسلكسيا) والكتابة والحساب." }
+              ],
+              quizSeed: [
+                ["طريقة برايل تستخدم في تعليم ذوي:", ["الإعاقة البصرية", "الإعاقة السمعية", "صعوبات الحساب فقط", "الموهبة"], 0],
+                ["لغة الإشارة تستخدم بشكل رئيس مع ذوي:", ["الإعاقة السمعية", "الإعاقة البصرية", "المتفوقين فقط", "الرياضيين"], 0],
+                ["صعوبات التعلم تعني تبايناً واضحاً بين:", ["القدرة العقلية والتحصيل الأكاديمي", "الطول والوزن", "اللغة واللون", "السن والجنس"], 0],
+                ["عسر القراءة يُسمى علمياً:", ["الديسلكسيا", "الصداع", "الزهايمر", "الأرق"], 0],
+                ["أكرم الإسلام الإنسان ذي الإعاقة ونهى عن:", ["التعليم", "السخرية والتنابز بالألقاب", "المساعدة", "الاحترام"], 1],
+                ["الأولوية في تعليم ذوي الإعاقة العقلية هي:", ["مهارات الحياة اليومية والاستقلالية", "التفاضل والتكامل", "الفيزياء النووية", "اللغات الميتة"], 0],
+                ["المنحدرات والمصاعد تهدف إلى:", ["سهولة الوصول لذوي الإعاقة الحركية", "الزينة فقط", "إغلاق المدارس", "تقليل المساحة"], 0],
+                ["من أسباب الإعاقات قبل الولادة:", ["العوامل الوراثية والتغذية غير السليمة", "القراءة المبكرة", "اللعب الآمن", "الرياضة"], 0],
+                ["تُكتشف صعوبات التعلم الأكاديمية غالباً عند:", ["دخول المدرسة الابتدائية", "سن الخمسين", "الشيخوخة", "قبل الولادة"], 0],
+                ["الفرق بين صعوبات التعلم وبطء التعلم أن ذوي صعوبات التعلم:", ["ذكاؤهم طبيعي أو فوق المتوسط", "ذكاؤهم منخفض جداً", "لا يتعلمون أبداً", "لا يذهبون للمدرسة"], 0],
+                ["من المعينات البصرية لضعاف البصر:", ["العدسات المكبرة والخط الكبير", "السماعات فقط", "الكراسي المتحركة فقط", "الأقلام السوداء"], 0],
+                ["الكشف المبكر عن ضعف السمع يساعد في:", ["تطوير اللغة والنطق في الوقت المناسب", "تأخير الكلام", "فقدان النطق", "العزلة"], 0],
+                ["عسر الحساب يُسمى علمياً:", ["الديسكالكوليا", "الديسلكسيا", "الديسغرافيا", "الأفازيا"], 0],
+                ["من أساليب التدريس الفعالة لذوي صعوبات التعلم:", ["التعلم متعدد الحواس", "الإلقاء السريع فقط", "التوبيخ", "الإهمال"], 0],
+                ["قصة الصحابي الجليل عبد الله بن أم مكتوم تجسد:", ["احترام الإسلام لذوي الإعاقة البصرية وتكليفهم بمسؤوليات", "عزلهم", "منعهم من المسجد", "تجاهلهم"], 0]
+              ],
+              games: [
+                { term: "الديسلكسيا", def: "عسر القراءة وصعوبة ربط الحروف بأصواتها" },
+                { term: "الديسكالكوليا", def: "عسر الحساب وصعوبة استيعاب المفاهيم العددية" },
+                { term: "برايل", def: "نظام نقاط بارزة للقراءة والكتابة باللمس" },
+                { term: "التعلم متعدد الحواس", def: "إشراك السمع والبصر واللمس والحركة معاً" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "dev_psych",
+          name: "علم نفس النمو",
+          instructor: "أ. ابتسام اليازجي",
+          icon: "🧠",
+          ref: "كتاب: علم نفس النمو: من الطفولة إلى المراهقة — د. هشام أحمد غراب (2019)",
+          bookUrl: "",
+          chapters: [
+            {
+              id: 1, title: "الفصل الأول: مدخل إلى علم نفس النمو ومبادئه", fileUrl: "",
+              summary: [
+                { t: "مفهوم علم نفس النمو", d: "أحد فروع علم النفس الأساسية، يدرس التغيرات الجسمية والعقلية والانفعالية والاجتماعية التي تطرأ على الإنسان عبر مراحل حياته." },
+                { t: "مبادئ النمو الأساسية", d: "النمو مستمر ومتكامل، يسير من العام إلى الخاص، من الرأس إلى القدمين، ومن الجذع إلى الأطراف، مع وجود فروق فردية." },
+                { t: "الوراثة والبيئة", d: "يتفاعل العامل الوراثي (الاستعدادات البيولوجية) مع البيئة (الأسرة، المدرسة، الثقافة) لتشكيل شخصية الطفل." }
+              ],
+              quizSeed: [
+                ["يدرس علم نفس النمو التغيرات:", ["الجسمية فقط", "الشاملة عبر مراحل الحياة", "المالية فقط", "المهنية فقط"], 1],
+                ["من مبادئ النمو أن يسير من:", ["الخاص إلى العام", "العام إلى الخاص", "الأطراف إلى الرأس", "العكس دائماً"], 1],
+                ["اتجاه النمو الجسمي من أعلى إلى أسفل يسمى:", ["من الرأس إلى القدمين", "من الوسط إلى الأطراف", "العشوائي", "المتوقف"], 0],
+                ["النمو عملية:", ["متقطعة تماماً", "مستمرة ومتصلة", "مؤقتة", "تتوقف في الصف الأول"], 1],
+                ["مؤلف كتاب علم نفس النمو المعتمد هو:", ["د. هشام أحمد غراب", "د. محمد كلخ", "د. نجوى صالح", "أ. عائشة السيد"], 0],
+                ["الفروق الفردية بين الأطفال تعني:", ["تطابق الجميع", "اختلاف معدلات وسرعة النمو", "توقف النمو", "عدم جدوى التعليم"], 1],
+                ["البيئة والوراثة في النمو:", ["تتفاعلان معاً بشكل مستمر", "تلغي إحداهما الأخرى", "لا أثر للوراثة", "لا أثر للبيئة"], 0],
+                ["النضج هو:", ["تغير خارجي فقط", "اكتمال استعدادات داخلية بيولوجية", "حفظ قصري", "مكافأة مادية"], 1],
+                ["التعلم يرتبط بالنضج بعلاقة:", ["تكاملية", "عكسية", "منفصلة", "عدائية"], 0],
+                ["من طرق البحث في علم نفس النمو:", ["الملاحظة والمنهج الطولي والمستعرض", "التخمين", "الحظ", "إهمال العينات"], 0],
+                ["المنهج الطولي يدرس:", ["نفس المجموعة عبر فترة زمنية طويلة", "مجموعات مختلفة في لحظة واحدة", "الكتب فقط", "الحيوانات فقط"], 0],
+                ["من مظاهر النمو العقلي:", ["الذكاء والتفكير والتذكر", "الوزن والطول", "ضغط الدم", "نمو الأسنان"], 0],
+                ["النمو الانفعالي يتعلق بـ:", ["التعبير عن المشاعر وضبطها", "الطول", "العضلات", "الطقس"], 0],
+                ["التنشئة الاجتماعية الأولى تبدأ من:", ["الأسرة", "الجامعة", "العمل", "السفر"], 0],
+                ["معرفة المعلم بخصائص النمو تساعده في:", ["اختيار أساليب التدريس المناسبة", "زيادة العقاب", "إهمال الفروق", "توحيد الصعوبة"], 0]
+              ],
+              games: [
+                { term: "من الرأس إلى القدمين", def: "يتحكم الطفل برأسه قبل يديه ثم قدميه" },
+                { term: "من الجذع للأطراف", def: "تنمو العضلات الكبيرة قبل الأصابع الدقيقة" },
+                { term: "المنهج الطولي", def: "متابعة نفس الأطفال لعدة سنوات متتالية" },
+                { term: "النضج", def: "تهيؤ بيولوجي داخلي سابق للتعلم والتدريب" }
+              ]
+            },
+            {
+              id: 2, title: "الفصل الثاني: الطفولة المبكرة والمتوسطة والمتأخرة", fileUrl: "",
+              summary: [
+                { t: "الطفولة المبكرة (3–5 سنوات)", d: "مرحلة اللعب الإيهامي، الفضول وكثرة الأسئلة، وتسارع النمو اللغوي واكتساب العادات الأساسية." },
+                { t: "الطفولة المتوسطة (6–8 سنوات)", d: "مرحلة المدرسة الابتدائية الأولى، تعلم القراءة والكتابة والحساب، وبداية التفكير العياني المحسوس." },
+                { t: "الطفولة المتأخرة (9–12 سنة)", d: "الهدوء النسبي قبل المراهقة، تعاظم دور جماعة الأقران، وتبلور القيم والمعايير الأخلاقية." }
+              ],
+              quizSeed: [
+                ["تمتد الطفولة المبكرة من عمر:", ["3–5 سنوات", "9–12 سنة", "15–18 سنة", "18–22 سنة"], 0],
+                ["تتميز الطفولة المبكرة بـ:", ["كثرة الأسئلة واللعب الإيهامي", "انعدام اللعب", "التفكير الفلسفي المجرد", "العزلة التامة"], 0],
+                ["تدخل الطفولة المتوسطة في عمر:", ["6–8 سنوات", "1–2 سنة", "14–16 سنة", "20 سنة"], 0],
+                ["أبرز سمات الطفولة المتأخرة:", ["قوة الانتماء لجماعة الأقران", "فقدان النطق", "عدم الحركة", "الجهل الكامل"], 0],
+                ["اللعب في الطفولة المبكرة يعد:", ["وسيلة تعلم ونمو شاملة", "مضيعة وقت", "عقاباً", "نشاطاً ضاراً"], 0],
+                ["وفق بياجيه، طفل الابتدائية يعتمد غالباً على:", ["التفكير المحسوس/العياني", "التجريد الفلسفي", "الحفظ بلا فهم", "الإهمال"], 0],
+                ["من طرق التعامل مع أسئلة الطفل الكثيرة:", ["الإجابة البسيطة المناسبة لعمره", "السخرية منه", "منعه من الكلام", "تجاهله"], 0],
+                ["التعزيز الإيجابي يؤدي إلى:", ["تقوية السلوك المرغوب", "إضعاف الدافعية", "الهروب من الصف", "الإحباط"], 0],
+                ["في الطفولة المتوسطة يتحسن:", ["التآزر البصري الحركي للكتابة", "عدم التوازن", "الجمود", "انعدام السمع"], 0],
+                ["تسمى الطفولة المتأخرة بمرحلة:", ["الهدوء النسبي قبل المراهقة", "الشيخوخة", "الفطام", "المهد"], 0],
+                ["الحاجة للأمن العاطفي:", ["أساسية طوال مراحل الطفولة", "للكبار فقط", "غير مهمة", "موسمية"], 0],
+                ["النمو اللغوي في الطفولة المبكرة:", ["سريع ومطرد", "متوقف", "متراجع", "يبدأ في سن 15"], 0],
+                ["القصص الهادفة تنمي:", ["اللغة والخيال والقيم", "القلق فقط", "الكسل", "النسيان"], 0],
+                ["من خصائص المراهقة المبكرة:", ["التغيرات الجسمية والانفعالية السريعة", "التوقف عن النمو", "الطفولة المستمرة", "الجمود"], 0],
+                ["البيئة الصفية الآمنة تدعم:", ["ثقة الطفل بنفسه ومبادرته", "خوفه", "انسحابه", "تشتته"], 0]
+              ],
+              games: [
+                { term: "3–5 سنوات", def: "طفولة مبكرة: لعب إيهامي وكثرة أسئلة" },
+                { term: "6–8 سنوات", def: "طفولة متوسطة: تعلم القراءة والتفكير العياني" },
+                { term: "9–12 سنة", def: "طفولة متأخرة: جماعة الأقران والاستقرار النسبي" },
+                { term: "التفكير العياني", def: "التعلم عبر المحسوسات والأشياء الملموسة" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "classroom_mgmt",
+          name: "الإدارة الصفية",
+          instructor: "د. محمد كلخ",
+          icon: "🏫",
+          ref: "كتاب: الإدارة الصفية — د. محمد راتب كلخ (2016)",
+          bookUrl: "https://drive.google.com/file/d/1AnVm3X4TG2leueY4k0kSIHu4r6azfjpU/view?usp=drivesdk",
+          chapters: [
+            {
+              id: 1, title: "الفصل الأول: مفهوم الإدارة الصفية وأنماط القيادة", fileUrl: "https://drive.google.com/file/d/1AnVm3X4TG2leueY4k0kSIHu4r6azfjpU/view?usp=drivesdk",
+              summary: [
+                { t: "التدرج المفاهيمي للإدارة", d: "الإدارة العامة ← الإدارة التربوية ← الإدارة المدرسية ← الإدارة الصفية (تنظيم الطلبة والمواد والبيئة الصفية لتحقيق أهداف التعلم)." },
+                { t: "أنماط القيادة الصفية", d: "النمط الديمقراطي الشوري (يشجع الحوار والمسؤولية — الأفضل تربوياً)، النمط التسلطي (مركزية القرار والترهيب)، والنمط الفوضوي (غياب الضوابط)." },
+                { t: "الوقاية وضبط النظام", d: "تقوم على التخطيط الاستباقي، قواعد صفية واضحة ومتفق عليها، والعدل والحزم الممزوج بالمرونة." }
+              ],
+              quizSeed: [
+                ["النمط الأفضل تربوياً في الإدارة الصفية هو:", ["التسلطي", "الديمقراطي", "الفوضوي", "المنسحب"], 1],
+                ["النمط الذي يتسم بمركزية القرار والترهيب هو:", ["الديمقراطي", "التسلطي", "الفوضوي", "الإنساني"], 1],
+                ["مؤلف كتاب الإدارة الصفية المعتمد هو:", ["د. محمد راتب كلخ", "د. هشام غراب", "د. عبدالنبي أبوسلطان", "أ. عائشة السيد"], 0],
+                ["الهدف الرئيسي للإدارة الصفية:", ["توفير بيئة تعلم فعالة", "تخويف الطلبة", "زيادة العقاب", "الصمت القسري"], 0],
+                ["القواعد الصفية الفعالة تكون:", ["واضحة وقليلة ومتفقاً عليها", "غامضة وكثيرة جداً", "سرية", "تتغير عشوائياً"], 0],
+                ["الإدارة الوقائية تعني:", ["منع المشكلة قبل وقوعها بالتخطيط", "انتظار الفوضى", "العقاب الجماعي", "تجاهل الصف"], 0],
+                ["التواصل غير اللفظي يشمل:", ["تعبيرات الوجه ونظرات العين", "البريد الإلكتروني", "الهاتف", "الكتابة فقط"], 0],
+                ["عند سلوك بسيط غير مرغوب يُنصح بـ:", ["التقارب المكاني أو الإشارة الهادئة", "الطرد الفوري", "السخرية", "العقاب الجسدي"], 0],
+                ["النمط الفوضوي يؤدي إلى:", ["ضياع الوقت وانعدام الانضباط", "تحقيق الأهداف بدقة", "تنظيم رائع", "تفوق الجميع"], 0],
+                ["من عوامل نجاح المعلم في إدارة الصف:", ["الحزم والمرونة معاً", "التشدد الدائم", "التساهل المفرط", "تجاهل الأخطاء"], 0],
+                ["العدل في التعامل يعزز:", ["الاحترام والثقة والانتماء", "الغيرة والسخط", "الفوضى", "الغياب"], 0],
+                ["التدرج الصحيح للإدارة:", ["عامة ← تربوية ← مدرسية ← صفية", "صفية ← عامة ← مدرسية", "مدرسية ← عامة", "عشوائي"], 0],
+                ["ترتيب المقاعد يؤثر على:", ["التفاعل الصفي والانضباط", "الطقس الخارجي", "راتب المعلم", "لون السماء"], 0],
+                ["التعزيز الإيجابي يرفع من:", ["دافعية الطلبة للمشاركة", "التشتت", "الانسحاب", "التأخر"], 0],
+                ["الإدارة بالأهداف داخل الصف تعتمد على:", ["تحديد أهداف واضحة وقابلة للقياس", "العشوائية", "الارتجال", "غياب الخطة"], 0]
+              ],
+              games: [
+                { term: "النمط الديمقراطي", def: "مشاركة وحوار واحترام متبادل بين المعلم والطلبة" },
+                { term: "النمط التسلطي", def: "مركزية القرار والتخويف وقمع المبادرة" },
+                { term: "النمط الفوضوي", def: "غياب الضوابط والقواعد وضياع وقت التعلم" },
+                { term: "الإدارة الوقائية", def: "التخطيط لمنع حدوث المشكلات قبل وقوعها" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "math_basics",
+          name: "أساسيات الرياضيات",
+          instructor: "د. عبدالنبي أبوسلطان",
+          icon: "📐",
+          ref: "كتاب: أساسيات الرياضيات — د. عبد النبي فتحي أبو سلطان",
+          bookUrl: "https://drive.google.com/file/d/1F1x7U12sLhWs4TiG8tNDtukpGwP24tQN/view?usp=drivesdk",
+          chapters: [
+            {
+              id: 1, title: "الفصل الأول: الكسور العشرية والإحصاء الأساسي", fileUrl: "https://drive.google.com/file/d/1F1x7U12sLhWs4TiG8tNDtukpGwP24tQN/view?usp=drivesdk",
+              summary: [
+                { t: "جمع وطرح الكسور العشرية", d: "نرتب الفواصل العشرية تحت بعضها بدقة، ونضيف أصفاراً على اليمين لتوحيد المنازل قبل الجمع أو الطرح." },
+                { t: "مقاييس النزعة المركزية", d: "المتوسط الحسابي (مجموع القيم ÷ عددها)، الوسيط (القيمة الوسطى بعد الترتيب)، والمنوال (القيمة الأكثر تكراراً)." },
+                { t: "الأعداد الأولية", d: "العدد الأولي يقبل القسمة على نفسه والواحد فقط، والعدد (2) هو العدد الزوجي الأولي الوحيد." }
+              ],
+              quizSeed: [
+                ["ناتج 2.5 + 1.3 هو:", ["3.8", "3.2", "4.8", "2.8"], 0],
+                ["ناتج 4.2 + 0.35 هو:", ["4.55", "4.37", "4.85", "7.7"], 0],
+                ["عند جمع الكسور العشرية يجب أولاً:", ["ترتيب الفواصل تحت بعضها", "حذف الفواصل", "جمع البسط فقط", "عكس الأرقام"], 0],
+                ["القيمة المكانية للرقم 7 في 3.47 هي:", ["7 آحاد", "7 أجزاء من عشرة", "7 أجزاء من مئة", "7 عشرات"], 2],
+                ["ناتج 5.0 - 1.25 هو:", ["3.75", "4.25", "3.25", "4.75"], 0],
+                ["أي عدد هو الأكبر: 0.6 ، 0.59 ، 0.09 ، 0.509؟", ["0.6", "0.59", "0.09", "0.509"], 0],
+                ["العدد الزوجي الأولي الوحيد هو:", ["1", "2", "4", "6"], 1],
+                ["القيمة الأكثر تكراراً في البيانات تسمى:", ["المنوال", "المتوسط", "الوسيط", "المدى"], 0],
+                ["القيمة التي تتوسط البيانات بعد ترتيبها تسمى:", ["الوسيط", "المنوال", "المتوسط", "المجموع"], 0],
+                ["الكسر العشري المكافئ لـ 1/4 هو:", ["0.25", "0.5", "0.75", "0.4"], 0],
+                ["الكسر العشري المكافئ لـ 3/4 هو:", ["0.75", "0.25", "0.34", "0.5"], 0],
+                ["ناتج 0.8 + 0.2 يساوي:", ["1.0", "0.10", "10", "0.6"], 0],
+                ["ناتج 10.5 - 3.2 هو:", ["7.3", "7.7", "6.3", "13.7"], 0],
+                ["المتوسط الحسابي للأعداد (2، 4، 6) هو:", ["4", "6", "12", "3"], 0],
+                ["إضافة صفر على يمين الكسر العشري (0.5 = 0.50):", ["لا تغير قيمته", "تضربه في 10", "تقسمه على 10", "تجعله صفراً"], 0]
+              ],
+              games: [
+                { term: "0.25", def: "يكافئ الكسر العادي 1/4" },
+                { term: "0.50", def: "يكافئ الكسر العادي 1/2" },
+                { term: "المنوال", def: "القيمة الأكثر تكراراً في مجموعة البيانات" },
+                { term: "الوسيط", def: "القيمة التي تقع في المنتصف بعد الترتيب" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "child_lit",
+          name: "أدب وفنون الأطفال (نظري)",
+          instructor: "د. نجوى صالح",
+          icon: "📚",
+          ref: "كتاب: أدب الأطفال — د. نجوى فوزي صالح وآخرون (2016)",
+          bookUrl: "",
+          chapters: [
+            {
+              id: 1, title: "الفصل الأول: مدخل إلى أدب الأطفال وأنواعه ومسارح الدمى", fileUrl: "",
+              summary: [
+                { t: "مفهوم أدب الأطفال ومصادره", d: "كل مادة أدبية فنية (قصة، شعر، نشيد، مسرح) موجهة للأطفال وتراعي مراحل نموهم. مصادره: القرآن والسنة، التراث، التأليف، الترجمة، والاقتباس." },
+                { t: "مراحل القراءة والأدب", d: "الطفولة المبكرة (3–5 سنوات)، مرحلة الخيال المطلق (6–8 سنوات)، ومرحلة البطولة والمغامرة (9–12 سنة)." },
+                { t: "الوسائل والتطبيقات", d: "مسرح خيال الظل، الدمى القفازية ودمى الأصابع، لوحة الجيوب، واللوحة القلابة." }
+              ],
+              quizSeed: [
+                ["من أبرز أنواع أدب الأطفال:", ["القصة والشعر والأناشيد والمسرح", "التقارير المالية", "العقود", "القوانين"], 0],
+                ["المصدر الأول لأدب الأطفال في التصور الإسلامي:", ["القرآن الكريم والسنة النبوية", "الأساطير فقط", "الإعلانات", "الخيال المحض"], 0],
+                ["مسرح خيال الظل يعتمد على:", ["الضوء وظلال الشخصيات خلف ستارة", "المطر فقط", "الأصوات بلا صورة", "الصمت"], 0],
+                ["تسمى مرحلة 6–8 سنوات في أدب الأطفال بـ:", ["الخيال المطلق", "البطولة", "المثالية", "المراهقة"], 0],
+                ["الدمى القفازية تُلبس في:", ["اليد والأصابع لتحريكها", "القدم فقط", "تُعلّق بلا حركة", "الرأس"], 0],
+                ["من معايير النشيد الجيد للأطفال:", ["قصره وسهولة ألفاظه ووضوح إيقاعه", "طوله وتعقيده", "غموض معانيه", "خلوه من الإيقاع"], 0],
+                ["لوحة الجيوب تستخدم في:", ["تثبيت البطاقات والصور التعليمية", "الكتابة بالماء", "تخزين الحقائب", "الدهان"], 0],
+                ["كامل كيلاني يُعد من رواد:", ["أدب الأطفال العربي", "الفيزياء", "العمارة", "الرياضة"], 0],
+                ["من أشهر قصص القرآن الكريم الكاملة ببنائها الفني:", ["سورة يوسف", "آية واحدة", "غير موجودة", "سورة قصيرة فقط"], 0],
+                ["من أهداف أدب الأطفال:", ["تنمية اللغة والخيال والقيم", "تقليل المفردات", "بث الخوف", "إهمال التذوق"], 0],
+                ["مرحلة البطولة والمغامرة تمتد من:", ["9–12 سنة", "1–2 سنة", "3–4 سنوات", "18–25 سنة"], 0],
+                ["يساعد أدب الأطفال وقت الأزمات على:", ["الدعم النفسي وتنمية الصمود", "زيادة الصدمة", "الهروب السلبي", "إيقاف التفكير"], 0],
+                ["المؤلف الرئيسي لكتاب أدب الأطفال المعتمد:", ["د. نجوى فوزي صالح", "د. محمد كلخ", "د. عبدالنبي أبوسلطان", "د. هشام غراب"], 0],
+                ["من خطوات تدريس القصة:", ["التمهيد والعرض والمناقشة والتقويم", "الحفظ القسري", "تجاهل الفهم", "القراءة الصامتة للمعلم"], 0],
+                ["اللوحة القلابة هي:", ["شرائح متسلسلة من ورق مقوى تُقلب بالتتابع", "سبورة إلكترونية", "شاشة تلفاز", "دفتر رسم"], 0]
+              ],
+              games: [
+                { term: "خيال الظل", def: "عرض درامي يعتمد على الضوء وظلال الدمى خلف ستارة" },
+                { term: "الدمى القفازية", def: "دمى تُلبس باليد لتحريكها أثناء سرد القصة" },
+                { term: "الخيال المطلق", def: "مرحلة أدب الأطفال من عمر 6 إلى 8 سنوات" },
+                { term: "كامل كيلاني", def: "رائد أدب الأطفال العربي الحديث" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "child_lit_prac",
+          name: "أدب وفنون الأطفال (عملي)",
+          instructor: "أ. سماهر الللي",
+          icon: "🎨",
+          ref: "عروض مساق أدب وفنون الأطفال عملي — أ. سماهر مصطفى الللي (6 محاضرات)",
+          bookUrl: "",
+          chapters: [
+            {
+              id: 1, title: "المحاضرة 1: العرض التقديمي الأول",
+              fileUrl: "https://docs.google.com/presentation/d/1eOtXES7wbheng6KB15aRXK8FqJHxEk9T/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [
+                { t: "مفهوم التطبيقات العملية في فنون الأطفال", d: "توظيف الأدوات البصرية والمسرحية والفنية لتبسيط المفاهيم التربوية وربطها بواقع الطفل وحياته اليومية." },
+                { t: "أهمية الإبداع والتنفيذ العملي", d: "يعزز الدافعية والتعلم النشط ويجعل الطالب المعلم قادراً على إنتاج وسائل تعليمية مبتكرة للطفولة المبكرة." }
+              ],
+              quizSeed: [
+                ["تهدف التطبيقات العملية في أدب وفنون الأطفال إلى:", ["تبسيط المفاهيم وإشراك الطفل", "التلقين فقط", "إلغاء الأنشطة", "الجمود"], 0],
+                ["مُعدة عروض مساق أدب وفنون الأطفال عملي هي:", ["أ. سماهر الللي", "د. محمد كلخ", "د. هشام غراب", "د. عبدالنبي أبوسلطان"], 0],
+                ["من أبرز سمات الوسيلة التعليمية الناجحة للطفل:", ["الوضوح والأمان وجاذبية الألوان", "الخطورة والتعقيد", "صغر الحجم جداً", "الغموض"], 0],
+                ["اللعب الفني يساعد الطفل على:", ["التعبير عن مشاعره وتنمية خياله", "الانعزال", "الخوف", "الكسل"], 0],
+                ["الأحداث الجارية في تعليم الطفل تعني:", ["ربط التعلم بواقع المجتمع والحياة اليومية", "أحداث قديمة فقط", "خيال محض", "إهمال الواقع"], 0],
+                ["الزينة الصفية التربوية ينبغي أن تكون:", ["مرتبطة بالأهداف التعليمية ومنظمة", "فوضوية ومشتتة", "مؤقتة بلا معنى", "باهتة"], 0],
+                ["استخدام الخامات البيئية المعاد تدويرها يفيد في:", ["توفير التكلفة وتنمية الوعي البيئي", "إتلاف الصف", "إهدار المال", "تعقيد الدرس"], 0],
+                ["بطاقات تسلسل القصة تنمي:", ["الترتيب الزمني والفهم", "العشوائية", "النسيان", "التأخر"], 0],
+                ["النشاط العملي في الحصة يزيد من:", ["التفاعل واستبقاء التعلم", "الملل", "الغياب", "الضوضاء السلبية"], 0],
+                ["عند تصميم وسيلة للطفل يجب مراعاة:", ["الفئة العمرية ومستوى النمو", "رأي الكبار فقط", "التعقيد", "اللغة الصعبة"], 0],
+                ["من مصادر أدب الأطفال الحديثة:", ["التأليف والترجمة والاقتباس", "الغموض فقط", "الحفظ القسري", "الإلغاء"], 0],
+                ["القصة المصورة تساهم في:", ["تنمية الثروة اللغوية والانتباه", "تشتيت الطفل", "إنقاص التركيز", "الجمود"], 0],
+                ["توظيف شهر رمضان في الأنشطة الصفية مثال على:", ["الأحداث الجارية المفرحة والمفيدة", "الأحداث السلبية", "الخيال", "التكرار الممل"], 0],
+                ["التقييم العملي لمشروع الطالب المعلم يركز على:", ["الإتقان والأصالة والملاءمة التربوية", "السعر المرتفع فقط", "الحجم الضخم فقط", "العشوائية"], 0],
+                ["الهدف الأسمى لفنون الأطفال هو:", ["بناء شخصية متوازنة مبدعة", "التقليد الأعمى", "إضعاف الثقة", "الحفظ دون فهم"], 0]
+              ],
+              games: [
+                { term: "الخامات البيئية", def: "مواد متاحة ومعاد تدويرها لصناعة الوسائل" },
+                { term: "الزينة الصفية التربوية", def: "بيئة بصرية جذابة تخدم أهداف الدرس" },
+                { term: "الأحداث الجارية", def: "مواقف حياتية راهنة تُربط بتعلم الطفل" },
+                { term: "القصة المصورة", def: "أداة بصرية ولغوية لتنمية الخيال والفهم" }
+              ]
+            },
+            {
+              id: 2, title: "المحاضرة 2: العرض التقديمي الثاني",
+              fileUrl: "https://docs.google.com/presentation/d/1Th7G63JbcXP6WIXBx4Ifz88HMf5cYhQK/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [
+                { t: "محتوى المحاضرة الثانية", d: "يرجى الاطلاع على ملف العرض التقديمي المرفق مباشرةً، ويمكن للمدير إضافة أي ملخصات تفصيلية جديدة هنا." }
+              ],
+              quizSeed: [
+                ["الوصول إلى ملف المحاضرة الثانية يتم عبر:", ["زر فتح العرض التقديمي داخل الفصل", "الحفظ الغيابي", "التجاهل", "غير متاح"], 0],
+                ["من أسس إعداد النشاط الفني:", ["الوضوح والأمان وتناسب العمر", "الخطورة", "التعقيد", "العشوائية"], 0],
+                ["الألوان الزاهية والمتناسقة تساعد الطفل على:", ["الانتباه وحب النشاط", "النفور", "التعب البصري", "الملل"], 0],
+                ["تنفيذ الأنشطة في مجموعات صغيرة يعزز:", ["التعاون والمهارات الاجتماعية", "الأنانية", "العزلة", "الفوضى"], 0],
+                ["المشاركة المباشرة للطفل تحقق:", ["تعلم أعمق وأطول أثراً", "نسياناً سريعاً", "خمولاً", "خوفاً"], 0],
+                ["تنظيم خطوات العمل الفني يُعلّم الطفل:", ["التسلسل والنظام", "العشوائية", "الفوضى", "التأخر"], 0],
+                ["تعزيز عمل الطفل بعبارات إيجابية يرفع:", ["ثقته بنفسه", "قلقه", "تردده", "خجله"], 0],
+                ["اختيار قصة ملائمة لموضوع النشاط يحقق:", ["التكامل بين الأدب والفن", "الانفصال", "الارتباك", "الملل"], 0],
+                ["من شروط الأمان في الورش الفنية:", ["تجنب الأدوات الحادة الخطرة", "إهمال الإشراف", "استخدام مواد سامة", "ترك الأطفال بلا توجيه"], 0],
+                ["الوسائل التعليمية البصرية ترفع من:", ["معدل الفهم والتذكر", "التشتت", "الغموض", "النسيان"], 0],
+                ["عرض أعمال الأطفال على لوحة الصف يحقق:", ["التقدير والدافعية", "الإحراج", "الغيرة السلبية", "الإهمال"], 0],
+                ["التخطيط المسبق للنشاط العملي يضمن:", ["إدارة الوقت وتحقيق الهدف", "ضياع الحصة", "الفوضى", "الارتجال"], 0],
+                ["مراعاة الفروق الفردية في الفن تعني:", ["تقبل تنوع مستويات التعبير والإبداع", "فرض شكل واحد للجميع", "السخرية", "الرفض"], 0],
+                ["الأناشيد المصاحبة للنشاط تساعد في:", ["تثبيت المفاهيم وإدخال البهجة", "الإزعاج فقط", "إضاعة الوقت", "التوتر"], 0],
+                ["يمكن للمدير تعديل أو إضافة أسئلة هذا الفصل من:", ["لوحة المدير ← إدارة المحتوى", "خارج المنصة فقط", "لا يمكن", "إعادة البرمجة"], 0]
+              ],
+              games: [
+                { term: "الأمان الفني", def: "استخدام أدوات غير حادة وخامات آمنة للطفل" },
+                { term: "لوحة عرض الأعمال", def: "تعزز ثقة الطفل ودافعيته نحو الإبداع" },
+                { term: "التكامل", def: "دمج القصة والنشيد والرسم في خبرة واحدة" },
+                { term: "العمل الجماعي", def: "ينمي التعاون والتواصل الإيجابي بين الأطفال" }
+              ]
+            },
+            {
+              id: 3, title: "المحاضرة 3: العرض التقديمي الثالث",
+              fileUrl: "https://docs.google.com/presentation/d/1U-cHpQDsLMD8FHCatPZR8csy-9CUtOcz/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "محتوى المحاضرة الثالثة", d: "ملف العرض التقديمي المرفق من أ. سماهر الللي متاح عبر الزر أدناه للدراسة والمراجعة." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 4, title: "المحاضرة 4: العرض التقديمي الرابع",
+              fileUrl: "https://docs.google.com/presentation/d/1G0LZxVg6ZJjz1TdzKZqthPZ6BdhESBWM/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "محتوى المحاضرة الرابعة", d: "ملف العرض التقديمي المرفق متاح أدناه — يمكن للمدير إضافة الملخص والاختبار الخاص به مباشرة." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 5, title: "المحاضرة 5: العرض التقديمي الخامس",
+              fileUrl: "https://docs.google.com/presentation/d/1wd5JMHbB7R_EPiyqyuZIix2dI33SNXMW/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "محتوى المحاضرة الخامسة", d: "ملف العرض التقديمي المرفق متاح أدناه للدراسة والتطبيق العملي." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 6, title: "المحاضرة 6: العرض التقديمي السادس",
+              fileUrl: "https://docs.google.com/presentation/d/1NhS67-VZP7t4WrnxKvmTjB5HXfVeg12H/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "محتوى المحاضرة السادسة", d: "ملف العرض التقديمي المرفق متاح أدناه للدراسة والتطبيق العملي." }],
+              quizSeed: [], games: []
+            }
+          ]
+        },
+        {
+          id: "micro_teaching",
+          name: "تدريس مصغر 1",
+          instructor: "أ. سماهر الللي",
+          icon: "🎬",
+          ref: "محاضرات مساق تدريس مصغر 1 — أ. سماهر مصطفى الللي (8 محاضرات كاملة)",
+          bookUrl: "",
+          chapters: [
+            {
+              id: 1, title: "المحاضرة 1: مدخل للتدريس المصغر",
+              fileUrl: "https://docs.google.com/presentation/d/1n_tWz5A4Px6TVSjXtmr-i4dQIh8onpv2/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [
+                { t: "مفهوم التدريس المصغر", d: "موقف تعليمي مصغر مدته نحو 10 دقائق ولعدد 5–10 متدربين للتدرب على مهارة تدريسية محددة مع تغذية راجعة فورية." },
+                { t: "أهمية التربية العملية", d: "تحويل المعارف النظرية إلى مهارات تطبيقية، وبناء ثقة الطالب المعلم وصفاته الخلقية والمهنية." }
+              ],
+              quizSeed: [
+                ["متوسط زمن الموقف في التدريس المصغر:", ["10 دقائق", "60 دقيقة", "3 ساعات", "دقيقة واحدة"], 0],
+                ["العدد المعتاد للمتدربين في التدريس المصغر:", ["5–10 طلاب", "100 طالب", "45 طالباً", "50 طالباً"], 0],
+                ["أبرز مزايا التدريس المصغر:", ["توفير تغذية راجعة فورية", "إلغاء التدريب", "إخفاء الأخطاء", "عدم التخطيط"], 0],
+                ["الصفات الخلقية للطالب المعلم تشمل:", ["الإخلاص والصبر والقدوة الصالحة", "التحيز", "التكبر", "العصبية"], 0],
+                ["تنقسم مهارات التدريس الكبرى إلى:", ["التخطيط والتنفيذ والتقويم", "القراءة فقط", "الحفظ والتكرار", "الضبط والعقاب"], 0]
+              ],
+              games: [
+                { term: "التدريس المصغر", def: "موقف تعليمي نحو 10 دقائق و5–10 طلاب مع تغذية راجعة" },
+                { term: "القدوة الصالحة", def: "تطابق قول المعلم وعمله أمام تلاميذه" }
+              ]
+            },
+            {
+              id: 2, title: "المحاضرة 2: العرض التقديمي الثاني",
+              fileUrl: "https://docs.google.com/presentation/d/1bfgO7sgC7dVOwYD6DoXAyL35z92SVmkM/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "التخطيط والأهداف السلوكية", d: "تصف الأهداف السلوكية ناتج التعلم لدى الطالب بأفعال قابلة للقياس والملاحظة، مع تجنب الأفعال الغامضة مثل (يفهم، يدرك، يعي)." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 3, title: "المحاضرة 3: العرض التقديمي الثالث",
+              fileUrl: "https://docs.google.com/presentation/d/1Bht49CJ-ao-T4YxSNQdFJ1sCt_8yJQIQ/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "الخطة اليومية والفصلية", d: "تتضمن الخطة اليومية المكونات الروتينية (التاريخ، الصف، الحصة) والمكونات الفنية (الأهداف، التمهيد، العرض، الوسائل، التقويم)." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 4, title: "المحاضرة 4: العرض التقديمي الرابع",
+              fileUrl: "https://docs.google.com/presentation/d/1h0Dmwcve2kckUGrW_HR2_5Y5RvYKSg5f/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "مهارة التمهيد والتهيئة", d: "التمهيد للدرس يستغرق غالباً (5–7 دقائق) لربط الخبرات السابقة بالموضوع الجديد وإثارة دافعية الطلبة." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 5, title: "المحاضرة 5: العرض التقديمي الخامس",
+              fileUrl: "https://docs.google.com/presentation/d/1NdOcf4hGIRByulZmIvXgDvuFk3TjkxYA/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "مهارة تنويع المثيرات", d: "تشمل التنويع الحركي، نبرة الصوت، الإشارات، الصمت الفعال لثوانٍ، تحويل التفاعل، والابتعاد عن المتلازمات اللفظية." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 6, title: "المحاضرة 6: العرض التقديمي السادس",
+              fileUrl: "https://docs.google.com/presentation/d/1rZ-czQ-wRLKB8oLNkwRxHsslC4WwExoH/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "مهارة الغلق الصفي", d: "تختم الدرس وتلخص أبرز عناصره وتربطها معاً لقياس مدى تحقق الأهداف السلوكية." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 7, title: "المحاضرة 7: العرض التقديمي السابع",
+              fileUrl: "https://docs.google.com/presentation/d/1hjFaEZGNDQtVlvNpEMzi_0dl7jLkMY4s/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "مهارة الأسئلة الصفية", d: "صياغة واضحة، توجيه عادل مع زمن انتظار (3–5 ثوانٍ)، استخدام الأسئلة السابرة، وتجنب أسئلة التخمين والكورال." }],
+              quizSeed: [], games: []
+            },
+            {
+              id: 8, title: "المحاضرة 8: العرض التقديمي الثامن",
+              fileUrl: "https://docs.google.com/presentation/d/1HYa1p0yIaC7Q2HBmmhvEm0wwVH71eAYD/edit?usp=drivesdk&ouid=106246914467715759529&rtpof=true&sd=true",
+              summary: [{ t: "الوسائل التعليمية ونسب التذكر", d: "الوسيلة السمعية البصرية تحقق أعلى معدل تذكر بعد 3 أيام (65%) مقارنة بالسمعي (10%) والبصري (20%)." }],
+              quizSeed: [], games: []
+            }
+          ]
+        }
+      ];
+
+      /* ================= الإعدادات الافتراضية الكاملة ================= */
+      const DEFAULT_DB = {
+        settings: {
+          siteTitle: "منصة العلوم التربوية الشاملة — عمادة التربية",
+          subTitle: "قسم التربية الأساسية الأولى — المستوى الثاني (الكلية الجامعية للعلوم التطبيقية)",
+          portalBannerText: "مرحباً بكم في البوابة التعليمية الرسمية — يرجى الالتزام بالتعليمات ومواعيد الاختبارات.",
+          examStartNotice: "تنبيه هام قبل بدء الاختبار: يُمنع مغادرة صفحة الاختبار أو تبديل التبويب؛ وتجاوز الحد المسموح يؤدي للتسليم التلقائي.",
+          studentPass: "2026",
+          studentMoodleClosed: false,
+          studentMoodleText: "المنصة متوقفة مؤقتاً للصيانة والتحديث، يرجى المحاولة لاحقاً.",
+          showTeacherTabOnGate: false,
+          safeExamMode: true,
+          maxExamViolations: 1,
+          // صلاحيات المدير الجديدة
+          sequentialLock: true,          // قفل الفصل الثاني حتى إنهاء الأول
+          showResultWithCorrection: true,// عرض النتيجة مع التصحيح بعد التقديم
+          maxQuizAttempts: 2,            // عدد المحاولات المسموح بها
+          pointsPerQuizQ: 1,             // درجة كل سؤال في اختبار الفصل (مثلاً 15 سؤال × 1 = 15 درجة)
+          pointsPerFinalQ: 2,            // درجة كل سؤال في الاختبار النهائي (50 سؤال × 2 = 100 درجة)
+          certPct: 80,                   // النسبة المئوية لإصدار الشهادة
+          certificatesLocked: false,     // قفل/فتح قسم الشهادات
+          lockedCourses: [],             // مصفوفة معرفات المساقات المغلقة على الطلاب
+          extraAttempts: {},             // { "uniId|courseId|chapterId": extraCount }
+          // المظهر والخلفية
+          bgUrl: "",
+          bgGradient: "",
+          logoUrl: "20933.jpg",
+          primaryColor: "#0b2447",
+          secondaryColor: "#153e75",
+          soundEnabled: true,
+          emailjs: {
+            enabled: true,
+            serviceId: "service_6mv7nhm",
+            templateId: "template_gituv8e",
+            publicKey: "2iqnFUvj6FxQvhr0A"
+          },
+          teachers: [
+            { name: "أ. شمس بنات", pass: "teacher2026" },
+            { name: "أ. ابتسام اليازجي", pass: "teacher2026" },
+            { name: "د. محمد كلخ", pass: "teacher2026" },
+            { name: "د. عبدالنبي أبوسلطان", pass: "teacher2026" },
+            { name: "د. نجوى صالح", pass: "teacher2026" },
+            { name: "أ. سماهر الللي", pass: "teacher2026" }
+          ],
+          studentEntries: []
+        },
+        courses: JSON.parse(JSON.stringify(DEFAULT_COURSES)),
+        results: [],
+        session: null
+      };
+
+      let db = JSON.parse(JSON.stringify(DEFAULT_DB));
+      let activeNav = "courses";
+      let selectedCourseId = null;
+      let selectedChapterId = null; // number or "FINAL"
+      let chapterTab = "summary"; // summary | quiz | games
+      let activeTimer = null;
+      let safeModeActive = false;
+      let violationsCount = 0;
+      let currentExamSubmitFn = null;
+      let matchState = { leftSel: null, matched: [] };
+      let flashIdx = 0;
+      let flashFlipped = false;
+
+      /* ================= المؤثرات الصوتية ================= */
+      const audioCtx = () => { try { return new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { return null; } };
+      function playSound(kind) {
+        if (db.settings.soundEnabled === false) return;
+        const ctx = audioCtx(); if (!ctx) return;
+        const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (kind === "correct") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(659, now + 0.08); osc.frequency.setValueAtTime(784, now + 0.16);
+          gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36); osc.start(now); osc.stop(now + 0.38);
+        } else if (kind === "wrong") {
+          osc.type = "sawtooth"; osc.frequency.setValueAtTime(240, now); osc.frequency.setValueAtTime(175, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); osc.start(now); osc.stop(now + 0.32);
+        } else {
+          osc.type = "triangle"; osc.frequency.setValueAtTime(440, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.06);
+          gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1); osc.start(now); osc.stop(now + 0.12);
+        }
+      }
+
+      /* ================= التخزين والمزامنة مع Firebase ================= */
+      function startBar() { const b = document.getElementById("topProgressBar"); if (b) { b.style.width = "35%"; b.classList.add("active"); setTimeout(() => { if (b.classList.contains("active")) b.style.width = "78%"; }, 60); } }
+      function endBar() { const b = document.getElementById("topProgressBar"); if (b) { b.style.width = "100%"; setTimeout(() => { b.classList.remove("active"); b.style.width = "0%"; }, 180); } }
+
+      function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {} }
+      function loadLocal() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (raw && typeof raw === "object") {
+            db = {
+              ...JSON.parse(JSON.stringify(DEFAULT_DB)),
+              ...raw,
+              settings: { ...DEFAULT_DB.settings, ...(raw.settings || {}), emailjs: { ...DEFAULT_DB.settings.emailjs, ...((raw.settings && raw.settings.emailjs) || {}) } },
+              courses: Array.isArray(raw.courses) && raw.courses.length ? raw.courses : JSON.parse(JSON.stringify(DEFAULT_COURSES)),
+              results: Array.isArray(raw.results) ? raw.results : []
+            };
+          }
+        } catch (_) {}
+      }
+      async function pushCloud() {
+        saveLocal(); startBar();
+        try {
+          await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/settings_v12.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(db.settings) }),
+            fetch(`${FIREBASE_DB_URL}/courses_v12.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(db.courses) }),
+            fetch(`${FIREBASE_DB_URL}/results_v12.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(db.results) })
+          ]);
+        } catch (_) {} finally { endBar(); }
+      }
+      async function pullCloud() {
+        startBar();
+        try {
+          const [sRes, cRes, rRes] = await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/settings_v12.json`),
+            fetch(`${FIREBASE_DB_URL}/courses_v12.json`),
+            fetch(`${FIREBASE_DB_URL}/results_v12.json`)
+          ]);
+          if (sRes.ok) {
+            const cs = await sRes.json();
+            if (cs && typeof cs === "object") db.settings = { ...DEFAULT_DB.settings, ...cs, emailjs: { ...DEFAULT_DB.settings.emailjs, ...(cs.emailjs || {}) } };
+          }
+          if (cRes.ok) {
+            const cc = await cRes.json();
+            if (Array.isArray(cc) && cc.length) db.courses = cc;
+          }
+          if (rRes.ok) {
+            const cr = await rRes.json();
+            if (cr && typeof cr === "object") db.results = Array.isArray(cr) ? cr : Object.values(cr);
+          }
+          saveLocal(); applyBrandingAndGate();
+        } catch (_) {} finally { endBar(); }
+      }
+
+      /* ================= EmailJS ================= */
+      async function sendEmailJS(toEmail, studentName, uniId, subjectTitle, messageBody) {
+        const cfg = db.settings.emailjs || {};
+        if (!cfg.enabled || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) return { ok: false, msg: "إعدادات EmailJS غير مكتملة." };
+        if (!toEmail || !toEmail.trim()) return { ok: false, msg: "لا يوجد بريد إلكتروني للطالب." };
+        try {
+          const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              service_id: cfg.serviceId.trim(), template_id: cfg.templateId.trim(), user_id: cfg.publicKey.trim(),
+              template_params: {
+                to_email: toEmail.trim(), student_email: toEmail.trim(), student_name: studentName || "الطالب/ة",
+                sender_name: "إدارة المنصة — عمادة التربية", from_name: "إدارة المنصة — عمادة التربية",
+                uni_id: uniId || "-", portal_name: db.settings.siteTitle, exam_title: subjectTitle, score: messageBody
+              }
+            })
+          });
+          if (res.ok) return { ok: true, msg: `تم إرسال النتيجة بنجاح إلى ${toEmail}` };
+          return { ok: false, msg: `فشل الإرسال (${res.status})` };
+        } catch (err) { return { ok: false, msg: `خطأ شبكة: ${err.message}` }; }
+      }
+
+      /* ================= المظهر والخلفية ================= */
+      function applyTheme(mode) {
+        const isDay = mode === "day";
+        document.body.classList.toggle("day-mode", isDay);
+        try { localStorage.setItem(THEME_PREF_KEY, isDay ? "day" : "night"); } catch (_) {}
+        const lbl = isDay ? "🌙 الوضع الليلي" : "☀️ الوضع النهاري";
+        ["gateThemeToggleBtn", "topThemeToggleBtn"].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = lbl; });
+      }
+      function applyBrandingAndGate() {
+        const s = db.settings;
+        const bg = document.getElementById("bgLayer");
+        if (bg) bg.style.backgroundImage = s.bgUrl ? `url("${s.bgUrl}")` : "none";
+        if (s.bgGradient && s.bgGradient.trim()) document.body.style.background = s.bgGradient.trim();
+        else document.body.style.background = "";
+
+        const logoSrc = (s.logoUrl || "20933.jpg").trim();
+        ["gateLogoImg", "topLogoRight"].forEach((id) => { const img = document.getElementById(id); if (img && logoSrc) { img.classList.remove("hidden"); img.src = logoSrc; } });
+        const tEl = document.getElementById("gateSiteTitle"), sEl = document.getElementById("gateSubTitle"), bEl = document.getElementById("gateBannerBox"), topT = document.getElementById("topSiteTitle");
+        if (tEl) tEl.textContent = s.siteTitle;
+        if (sEl) sEl.textContent = s.subTitle;
+        if (topT) topT.textContent = s.siteTitle;
+        if (bEl) { bEl.textContent = s.portalBannerText || ""; bEl.classList.toggle("hidden", !s.portalBannerText); }
+
+        const trBtn = document.getElementById("tabTeacherBtn");
+        if (trBtn) trBtn.classList.toggle("hidden", !s.showTeacherTabOnGate);
+        const trSel = document.getElementById("trSelect");
+        if (trSel) trSel.innerHTML = (s.teachers || []).map((t, i) => `<option value="${i}">${t.name}</option>`).join("");
+        const sndBtn = document.getElementById("soundQuickToggle");
+        if (sndBtn) sndBtn.textContent = s.soundEnabled !== false ? "🔊 الصوت: مفعّل" : "🔇 الصوت: مكتوم";
+      }
+
+      /* ================= الطقس والساعة ================= */
+      function updateClock() {
+        const now = new Date();
+        const g = document.getElementById("gwGreeting"), c = document.getElementById("gwClock"), d = document.getElementById("gwDate");
+        if (g) g.textContent = now.getHours() < 12 ? "صباح الخير" : "مساء الخير";
+        if (c) c.textContent = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        if (d) d.textContent = now.toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      }
+      function decodeW(c) { c = Number(c); if ([51,53,55,61,63,65,80,81,82,95].includes(c)) return { t: "ممطر", i: "🌧️" }; if (c === 0) return { t: "مشمس", i: "☀️" }; if ([1,2].includes(c)) return { t: "غائم جزئياً", i: "⛅" }; return { t: "غائم", i: "☁️" }; }
+      async function loadWeather(cityKey = "gaza") {
+        const city = PALESTINE_CITIES[cityKey] || PALESTINE_CITIES.gaza;
+        const lbl = document.getElementById("gwCityLabel"), grid = document.getElementById("gwForecastGrid");
+        if (lbl) lbl.textContent = `طقس فلسطين — ${city.name}`;
+        const draw = (arr) => { if (!grid) return; grid.innerHTML = arr.slice(0, 5).map((x) => { const w = decodeW(x.code); return `<div class="gw-day-card"><strong>${x.day}</strong><div style="font-size:1.05rem">${w.i}</div><div>${x.max}° / ${x.min}°</div><div class="muted" style="font-size:0.68rem">${w.t}</div></div>`; }).join(""); };
+        try {
+          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FGaza&forecast_days=5`);
+          const data = await res.json(), d = data.daily;
+          draw(d.time.map((iso, i) => ({ day: i === 0 ? "اليوم" : new Date(`${iso}T12:00:00`).toLocaleDateString("ar-EG", { weekday: "short" }), max: Math.round(d.temperature_2m_max[i]), min: Math.round(d.temperature_2m_min[i]), code: d.weather_code[i] })));
+        } catch (_) { draw([{ day: "اليوم", max: 19, min: 11, code: 1 }, { day: "غداً", max: 20, min: 12, code: 0 }, { day: "السبت", max: 18, min: 10, code: 61 }, { day: "الأحد", max: 21, min: 12, code: 2 }, { day: "الإثنين", max: 22, min: 13, code: 0 }]); }
+      }
+
+      /* ================= الوضع الآمن ================= */
+      function disableSafeMode() { safeModeActive = false; currentExamSubmitFn = null; if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } }
+      function enableSafeMode(onAutoSubmit) { safeModeActive = Boolean(db.settings.safeExamMode); violationsCount = 0; currentExamSubmitFn = onAutoSubmit; }
+      document.addEventListener("visibilitychange", () => {
+        if (!safeModeActive || !document.hidden || !currentExamSubmitFn) return;
+        violationsCount += 1; const limit = Number(db.settings.maxExamViolations ?? 1);
+        if (violationsCount > limit) { const fn = currentExamSubmitFn; disableSafeMode(); fn("تسليم تلقائي — تجاوز حد مغادرة صفحة الاختبار"); }
+        else { playSound("wrong"); alert(`تنبيه الوضع الآمن: يُمنع مغادرة صفحة الاختبار! (مخالفة ${violationsCount} من ${limit})`); }
+      });
+
+      /* ================= دوال مساعدة للتقدم والمحاولات وبناء الـ 50 سؤال ================= */
+      function getStudentAttempts(uniId, courseId, chapterId) {
+        return db.results.filter((r) => String(r.uniId) === String(uniId) && r.courseId === courseId && String(r.chapterId) === String(chapterId)).length;
+      }
+      function getAllowedAttempts(uniId, courseId, chapterId) {
+        const base = Number(db.settings.maxQuizAttempts ?? 2);
+        const key = `${uniId}|${courseId}|${chapterId}`;
+        const extra = Number((db.settings.extraAttempts || {})[key] || 0);
+        return base + extra;
+      }
+      function hasCompletedChapter(uniId, courseId, chapterId) {
+        return db.results.some((r) => String(r.uniId) === String(uniId) && r.courseId === courseId && String(r.chapterId) === String(chapterId));
+      }
+      function buildFinalExam50(course) {
+        let pool = [];
+        course.chapters.forEach((ch) => { (ch.quizSeed || []).forEach((q) => pool.push(q)); });
+        if (!pool.length) {
+          db.courses.forEach((c) => c.chapters.forEach((ch) => (ch.quizSeed || []).forEach((q) => pool.push(q))));
+        }
+        const out = [];
+        let i = 0;
+        while (out.length < 50 && pool.length > 0) {
+          const item = pool[i % pool.length];
+          out.push(JSON.parse(JSON.stringify(item)));
+          i++;
+        }
+        return out;
+      }
+
+      /* ================= شهادة التقدير ================= */
+      function buildCertificateHTML(rec) {
+        const logoSrc = (db.settings.logoUrl || "20933.jpg").trim();
+        return `
+          <div id="printableArea" class="cert-sheet">
+            <img class="cert-logo" src="${logoSrc}" alt="شعار الكلية" onerror="this.style.display='none'" />
+            <div style="font-weight:800;color:#15803d;font-size:0.95rem;">الكلية الجامعية للعلوم التطبيقية — عمادة التربية</div>
+            <h2>شهادة تقدير وتميز</h2>
+            <p style="margin:6px 0;">﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾</p>
+            <p>تشهد إدارة المنصة التعليمية بأن الطالب/ة:</p>
+            <div class="cert-student">${rec.studentName}</div>
+            <p>الرقم الجامعي: <strong>${rec.uniId}</strong></p>
+            <p>قد أتم/ت بنجاح <strong>${rec.chapterTitle}</strong> ضمن مساق <strong>${rec.courseName}</strong><br/>
+               محققاً/ة درجة <strong>${rec.score} / ${rec.total} (${rec.pct}%)</strong>.</p>
+            <div style="margin-top:16px;font-weight:800;color:#0b2447;">تاريخ الإصدار: ${rec.date}</div>
+            <div class="no-print" style="margin-top:14px;"><button class="btn btn-primary" onclick="window.print()" type="button">🖨️ طباعة / حفظ PDF</button></div>
+          </div>`;
+      }
+
+      /* ================= واجهة الطالب ================= */
+      function renderStudentApp() {
+        const s = db.settings;
+        if (s.studentMoodleClosed) {
+          document.getElementById("sideMenu").innerHTML = `<div class="msg-err">المنصة في وضع الصيانة</div>`;
+          document.getElementById("mainContent").innerHTML = `<div class="panel"><h2>⚠️ صيانة مؤقتة</h2><p>${s.studentMoodleText}</p></div>`;
+          return;
+        }
+        const navs = [{ id: "courses", label: `📚 المساقات (${db.courses.length})` }];
+        if (!s.certificatesLocked) navs.push({ id: "results", label: "🏆 نتائجي وشهاداتي" });
+
+        document.getElementById("sideMenu").innerHTML = navs.map((n) => `<button class="side-nav-btn ${activeNav === n.id ? "active" : ""}" data-nav="${n.id}" type="button">${n.label}</button>`).join("") +
+          `<div class="item-box" style="margin-top:12px;text-align:center;"><strong style="color:var(--gold-soft);">عمادة التربية</strong><div class="muted">التربية الأساسية الأولى<br/>المستوى الثاني</div></div>`;
+        document.querySelectorAll(".side-nav-btn").forEach((b) => {
+          b.onclick = () => { if (safeModeActive) return alert("يرجى إنهاء الاختبار أولاً!"); playSound("nav"); activeNav = b.dataset.nav; selectedCourseId = null; selectedChapterId = null; renderStudentApp(); };
+        });
+
+        const main = document.getElementById("mainContent");
+        if (activeNav === "results") {
+          const mine = db.results.filter((r) => String(r.uniId) === String(db.session.uniId));
+          const threshold = Number(s.certPct ?? 80);
+          main.innerHTML = `
+            <div class="panel">
+              <div class="row-head"><h2>🏆 نتائجي وشهادات التقدير</h2><span class="countdown">حد الشهادة: ${threshold}%</span></div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>المساق</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th><th>الشهادة</th></tr></thead>
+                <tbody>${mine.length ? mine.map((r, i) => `
+                  <tr><td>${r.courseName}</td><td>${r.chapterTitle}</td><td><strong>${r.score} / ${r.total}</strong></td><td>${r.pct}%</td>
+                  <td>${r.pct >= threshold ? `<button class="btn btn-gold btn-sm open-cert-btn" data-i="${i}" type="button">عرض الشهادة</button>` : `<span class="muted">أقل من ${threshold}%</span>`}</td></tr>`).join("") : `<tr><td colspan="5">لم تقم بتقديم أي اختبار بعد.</td></tr>`}
+                </tbody></table></div>
+              <div id="certPreviewArea"></div>
+            </div>`;
+          main.querySelectorAll(".open-cert-btn").forEach((btn) => { btn.onclick = () => { playSound("correct"); document.getElementById("certPreviewArea").innerHTML = buildCertificateHTML(mine[Number(btn.dataset.i)]); }; });
+          return;
+        }
+
+        if (!selectedCourseId) {
+          main.innerHTML = `
+            <div class="panel">
+              <div class="row-head">
+                <div><h2>أهلاً بك، ${db.session.name} 👋</h2><p class="muted">اختر مساقاً لعرض الفصول والملخصات والاختبارات والألعاب التفاعلية.</p></div>
+                <span class="countdown">${s.sequentialLock ? "🔒 التدرج التسلسلي مفعّل" : "🔓 جميع الفصول مفتوحة"}</span>
+              </div>
+              <div class="course-cards-grid">
+                ${db.courses.map((c) => {
+                  const isLocked = (s.lockedCourses || []).includes(c.id);
+                  return `<div class="course-card ${isLocked ? "locked" : ""}" data-cid="${c.id}" data-locked="${isLocked}">
+                    <div class="course-icon">${c.icon}</div>
+                    <h3 class="course-name">${c.name} ${isLocked ? "🔒" : ""}</h3>
+                    <div class="course-instructor">👨‍🏫 ${c.instructor}</div>
+                    <div class="muted" style="font-size:0.78rem;margin-bottom:8px;">${c.ref}</div>
+                    <span class="badge">${c.chapters.length} فصول</span>
+                    <span class="badge">اختبار نهائي 50 سؤالاً</span>
+                    ${isLocked ? `<span class="badge badge-warn">مغلق من المدير</span>` : `<span class="badge badge-ok">متاح</span>`}
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>`;
+          main.querySelectorAll(".course-card").forEach((card) => {
+            card.onclick = () => {
+              if (card.dataset.locked === "true") return alert("هذا المساق مغلق مؤقتاً من قبل مدير المنصة.");
+              playSound("nav"); selectedCourseId = card.dataset.cid; selectedChapterId = null; renderStudentApp();
+            };
+          });
+          return;
+        }
+
+        const course = db.courses.find((c) => c.id === selectedCourseId);
+        const allDone = course.chapters.every((ch) => hasCompletedChapter(db.session.uniId, course.id, ch.id));
+        if (!selectedChapterId) selectedChapterId = course.chapters[0].id;
+
+        // بناء أزرار الفصول
+        const chapterButtonsHTML = course.chapters.map((ch, idx) => {
+          const prevDone = idx === 0 || hasCompletedChapter(db.session.uniId, course.id, course.chapters[idx - 1].id);
+          const isLocked = s.sequentialLock && !prevDone;
+          const isDone = hasCompletedChapter(db.session.uniId, course.id, ch.id);
+          return `<button class="chapter-btn-card ${selectedChapterId === ch.id ? "active" : ""} ${isDone ? "done" : ""} ${isLocked ? "locked" : ""}" data-chid="${ch.id}" data-locked="${isLocked}" type="button">
+            <div style="font-weight:900;font-size:0.9rem;">${isLocked ? "🔒" : isDone ? "✅" : "📘"} ${ch.title}</div>
+            <div class="muted" style="font-size:0.75rem;">${isLocked ? "أكمل الفصل السابق أولاً" : isDone ? "تم الإنجاز" : "اضغط للدراسة والاختبار"}</div>
+          </button>`;
+        }).join("") + `
+          <button class="chapter-btn-card final-exam-btn ${selectedChapterId === "FINAL" ? "active" : ""} ${s.sequentialLock && !allDone ? "locked" : ""}" data-chid="FINAL" data-locked="${s.sequentialLock && !allDone}" type="button">
+            <div style="font-weight:900;font-size:0.92rem;color:var(--gold-soft);">${s.sequentialLock && !allDone ? "🔒" : "🏆"} الاختبار النهائي الشامل (50 سؤالاً)</div>
+            <div class="muted" style="font-size:0.75rem;">${s.sequentialLock && !allDone ? "يُفتح بعد إنهاء جميع الفصول" : `50 سؤال × ${s.pointsPerFinalQ} درجة = ${50 * s.pointsPerFinalQ}`}</div>
+          </button>`;
+
+        main.innerHTML = `
+          <div class="panel">
+            <div class="row-head">
+              <div>
+                <h2 style="margin:0;color:var(--gold-soft);">${course.icon} ${course.name}</h2>
+                <div class="course-instructor" style="font-size:0.95rem;">المدرّس/ة: ${course.instructor}</div>
+                <div class="muted">${course.ref}</div>
+                ${course.bookUrl ? `<a class="res-link" href="${course.bookUrl}" target="_blank" rel="noopener">📖 فتح الكتاب المعتمد (Google Drive)</a>` : ""}
+              </div>
+              <button id="backCoursesBtn" class="btn btn-dark" type="button">⬅️ العودة للمساقات</button>
+            </div>
+            <h4 style="margin:14px 0 4px;">اختر الفصل / المحاضرة:</h4>
+            <div class="chapters-btn-grid">${chapterButtonsHTML}</div>
+            <div id="chapterContentArea"></div>
+          </div>`;
+
+        document.getElementById("backCoursesBtn").onclick = () => { if (safeModeActive) return alert("يرجى إنهاء الاختبار أولاً!"); playSound("nav"); selectedCourseId = null; selectedChapterId = null; renderStudentApp(); };
+        main.querySelectorAll("[data-chid]").forEach((btn) => {
+          btn.onclick = () => {
+            if (safeModeActive) return alert("يرجى إنهاء الاختبار أولاً!");
+            if (btn.dataset.locked === "true") return alert("هذا الفصل/الاختبار مغلق — يرجى إنهاء الفصل السابق أولاً.");
+            playSound("nav"); selectedChapterId = btn.dataset.chid === "FINAL" ? "FINAL" : Number(btn.dataset.chid);
+            chapterTab = "summary"; flashIdx = 0; flashFlipped = false; matchState = { leftSel: null, matched: [] };
+            renderStudentApp();
+          };
+        });
+
+        const area = document.getElementById("chapterContentArea");
+
+        // الاختبار النهائي الشامل (50 سؤالاً)
+        if (selectedChapterId === "FINAL") {
+          const qs = buildFinalExam50(course);
+          const ptsPerQ = Number(s.pointsPerFinalQ ?? 2);
+          const used = getStudentAttempts(db.session.uniId, course.id, "FINAL");
+          const allowed = getAllowedAttempts(db.session.uniId, course.id, "FINAL");
+          area.innerHTML = `
+            <div class="item-box" style="border:2px solid var(--gold);">
+              <div class="row-head">
+                <div><h3 style="margin:0;color:var(--gold-soft);">🏆 الاختبار النهائي الشامل — ${course.name}</h3>
+                  <div class="muted">50 سؤالاً × ${ptsPerQ} درجة = <strong>${50 * ptsPerQ} درجة</strong> • المحاولات: ${used} / ${allowed}</div></div>
+                <span id="quizTimerBadge" class="countdown hidden">50:00</span>
+              </div>
+              <p class="muted" style="margin-top:6px;">⚠️ ${s.examStartNotice}</p>
+              ${used >= allowed ? `<div class="msg-err">لقد استنفدت عدد المحاولات المسموح بها (${allowed}). تواصل مع المدير لفتح محاولة إضافية.</div>` : `<button id="startFinalBtn" class="btn btn-gold full" type="button">بدء الاختبار النهائي الشامل (50 سؤالاً)</button>`}
+            </div>
+            <div id="quizRunArea"></div>`;
+          const sf = document.getElementById("startFinalBtn");
+          if (sf) sf.onclick = () => runExam(course, "FINAL", "الاختبار النهائي الشامل (50 سؤالاً)", qs, ptsPerQ, 50);
+          return;
+        }
+
+        const chapter = course.chapters.find((ch) => ch.id === selectedChapterId) || course.chapters[0];
+        const ptsPerQ = Number(s.pointsPerQuizQ ?? 1);
+        const used = getStudentAttempts(db.session.uniId, course.id, chapter.id);
+        const allowed = getAllowedAttempts(db.session.uniId, course.id, chapter.id);
+
+        area.innerHTML = `
+          <div class="sub-tabs">
+            <button class="sub-tab-btn ${chapterTab === "summary" ? "active" : ""}" data-ctab="summary" type="button">📝 الملخص التفصيلي والمرفقات</button>
+            <button class="sub-tab-btn ${chapterTab === "quiz" ? "active" : ""}" data-ctab="quiz" type="button">🧪 اختبار الفصل (${(chapter.quizSeed || []).length} سؤالاً)</button>
+            <button class="sub-tab-btn ${chapterTab === "games" ? "active" : ""}" data-ctab="games" type="button">🎮 الألعاب التفاعلية</button>
+          </div>
+          <div id="chapterBody"></div>`;
+        area.querySelectorAll("[data-ctab]").forEach((b) => { b.onclick = () => { if (safeModeActive) return alert("يرجى إنهاء الاختبار أولاً!"); playSound("nav"); chapterTab = b.dataset.ctab; renderStudentApp(); }; });
+
+        const body = document.getElementById("chapterBody");
+        if (chapterTab === "summary") {
+          body.innerHTML = (chapter.fileUrl ? `<a class="res-link" href="${chapter.fileUrl}" target="_blank" rel="noopener">📂 فتح عرض/ملف الفصل على Google Drive</a>` : "") +
+            (chapter.summary || []).map((item) => `<div class="item-box"><strong style="color:var(--gold-soft);font-size:1.02rem;">🔹 ${item.t}</strong><p style="margin:6px 0 0;">${item.d}</p></div>`).join("") +
+            `<div class="row-head" style="margin-top:14px;">
+              <button class="btn btn-primary" id="goQuizBtn" type="button">تقديم اختبار الفصل الآن ⬅️</button>
+              <button class="btn btn-green" id="goGamesBtn" type="button">جرّب ألعاب الفصل التفاعلية 🎮</button>
+            </div>`;
+          document.getElementById("goQuizBtn").onclick = () => { playSound("nav"); chapterTab = "quiz"; renderStudentApp(); };
+          document.getElementById("goGamesBtn").onclick = () => { playSound("nav"); chapterTab = "games"; renderStudentApp(); };
+          return;
+        }
+        if (chapterTab === "quiz") {
+          const qs = chapter.quizSeed || [];
+          if (!qs.length) { body.innerHTML = `<div class="item-box">لا توجد أسئلة مضافة لهذا الفصل بعد — يمكن للمدير إضافتها فوراً من لوحة التحكم.</div>`; return; }
+          body.innerHTML = `
+            <div class="item-box" style="border-color:var(--gold);">
+              <div class="row-head">
+                <div><strong>اختبار ${chapter.title}</strong>
+                  <div class="muted">${qs.length} سؤالاً × ${ptsPerQ} درجة = <strong>${qs.length * ptsPerQ} درجة</strong> • المحاولات: ${used} / ${allowed}</div></div>
+                <span id="quizTimerBadge" class="countdown hidden">15:00</span>
+              </div>
+              <p class="muted" style="margin-top:6px;">⚠️ ${s.examStartNotice}</p>
+              ${used >= allowed ? `<div class="msg-err">استنفدت المحاولات المسموح بها (${allowed}). اطلب من المدير فتح محاولة إضافية.</div>` : `<button id="startQuizBtn" class="btn btn-gold full" type="button">موافق وبدء الاختبار الآن</button>`}
+            </div>
+            <div id="quizRunArea"></div>`;
+          const sq = document.getElementById("startQuizBtn");
+          if (sq) sq.onclick = () => runExam(course, chapter.id, chapter.title, qs, ptsPerQ, Math.max(10, qs.length));
+          return;
+        }
+        if (chapterTab === "games") {
+          const cards = (chapter.games && chapter.games.length) ? chapter.games : (course.chapters[0].games || []);
+          if (!cards.length) { body.innerHTML = `<div class="item-box">لا توجد ألعاب مضافة لهذا الفصل بعد.</div>`; return; }
+          const cur = cards[flashIdx % cards.length];
+          body.innerHTML = `
+            <div class="grid-2">
+              <div class="item-box">
+                <h3>🃏 بطاقات المراجعة (${chapter.title})</h3>
+                <div class="flashcard ${flashFlipped ? "flipped" : ""}" id="flashCardEl">
+                  <div class="flashcard-inner">
+                    <div class="flashcard-face"><div class="muted" style="color:#bae6fd;">المصطلح (${(flashIdx % cards.length) + 1} / ${cards.length})</div><h2 style="margin:6px 0 0;">${cur.term}</h2></div>
+                    <div class="flashcard-face flashcard-back"><div class="muted" style="color:#bbf7d0;">التعريف / الإجابة</div><div style="font-size:1.05rem;font-weight:700;margin-top:6px;">${cur.def}</div></div>
+                  </div>
+                </div>
+                <div class="row-head">
+                  <button class="btn btn-dark btn-sm" id="prevFlashBtn" type="button">السابق</button>
+                  <button class="btn btn-primary btn-sm" id="flipFlashBtn" type="button">اقلب</button>
+                  <button class="btn btn-dark btn-sm" id="nextFlashBtn" type="button">التالي</button>
+                </div>
+              </div>
+              <div class="item-box">
+                <div class="row-head"><h3 style="margin:0;">🧩 لعبة توصيل المفاهيم</h3><button class="btn btn-dark btn-sm" id="resetMatchBtn" type="button">إعادة</button></div>
+                <div class="match-grid" id="matchGrid"></div>
+                <div id="matchMsg" class="msg-ok hidden"></div>
+              </div>
+            </div>`;
+          const toggleFlip = () => { playSound("nav"); flashFlipped = !flashFlipped; renderStudentApp(); };
+          document.getElementById("flashCardEl").onclick = toggleFlip;
+          document.getElementById("flipFlashBtn").onclick = toggleFlip;
+          document.getElementById("prevFlashBtn").onclick = () => { playSound("nav"); flashIdx = (flashIdx - 1 + cards.length) % cards.length; flashFlipped = false; renderStudentApp(); };
+          document.getElementById("nextFlashBtn").onclick = () => { playSound("nav"); flashIdx = (flashIdx + 1) % cards.length; flashFlipped = false; renderStudentApp(); };
+
+          const grid = document.getElementById("matchGrid");
+          const shuffledRight = [...cards.map((c, i) => ({ def: c.def, idx: i }))].sort((a, b) => ((a.idx * 7 + 3) % 5) - ((b.idx * 7 + 3) % 5));
+          grid.innerHTML = `<div>${cards.map((c, i) => `<button class="match-btn full ${matchState.matched.includes(i) ? "matched" : matchState.leftSel === i ? "selected" : ""}" data-l="${i}" type="button">${c.term}</button>`).join("")}</div>` +
+            `<div>${shuffledRight.map((r) => `<button class="match-btn full ${matchState.matched.includes(r.idx) ? "matched" : ""}" data-r="${r.idx}" type="button">${r.def}</button>`).join("")}</div>`;
+          grid.querySelectorAll("[data-l]").forEach((btn) => { btn.onclick = () => { const i = Number(btn.dataset.l); if (matchState.matched.includes(i)) return; playSound("nav"); matchState.leftSel = i; renderStudentApp(); }; });
+          grid.querySelectorAll("[data-r]").forEach((btn) => { btn.onclick = () => {
+            const r = Number(btn.dataset.r); if (matchState.matched.includes(r) || matchState.leftSel === null) return;
+            if (matchState.leftSel === r) { playSound("correct"); matchState.matched.push(r); matchState.leftSel = null; renderStudentApp(); if (matchState.matched.length === cards.length) { const mm = document.getElementById("matchMsg"); if (mm) { mm.textContent = "🎉 ممتاز! أكملت جميع التوصيلات بنجاح!"; mm.classList.remove("hidden"); } } }
+            else { playSound("wrong"); btn.classList.add("wrong"); setTimeout(() => btn.classList.remove("wrong"), 350); }
+          }; });
+          document.getElementById("resetMatchBtn").onclick = () => { playSound("nav"); matchState = { leftSel: null, matched: [] }; renderStudentApp(); };
+        }
+      }
+
+      function runExam(course, chapterId, title, qs, ptsPerQ, minutes) {
+        playSound("nav");
+        const runArea = document.getElementById("quizRunArea"), badge = document.getElementById("quizTimerBadge");
+        badge.classList.remove("hidden");
+        runArea.innerHTML = `<form id="activeQuizForm">` + qs.map((item, qi) => `
+          <div class="q-box" id="qbox_${qi}"><div><strong>${qi + 1}. ${item[0]}</strong> <span class="badge">${ptsPerQ} درجة</span></div>
+          ${item[1].map((opt, oi) => `<label class="opt-label" id="opt_${qi}_${oi}"><input type="radio" name="q_${qi}" value="${oi}" /><span>${opt}</span></label>`).join("")}</div>`).join("") +
+          `<button class="btn btn-green full" type="submit">✅ تسليم الاختبار</button></form>`;
+
+        let secs = minutes * 60;
+        if (activeTimer) clearInterval(activeTimer);
+        activeTimer = setInterval(() => {
+          secs -= 1; badge.textContent = `${String(Math.floor(Math.max(0, secs) / 60)).padStart(2, "0")}:${String(Math.max(0, secs) % 60).padStart(2, "0")}`;
+          if (secs <= 0) submitQuiz("انتهى الوقت — تسليم تلقائي");
+        }, 1000);
+
+        const submitQuiz = (noteText = "تسليم نظامي") => {
+          disableSafeMode(); badge.classList.add("hidden");
+          const form = document.getElementById("activeQuizForm");
+          let correctCount = 0;
+          const details = [];
+          qs.forEach((item, qi) => {
+            const chosen = form ? form.querySelector(`input[name="q_${qi}"]:checked`) : null;
+            const cVal = chosen ? Number(chosen.value) : -1;
+            if (cVal === item[2]) correctCount += 1;
+            details.push({ q: item[0], options: item[1], correct: item[2], chosen: cVal });
+          });
+          const score = correctCount * ptsPerQ;
+          const total = qs.length * ptsPerQ;
+          const pct = Math.round((score / total) * 100);
+          const threshold = Number(db.settings.certPct ?? 80);
+          const passed = pct >= threshold;
+          const rec = {
+            id: "r_" + Date.now(), studentName: db.session.name, uniId: db.session.uniId, studentEmail: db.session.email,
+            courseId: course.id, courseName: course.name, chapterId, chapterTitle: title,
+            score, total, pct, note: noteText, date: new Date().toLocaleDateString("ar-EG")
+          };
+          db.results.unshift(rec); pushCloud();
+          playSound(passed ? "correct" : "wrong");
+
+          const showCorr = db.settings.showResultWithCorrection !== false;
+          let html = `<div class="${passed ? "msg-ok" : "msg-err"}" style="text-align:center;font-size:1.05rem;">
+            تم التسليم بنجاح (${noteText})<br/>
+            النتيجة: <strong>${score} / ${total} (${pct}%)</strong> — الإجابات الصحيحة: ${correctCount} من ${qs.length}</div>`;
+          if (passed && !db.settings.certificatesLocked) html += buildCertificateHTML(rec);
+          if (showCorr) {
+            html += `<h3 style="margin-top:16px;">📋 التصحيح التفصيلي:</h3>` + details.map((d, i) => `
+              <div class="q-box"><strong>${i + 1}. ${d.q}</strong>
+                ${d.options.map((op, oi) => `<div class="opt-label ${oi === d.correct ? "ans-correct" : oi === d.chosen ? "ans-wrong" : ""}">${oi === d.correct ? "✅ " : oi === d.chosen ? "❌ " : ""}${op}</div>`).join("")}</div>`).join("");
+          } else {
+            html += `<div class="item-box">ملاحظة: عرض التصحيح التفصيلي مخفي حالياً بقرار من المدير.</div>`;
+          }
+          runArea.innerHTML = html;
+        };
+        enableSafeMode(submitQuiz);
+        document.getElementById("activeQuizForm").onsubmit = (e) => { e.preventDefault(); submitQuiz("تسليم نظامي"); };
+      }
+
+      /* ================= واجهة المدرس ================= */
+      function renderTeacherApp() {
+        document.getElementById("sideMenu").innerHTML = `<button class="side-nav-btn active" type="button">📊 نتائج الطلبة</button>`;
+        document.getElementById("mainContent").innerHTML = `<div class="panel"><h2>لوحة المدرّس — ${db.session.name}</h2>
+          <div class="table-wrap"><table><thead><tr><th>الطالب</th><th>الرقم الجامعي</th><th>المساق</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th></tr></thead>
+          <tbody>${db.results.length ? db.results.map((r) => `<tr><td>${r.studentName}</td><td>${r.uniId}</td><td>${r.courseName}</td><td>${r.chapterTitle}</td><td>${r.score}/${r.total}</td><td>${r.pct}%</td></tr>`).join("") : `<tr><td colspan="6">لا توجد نتائج بعد.</td></tr>`}</tbody></table></div></div>`;
+      }
+
+      /* ================= لوحة المدير الشاملة ================= */
+      function renderAdminApp() {
+        const s = db.settings;
+        const navs = [
+          { id: "overview", label: "📊 سجل الدرجات والإيميل" },
+          { id: "content", label: "📝 إدارة الملخصات والاختبارات" },
+          { id: "permissions", label: "🔒 صلاحيات الفصول والمساقات" },
+          { id: "grading", label: "🏆 الدرجات والشهادات" },
+          { id: "appearance", label: "🎨 الهوية والخلفية والبوابة" }
+        ];
+        document.getElementById("sideMenu").innerHTML = navs.map((n) => `<button class="side-nav-btn ${activeNav === n.id ? "active" : ""}" data-nav="${n.id}" type="button">${n.label}</button>`).join("");
+        document.querySelectorAll(".side-nav-btn").forEach((b) => { b.onclick = () => { playSound("nav"); activeNav = b.dataset.nav; renderAdminApp(); }; });
+
+        const main = document.getElementById("mainContent");
+
+        if (activeNav === "overview") {
+          main.innerHTML = `
+            <div class="panel">
+              <div class="row-head"><h2>📊 سجل درجات الطلبة والتحكم</h2><button id="admSyncBtn" class="btn btn-primary btn-sm" type="button">☁️ مزامنة السحابة</button></div>
+              <div class="grid-4" style="margin:12px 0;">
+                <div class="stat-card"><div class="stat-num">${db.courses.length}</div><div class="muted">المساقات</div></div>
+                <div class="stat-card"><div class="stat-num">${db.results.length}</div><div class="muted">النتائج المسجلة</div></div>
+                <div class="stat-card"><div class="stat-num">${s.maxQuizAttempts}</div><div class="muted">المحاولات المسموحة</div></div>
+                <div class="stat-card"><div class="stat-num">${s.certPct}%</div><div class="muted">حد الشهادة</div></div>
+              </div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>الطالب</th><th>الرقم الجامعي</th><th>المساق / الفصل</th><th>الدرجة (قابلة للتعديل)</th><th>النسبة</th><th>إجراءات</th></tr></thead>
+                <tbody>${db.results.length ? db.results.map((r, i) => `
+                  <tr>
+                    <td><strong>${r.studentName}</strong><div class="muted">${r.studentEmail || "-"}</div></td>
+                    <td>${r.uniId}</td>
+                    <td>${r.courseName}<div class="muted">${r.chapterTitle}</div></td>
+                    <td><input type="number" class="edit-score-in" data-i="${i}" value="${r.score}" style="width:70px;display:inline-block;padding:4px;" /> / ${r.total}</td>
+                    <td><strong>${r.pct}%</strong></td>
+                    <td>
+                      <button class="btn btn-green btn-sm save-score-btn" data-i="${i}" type="button">حفظ</button>
+                      <button class="btn btn-primary btn-sm mail-score-btn" data-i="${i}" type="button">📧 إرسال إيميل</button>
+                      <button class="btn btn-teal btn-sm retry-btn" data-i="${i}" type="button">🔄 +محاولة</button>
+                    </td>
+                  </tr>`).join("") : `<tr><td colspan="6">لا توجد نتائج بعد.</td></tr>`}
+                </tbody></table></div>
+              <div id="admTableMsg" class="hidden"></div>
+            </div>`;
+          document.getElementById("admSyncBtn").onclick = async () => { await pullCloud(); renderAdminApp(); };
+          main.querySelectorAll(".save-score-btn").forEach((b) => { b.onclick = () => {
+            const i = Number(b.dataset.i); const val = Number(main.querySelector(`.edit-score-in[data-i="${i}"]`).value);
+            db.results[i].score = val; db.results[i].pct = Math.round((val / db.results[i].total) * 100);
+            pushCloud(); renderAdminApp();
+          }; });
+          main.querySelectorAll(".retry-btn").forEach((b) => { b.onclick = () => {
+            const r = db.results[Number(b.dataset.i)]; const key = `${r.uniId}|${r.courseId}|${r.chapterId}`;
+            s.extraAttempts = s.extraAttempts || {}; s.extraAttempts[key] = (s.extraAttempts[key] || 0) + 1;
+            pushCloud(); const m = document.getElementById("admTableMsg"); m.className = "msg-ok"; m.textContent = `تم فتح محاولة إضافية للطالب ${r.studentName} في ${r.chapterTitle}.`; m.classList.remove("hidden");
+          }; });
+          main.querySelectorAll(".mail-score-btn").forEach((b) => { b.onclick = async () => {
+            const r = db.results[Number(b.dataset.i)];
+            const res = await sendEmailJS(r.studentEmail, r.studentName, r.uniId, `${r.courseName} — ${r.chapterTitle}`, `${r.score}/${r.total} (${r.pct}%)`);
+            const m = document.getElementById("admTableMsg"); m.className = res.ok ? "msg-ok" : "msg-err"; m.textContent = res.msg; m.classList.remove("hidden");
+          }; });
+          return;
+        }
+
+        if (activeNav === "content") {
+          const cOpts = db.courses.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
+          main.innerHTML = `
+            <div class="panel">
+              <h2>📝 إضافة ملخص أو سؤال اختبار لأي فصل</h2>
+              <div class="grid-2">
+                <div><label>اختر المساق</label><select id="admCourseSel">${cOpts}</select></div>
+                <div><label>اختر الفصل</label><select id="admChapSel"></select></div>
+              </div>
+              <hr style="border-color:var(--border);margin:14px 0;" />
+              <h3>➕ إضافة ملخص جديد للفصل</h3>
+              <div class="field-group"><label>عنوان النقطة / الملخص</label><input id="newSumT" type="text" placeholder="مثال: تعريف التربية الخاصة" /></div>
+              <div class="field-group"><label>نص الملخص بالتفصيل</label><textarea id="newSumD" rows="3" placeholder="اكتب الشرح التفصيلي..."></textarea></div>
+              <button class="btn btn-primary" id="addSumBtn" type="button">حفظ الملخص في الفصل</button>
+
+              <hr style="border-color:var(--border);margin:16px 0;" />
+              <h3>➕ إضافة سؤال اختبار جديد للفصل</h3>
+              <div class="field-group"><label>نص السؤال</label><input id="newQTxt" type="text" placeholder="اكتب السؤال هنا..." /></div>
+              <div class="grid-2">
+                <div><label>الخيار 1</label><input id="newOpt0" type="text" /></div>
+                <div><label>الخيار 2</label><input id="newOpt1" type="text" /></div>
+                <div><label>الخيار 3</label><input id="newOpt2" type="text" /></div>
+                <div><label>الخيار 4</label><input id="newOpt3" type="text" /></div>
+              </div>
+              <div class="field-group" style="margin-top:8px;"><label>رقم الإجابة الصحيحة</label>
+                <select id="newQAns"><option value="0">الخيار 1</option><option value="1">الخيار 2</option><option value="2">الخيار 3</option><option value="3">الخيار 4</option></select></div>
+              <button class="btn btn-green" id="addQBtn" type="button">إضافة السؤال لبنك الفصل</button>
+              <div id="contentMsg" class="msg-ok hidden"></div>
+            </div>`;
+          const fillChaps = () => {
+            const c = db.courses.find((x) => x.id === document.getElementById("admCourseSel").value);
+            document.getElementById("admChapSel").innerHTML = c.chapters.map((ch) => `<option value="${ch.id}">${ch.title}</option>`).join("");
+          };
+          document.getElementById("admCourseSel").onchange = fillChaps; fillChaps();
+          document.getElementById("addSumBtn").onclick = () => {
+            const c = db.courses.find((x) => x.id === document.getElementById("admCourseSel").value);
+            const ch = c.chapters.find((x) => String(x.id) === document.getElementById("admChapSel").value);
+            const t = document.getElementById("newSumT").value.trim(), d = document.getElementById("newSumD").value.trim();
+            if (!t || !d) return;
+            ch.summary = ch.summary || []; ch.summary.push({ t, d }); pushCloud();
+            document.getElementById("newSumT").value = ""; document.getElementById("newSumD").value = "";
+            const m = document.getElementById("contentMsg"); m.textContent = "تم إضافة الملخص بنجاح!"; m.classList.remove("hidden");
+          };
+          document.getElementById("addQBtn").onclick = () => {
+            const c = db.courses.find((x) => x.id === document.getElementById("admCourseSel").value);
+            const ch = c.chapters.find((x) => String(x.id) === document.getElementById("admChapSel").value);
+            const q = document.getElementById("newQTxt").value.trim();
+            const opts = [0,1,2,3].map((i) => document.getElementById(`newOpt${i}`).value.trim());
+            const ans = Number(document.getElementById("newQAns").value);
+            if (!q || opts.some((x) => !x)) return;
+            ch.quizSeed = ch.quizSeed || []; ch.quizSeed.push([q, opts, ans]); pushCloud();
+            document.getElementById("newQTxt").value = ""; [0,1,2,3].forEach((i) => document.getElementById(`newOpt${i}`).value = "");
+            const m = document.getElementById("contentMsg"); m.textContent = "تم إضافة السؤال بنجاح!"; m.classList.remove("hidden");
+          };
+          return;
+        }
+
+        if (activeNav === "permissions") {
+          main.innerHTML = `
+            <div class="panel">
+              <h2>🔒 صلاحيات الطلاب وإغلاق/فتح المساقات والأقسام</h2>
+              <label class="check-row"><input id="pSeq" type="checkbox" ${s.sequentialLock ? "checked" : ""} /><span>تفعيل القفل التسلسلي (لا يدخل الطالب للفصل التالي إلا بعد إنهاء السابق)</span></label>
+              <label class="check-row"><input id="pCertLock" type="checkbox" ${s.certificatesLocked ? "checked" : ""} /><span>إغلاق قسم الشهادات على الطلاب مؤقتاً</span></label>
+              <label class="check-row"><input id="pCorr" type="checkbox" ${s.showResultWithCorrection !== false ? "checked" : ""} /><span>عرض النتيجة مع التصحيح التفصيلي للطالب بعد التقديم</span></label>
+              <label class="check-row"><input id="pMaint" type="checkbox" ${s.studentMoodleClosed ? "checked" : ""} /><span>وضع الصيانة (إغلاق المنصة على جميع الطلاب)</span></label>
+              <div class="grid-2" style="margin-top:10px;">
+                <div><label>عدد المحاولات المسموح بها لكل اختبار</label><input id="pAttempts" type="number" min="1" max="10" value="${s.maxQuizAttempts ?? 2}" /></div>
+                <div><label>الحد المسموح لتجاوزات الوضع الآمن</label><input id="pViol" type="number" min="0" max="5" value="${s.maxExamViolations ?? 1}" /></div>
+              </div>
+              <h3 style="margin-top:14px;">منع / السماح بدخول المساقات:</h3>
+              <div class="grid-2">${db.courses.map((c) => `<label class="check-row"><input type="checkbox" class="lock-course-chk" value="${c.id}" ${(s.lockedCourses || []).includes(c.id) ? "checked" : ""} /><span>إغلاق مساق: ${c.name}</span></label>`).join("")}</div>
+              <button class="btn btn-gold full" id="savePermBtn" type="button">💾 حفظ الصلاحيات فوراً</button>
+              <div id="permMsg" class="msg-ok hidden"></div>
+            </div>`;
+          document.getElementById("savePermBtn").onclick = () => {
+            s.sequentialLock = document.getElementById("pSeq").checked;
+            s.certificatesLocked = document.getElementById("pCertLock").checked;
+            s.showResultWithCorrection = document.getElementById("pCorr").checked;
+            s.studentMoodleClosed = document.getElementById("pMaint").checked;
+            s.maxQuizAttempts = Math.max(1, Number(document.getElementById("pAttempts").value) || 1);
+            s.maxExamViolations = Math.max(0, Number(document.getElementById("pViol").value) || 0);
+            s.lockedCourses = [...main.querySelectorAll(".lock-course-chk:checked")].map((x) => x.value);
+            pushCloud(); const m = document.getElementById("permMsg"); m.textContent = "تم حفظ الصلاحيات وتطبيقها على الطلاب فوراً!"; m.classList.remove("hidden");
+          };
+          return;
+        }
+
+        if (activeNav === "grading") {
+          main.innerHTML = `
+            <div class="panel">
+              <h2>🏆 التحكم بالدرجات والشهادات</h2>
+              <div class="grid-3">
+                <div><label>درجة كل سؤال في اختبارات الفصول</label><input id="gQuizPts" type="number" min="1" max="10" value="${s.pointsPerQuizQ ?? 1}" /></div>
+                <div><label>درجة كل سؤال في الاختبار النهائي (50 سؤالاً)</label><input id="gFinalPts" type="number" min="1" max="10" value="${s.pointsPerFinalQ ?? 2}" /></div>
+                <div><label>النسبة المئوية المطلوبة للشهادة (%)</label><input id="gCertPct" type="number" min="50" max="100" value="${s.certPct ?? 80}" /></div>
+              </div>
+              <p class="muted" style="margin-top:8px;">مثال: إذا اخترت 1 درجة لكل سؤال في فصل من 15 سؤالاً = 15 درجة. والاختبار النهائي 50 سؤالاً × 2 = 100 درجة.</p>
+              <button class="btn btn-gold full" id="saveGradeCfgBtn" type="button">💾 حفظ نظام الدرجات والشهادات</button>
+              <div id="gradeMsg" class="msg-ok hidden"></div>
+            </div>`;
+          document.getElementById("saveGradeCfgBtn").onclick = () => {
+            s.pointsPerQuizQ = Math.max(1, Number(document.getElementById("gQuizPts").value) || 1);
+            s.pointsPerFinalQ = Math.max(1, Number(document.getElementById("gFinalPts").value) || 2);
+            s.certPct = Math.max(50, Math.min(100, Number(document.getElementById("gCertPct").value) || 80));
+            pushCloud(); const m = document.getElementById("gradeMsg"); m.textContent = "تم تحديث نظام الدرجات والشهادات!"; m.classList.remove("hidden");
+          };
+          return;
+        }
+
+        if (activeNav === "appearance") {
+          main.innerHTML = `
+            <div class="panel">
+              <h2>🎨 تغيير اسم البوابة والخلفية والهوية</h2>
+              <div class="field-group"><label>اسم البوابة الرئيسي</label><input id="aTitle" type="text" value="${s.siteTitle}" /></div>
+              <div class="field-group"><label>العنوان الفرعي</label><input id="aSub" type="text" value="${s.subTitle}" /></div>
+              <div class="field-group"><label>رابط صورة خلفية البوابة (URL)</label><input id="aBgUrl" type="url" value="${s.bgUrl || ""}" placeholder="https://example.com/bg.jpg" /></div>
+              <div class="field-group"><label>أو كود تدرج لوني للخلفية (اختياري)</label><input id="aBgGrad" type="text" value="${s.bgGradient || ""}" placeholder="linear-gradient(135deg, #0b2447, #1d4ed8)" /></div>
+              <div class="field-group"><label>رابط شعار الكلية</label><input id="aLogo" type="text" value="${s.logoUrl || "20933.jpg"}" /></div>
+              <div class="field-group"><label>إعلان البوابة الرئيسية</label><textarea id="aBanner" rows="2">${s.portalBannerText || ""}</textarea></div>
+              <label class="check-row"><input id="aShowTr" type="checkbox" ${s.showTeacherTabOnGate ? "checked" : ""} /><span>إظهار تبويب دخول المدرس في البوابة</span></label>
+              <button class="btn btn-gold full" id="saveAppBtn" type="button">💾 حفظ وتطبيق المظهر</button>
+              <div id="appMsg" class="msg-ok hidden"></div>
+            </div>`;
+          document.getElementById("saveAppBtn").onclick = () => {
+            s.siteTitle = document.getElementById("aTitle").value.trim() || s.siteTitle;
+            s.subTitle = document.getElementById("aSub").value.trim();
+            s.bgUrl = document.getElementById("aBgUrl").value.trim();
+            s.bgGradient = document.getElementById("aBgGrad").value.trim();
+            s.logoUrl = document.getElementById("aLogo").value.trim() || "20933.jpg";
+            s.portalBannerText = document.getElementById("aBanner").value.trim();
+            s.showTeacherTabOnGate = document.getElementById("aShowTr").checked;
+            pushCloud(); applyBrandingAndGate();
+            const m = document.getElementById("appMsg"); m.textContent = "تم تحديث اسم البوابة والخلفية بنجاح!"; m.classList.remove("hidden");
+          };
+        }
+      }
+
+      /* ================= العرض الرئيسي ================= */
+      function renderShell() {
+        applyBrandingAndGate();
+        const gate = document.getElementById("gateSection"), app = document.getElementById("appSection"), badge = document.getElementById("adminCloudBadge");
+        if (!db.session) { gate.classList.remove("hidden"); app.classList.add("hidden"); if (badge) badge.classList.add("hidden"); return; }
+        gate.classList.add("hidden"); app.classList.remove("hidden");
+        if (badge) badge.classList.toggle("hidden", db.session.role !== "admin");
+        const roleAr = db.session.role === "admin" ? "مدير المنصة" : db.session.role === "teacher" ? "مدرّس" : "طالب";
+        document.getElementById("topUserInfo").textContent = `${db.session.name} (${roleAr})${db.session.uniId ? ` — ${db.session.uniId}` : ""}`;
+        if (db.session.role === "admin") renderAdminApp(); else if (db.session.role === "teacher") renderTeacherApp(); else renderStudentApp();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadLocal(); applyTheme(localStorage.getItem(THEME_PREF_KEY) || "night"); applyBrandingAndGate();
+        updateClock(); setInterval(updateClock, 1000); loadWeather("gaza");
+        document.getElementById("gwCitySelect").onchange = (e) => loadWeather(e.target.value);
+        const toggleTheme = () => { playSound("nav"); applyTheme(document.body.classList.contains("day-mode") ? "night" : "day"); };
+        document.getElementById("gateThemeToggleBtn").onclick = toggleTheme;
+        document.getElementById("topThemeToggleBtn").onclick = toggleTheme;
+        document.getElementById("soundQuickToggle").onclick = () => { db.settings.soundEnabled = db.settings.soundEnabled === false; applyBrandingAndGate(); saveLocal(); };
+
+        const setTab = (r) => {
+          playSound("nav");
+          ["student","teacher","admin"].forEach((k) => {
+            document.getElementById(`tab${k[0].toUpperCase()+k.slice(1)}Btn`).classList.toggle("active", r === k);
+            document.getElementById(`${k}LoginForm`).classList.toggle("hidden", r !== k);
+          });
+          document.getElementById("gateErr").classList.add("hidden");
+        };
+        document.getElementById("tabStudentBtn").onclick = () => setTab("student");
+        document.getElementById("tabTeacherBtn").onclick = () => setTab("teacher");
+        document.getElementById("tabAdminBtn").onclick = () => setTab("admin");
+
+        const showErr = (t) => { playSound("wrong"); const el = document.getElementById("gateErr"); el.textContent = t; el.classList.remove("hidden"); };
+        document.getElementById("studentLoginForm").onsubmit = (e) => {
+          e.preventDefault();
+          if (document.getElementById("stPass").value !== String(db.settings.studentPass || "2026")) return showErr("كلمة مرور الطالب غير صحيحة.");
+          playSound("correct");
+          const name = document.getElementById("stQuadName").value.trim(), uniId = document.getElementById("stUniId").value.trim(), email = document.getElementById("stEmail").value.trim();
+          db.session = { role: "student", name, uniId, email };
+          activeNav = "courses"; selectedCourseId = null; selectedChapterId = null;
+          saveLocal(); renderShell();
+        };
+        document.getElementById("teacherLoginForm").onsubmit = (e) => {
+          e.preventDefault();
+          const tr = (db.settings.teachers || [])[Number(document.getElementById("trSelect").value)];
+          if (!tr || document.getElementById("trPass").value !== String(tr.pass)) return showErr("كلمة سر المدرس غير صحيحة.");
+          playSound("correct"); db.session = { role: "teacher", name: tr.name }; saveLocal(); renderShell();
+        };
+        document.getElementById("adminLoginForm").onsubmit = (e) => {
+          e.preventDefault();
+          if (document.getElementById("admPass").value !== ADMIN_PASSCODE) return showErr("كلمة مرور المدير غير صحيحة.");
+          playSound("correct"); db.session = { role: "admin", name: "المدير العام" }; activeNav = "overview"; saveLocal(); renderShell();
+        };
+        document.getElementById("logoutBtn").onclick = () => {
+          if (safeModeActive) return alert("يرجى إنهاء الاختبار أولاً!");
+          playSound("nav"); db.session = null; selectedCourseId = null; selectedChapterId = null; saveLocal(); renderShell();
+        };
+
+        renderShell();
+        pullCloud().then(() => { if (db.session) renderShell(); });
+      });
+    })();
+  </script>
+</body>
+</html>
